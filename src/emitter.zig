@@ -8,6 +8,10 @@ const LINE_LENGTH_ESTIMATE: usize = 128;
 pub fn emit(arena: std.mem.Allocator, fhirTypes: std.ArrayList(ir.FhirType)) ![]const u8 {
     std.debug.print("Emitting Fhir Types...\n", .{});
     var buffer = try std.ArrayList(u8).initCapacity(arena, fhirTypes.items.len * LINE_LENGTH_ESTIMATE);
+
+    try buffer.appendSlice(arena, "const shared = @import(\"../../shared/mod.zig\");\n");
+    try buffer.appendSlice(arena, "const std = @import(\"std\");\n\n");
+
     for (fhirTypes.items) |fhirType| {
         try buffer.appendSlice(arena, try generateZigSource(arena, fhirType));
     }
@@ -46,10 +50,6 @@ fn generateZigSourceFhirOneOf(arena: std.mem.Allocator, fhirTypeOneOf: ir.FhirTy
     const parts = &[_][]const u8{ "pub const ", name, " = union(enum) {\n" };
 
     var buffer = try std.ArrayList(u8).initCapacity(arena, name.len + fhirTypeOneOf.refs.len * 10);
-    if (std.mem.eql(u8, name, "Resource")) {
-        try buffer.appendSlice(arena, "const shared = @import(\"../../shared/mod.zig\");\n");
-        try buffer.appendSlice(arena, "const std = @import(\"std\");\n");
-    }
 
     try buffer.appendSlice(arena, try std.mem.concat(arena, u8, parts));
 
@@ -93,6 +93,8 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
         try buffer.appendSlice(arena, try std.mem.concat(arena, u8, isResourceParts));
     }
 
+    var hasChoiceTypeField = false;
+
     for (fhirStruct.fields.items) |field| {
         const sanitizedFieldName = try getSanitizedName(arena, field.name);
         const sanitizedFieldDescription = try getSanitizedDescription(arena, field.description);
@@ -132,6 +134,7 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
                 try buffer.appendSlice(arena, refFieldType);
             },
             .choice => |choiceFieldType| {
+                hasChoiceTypeField = true;
                 try buffer.appendSlice(arena, "union(enum) {\n");
                 for (choiceFieldType) |option| {
                     const variantName = try getSanitizedName(arena, option.suffix);
@@ -145,6 +148,7 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
                     }
                     try buffer.appendSlice(arena, ",\n");
                 }
+                try buffer.appendSlice(arena, "pub const __fhirChoice = true;");
                 try buffer.appendSlice(arena, "    }");
             },
         }
@@ -154,6 +158,24 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
         }
 
         try buffer.appendSlice(arena, ",\n");
+    }
+
+    if (hasChoiceTypeField) {
+        // json parse
+        try buffer.appendSlice(arena, "\n");
+        try buffer.appendSlice(arena, "    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {\n");
+        try buffer.appendSlice(arena, "        return shared.parseFhirStruct(@This(), allocator, source, options);\n");
+        try buffer.appendSlice(arena, "    }\n");
+
+        try buffer.appendSlice(arena, "\n");
+        try buffer.appendSlice(arena, "    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {\n");
+        try buffer.appendSlice(arena, "        return shared.parseFhirStructFromValue(@This(), allocator, source, options);\n");
+        try buffer.appendSlice(arena, "    }\n\n");
+
+        // json stringify
+        // try buffer.appendSlice(arena, "    pub fn jsonStringify(self: Resource, jws: anytype) !void {\n");
+        // try buffer.appendSlice(arena, "        return shared.stringifyResourceUnion(Resource, self, jws);\n");
+        // try buffer.appendSlice(arena, "    }\n\n");
     }
 
     try buffer.appendSlice(arena, "\n};\n\n");

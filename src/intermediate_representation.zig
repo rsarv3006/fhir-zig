@@ -159,8 +159,6 @@ fn parseFhirFieldFromSnapshotElement(arena: std.mem.Allocator, topLevelId: []con
     var fieldType: ir.FieldType = .{ .primitive = "unknown" };
 
     if (std.mem.containsAtLeast(u8, id, 1, "[x]")) {
-        const containing = id[0 .. std.mem.lastIndexOf(u8, id, ".") orelse id.len];
-        std.debug.print("choice-bearing struct: {s}.{s}\n", .{ topLevelId, containing });
         if (std.mem.find(u8, id, "[")) |idSplitIdx| {
             id = id[0..idSplitIdx];
             const typeArray = try utils.getArr(element, "type");
@@ -175,6 +173,14 @@ fn parseFhirFieldFromSnapshotElement(arena: std.mem.Allocator, topLevelId: []con
                         try choices.append(arena, .{ .suffix = suffix, .typeRef = typeRef });
                     },
                     else => {},
+                }
+            }
+
+            var itr = element.iterator();
+            while (itr.next()) |entry| {
+                if (std.mem.startsWith(u8, entry.key_ptr.*, "defaultValue") and min >= 1) {
+                    std.log.err("Default Value detected on a choice: {s}", .{topLevelId});
+                    return error.UnsupportedChoiceDefault;
                 }
             }
 

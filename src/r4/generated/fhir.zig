@@ -1,3 +1,6 @@
+const shared = @import("../../shared/mod.zig");
+const std = @import("std");
+
 /// A financial tool for tracking value accrued for a particular purpose.  In the healthcare field, used to track charges for a patient, cost centers, etc.
 pub const Account = struct {
     resourceType: []const u8 = "Account",
@@ -116,6 +119,7 @@ pub const ActivityDefinition = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the activity definition was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the activity definition changes.
     date: ?[]const u8 = null,
@@ -203,6 +207,7 @@ pub const ActivityDefinition = struct {
         Period: Period,
         Range: Range,
         Duration: Duration,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies the facility where the activity will occur; e.g. home, hospital, specific clinic, etc.
     location: ?Reference = null,
@@ -212,6 +217,7 @@ pub const ActivityDefinition = struct {
     product: ?union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies the quantity expected to be consumed at once (per dose, per meal, etc.).
     quantity: ?Quantity = null,
@@ -231,6 +237,14 @@ pub const ActivityDefinition = struct {
     _transform: ?Element = null,
     /// Dynamic values that will be evaluated to produce values for elements of the resulting resource. For example, if the dosage of a medication must be computed based on the patient's weight, a dynamic value would be used to specify an expression that calculated the weight, and the path on the request resource that would contain the result.
     dynamicValue: ?[]const ActivityDefinition_DynamicValue = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Actual or  potential/avoided event causing unintended physical injury resulting from or contributed to by medical care, a research study or other healthcare setting factors that requires additional monitoring, treatment, or hospitalization, or that results in death.
@@ -368,6 +382,7 @@ pub const AllergyIntolerance = struct {
         Period: Period,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The recordedDate represents when this particular AllergyIntolerance record was created in the system, which is often a system-generated date.
     recordedDate: ?[]const u8 = null,
@@ -385,6 +400,14 @@ pub const AllergyIntolerance = struct {
     note: ?[]const Annotation = null,
     /// Details about each adverse reaction event linked to exposure to the identified substance.
     reaction: ?[]const AllergyIntolerance_Reaction = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A booking of a healthcare event among patient(s), practitioner(s), related person(s) and/or device(s) for a specific date/time. This may result in one or more Encounter(s).
@@ -1190,6 +1213,7 @@ pub const ChargeItem = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates who or what performed or participated in the charged service.
     performer: ?[]const ChargeItem_Performer = null,
@@ -1227,6 +1251,7 @@ pub const ChargeItem = struct {
     product: ?union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Account into which this ChargeItems belongs.
     account: ?[]const Reference = null,
@@ -1234,6 +1259,14 @@ pub const ChargeItem = struct {
     note: ?[]const Annotation = null,
     /// Further information supporting this charge.
     supportingInformation: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The ChargeItemDefinition resource provides the properties that apply to the (billing) codes necessary to calculate costs and prices. The properties may differ largely depending on type and realm, therefore this resource gives only a rough structure and requires profiling for each type of billing code system.
@@ -1572,6 +1605,7 @@ pub const ClinicalImpression = struct {
     effective: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates when the documentation of the assessment was complete.
     date: ?[]const u8 = null,
@@ -1603,6 +1637,14 @@ pub const ClinicalImpression = struct {
     supportingInfo: ?[]const Reference = null,
     /// Commentary about the impression, typically recorded after the impression itself was made, though supplemental notes by the original author could also appear.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The CodeSystem resource is used to declare the existence of and describe a code system or code system supplement and its key properties, and optionally define a part or all of its content.
@@ -1876,6 +1918,7 @@ pub const CommunicationRequest = struct {
     occurrence: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// For draft requests, indicates the date of initial creation.  For requests with other statuses, indicates the date of activation.
     authoredOn: ?[]const u8 = null,
@@ -1893,6 +1936,14 @@ pub const CommunicationRequest = struct {
     reasonReference: ?[]const Reference = null,
     /// Comments made about the request by the requester, sender, recipient, subject or other participants.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A compartment definition that defines how resources are accessed on a server.
@@ -2124,14 +2175,24 @@ pub const ConceptMap = struct {
     source: ?union(enum) {
         Uri: []const u8,
         Canonical: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The target value set provides context for the mappings. Note that the mapping is made between concepts, not between value sets, but the value set provides important context about how the concept mapping choices are made.
     target: ?union(enum) {
         Uri: []const u8,
         Canonical: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// A group of mappings that all have the same source and target system.
     group: ?[]const ConceptMap_Group = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.
@@ -2186,6 +2247,7 @@ pub const Condition = struct {
         Period: Period,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The date or estimated date that the condition resolved or went into remission. This is called "abatement" because of the many overloaded connotations associated with "remission" or "resolution" - Conditions are never really resolved, but they can abate.
     abatement: ?union(enum) {
@@ -2194,6 +2256,7 @@ pub const Condition = struct {
         Period: Period,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The recordedDate represents when this particular Condition record was created in the system, which is often a system-generated date.
     recordedDate: ?[]const u8 = null,
@@ -2209,6 +2272,14 @@ pub const Condition = struct {
     evidence: ?[]const Condition_Evidence = null,
     /// Additional information about the Condition. This is a general notes/comments entry  for description of the Condition, its diagnosis and prognosis.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A record of a healthcare consumer’s  choices, which permits or denies identified recipient(s) or recipient role(s) to perform one or more actions within a given policy context, for specific purposes and periods of time.
@@ -2262,6 +2333,7 @@ pub const Consent = struct {
     source: ?union(enum) {
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The references to the policies that are included in this consent scope. Policies may be organizational, but are often defined jurisdictionally, or in law.
     policy: ?[]const Consent_Policy = null,
@@ -2271,6 +2343,14 @@ pub const Consent = struct {
     verification: ?[]const Consent_Verification = null,
     /// An exception to the base policy of this consent. An exception can be an addition or removal of access permissions.
     provision: ?Consent_Provision = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Legally enforceable, formally recorded unilateral or bilateral directive i.e., a policy or agreement.
@@ -2364,6 +2444,7 @@ pub const Contract = struct {
     topic: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// A high-level category for the legal instrument, whether constructed as a Contract definition, derivative, or instance in any legal state.  Provides additional information about its content within the context of the Contract's scope to distinguish the kinds of systems that would be interested in the contract.
     type: ?CodeableConcept = null,
@@ -2389,7 +2470,16 @@ pub const Contract = struct {
     legallyBinding: ?union(enum) {
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Financial instrument which may be used to reimburse or pay for health care products and services. Includes both insurance and self-payment.
@@ -2512,6 +2602,7 @@ pub const CoverageEligibilityRequest = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The date when this resource was created.
     created: []const u8,
@@ -2531,6 +2622,14 @@ pub const CoverageEligibilityRequest = struct {
     insurance: ?[]const CoverageEligibilityRequest_Insurance = null,
     /// Service categories or billable services for which benefit details and/or an authorization prior to service delivery may be required by the payor.
     item: ?[]const CoverageEligibilityRequest_Item = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// This resource provides eligibility and plan details from the processing of an CoverageEligibilityRequest resource.
@@ -2576,6 +2675,7 @@ pub const CoverageEligibilityResponse = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The date this resource was created.
     created: []const u8,
@@ -2605,6 +2705,14 @@ pub const CoverageEligibilityResponse = struct {
     form: ?CodeableConcept = null,
     /// Errors encountered during the processing of the request.
     @"error": ?[]const CoverageEligibilityResponse_Error = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates an actual or potential clinical issue with or between one or more active or proposed clinical actions for a patient; e.g. Drug-drug interaction, Ineffective treatment frequency, Procedure-condition conflict, etc.
@@ -2652,6 +2760,7 @@ pub const DetectedIssue = struct {
     identified: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Individual or device responsible for the issue being raised.  For example, a decision support application or a pharmacist conducting a medication review.
     author: ?Reference = null,
@@ -2669,6 +2778,14 @@ pub const DetectedIssue = struct {
     _reference: ?Element = null,
     /// Indicates an action that has been taken or is committed to reduce or eliminate the likelihood of the risk identified by the detected issue from manifesting.  Can also reflect an observation of known mitigating factors that may reduce/eliminate the need for any action.
     mitigation: ?[]const DetectedIssue_Mitigation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A type of a manufactured item that is used in the provision of healthcare without being substantially changed through that activity. The device may be a medical or non-medical device.
@@ -2807,6 +2924,7 @@ pub const DeviceDefinition = struct {
     manufacturer: ?union(enum) {
         String: []const u8,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// A name given to the device to identify it.
     deviceName: ?[]const DeviceDefinition_DeviceName = null,
@@ -2854,6 +2972,14 @@ pub const DeviceDefinition = struct {
     parentDevice: ?Reference = null,
     /// A substance used to create the material(s) of which the device is made.
     material: ?[]const DeviceDefinition_Material = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Describes a measurement, calculation or setting capability of a medical device.
@@ -2970,6 +3096,7 @@ pub const DeviceRequest = struct {
     code: union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     },
     /// Specific parameters for the ordered item.  For example, the prism value for lenses.
     parameter: ?[]const DeviceRequest_Parameter = null,
@@ -2982,6 +3109,7 @@ pub const DeviceRequest = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// When the request transitioned to being actionable.
     authoredOn: ?[]const u8 = null,
@@ -3005,6 +3133,14 @@ pub const DeviceRequest = struct {
     note: ?[]const Annotation = null,
     /// Key events in the history of the request.
     relevantHistory: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A record of a device being used by a patient where the record is the result of a report from the patient or another clinician.
@@ -3051,6 +3187,7 @@ pub const DeviceUseStatement = struct {
         Timing: Timing,
         Period: Period,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The time at which the statement was made/recorded.
     recordedOn: ?[]const u8 = null,
@@ -3068,6 +3205,14 @@ pub const DeviceUseStatement = struct {
     bodySite: ?CodeableConcept = null,
     /// Details about the device statement that were not represented at all or sufficiently in one of the attributes provided in a class. These may include for example a comment, an instruction, or a note associated with the statement.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The findings and interpretation of diagnostic  tests performed on patients, groups of patients, devices, and locations, and/or specimens derived from these. The report includes clinical context such as requesting and provider information, and some mix of atomic results, images, textual and coded interpretations, and formatted representation of diagnostic reports.
@@ -3117,6 +3262,7 @@ pub const DiagnosticReport = struct {
     effective: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The date and time that this version of the report was made available to providers, typically after the report was reviewed and verified.
     issued: ?[]const u8 = null,
@@ -3142,6 +3288,14 @@ pub const DiagnosticReport = struct {
     conclusionCode: ?[]const CodeableConcept = null,
     /// Rich text representation of the entire result as issued by the diagnostic service. Multiple formats are allowed but they SHALL be semantically equivalent.
     presentedForm: ?[]const Attachment = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A collection of documents compiled for a purpose together with metadata that applies to the collection.
@@ -3745,6 +3899,7 @@ pub const EventDefinition = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the event definition was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the event definition changes.
     date: ?[]const u8 = null,
@@ -3800,6 +3955,14 @@ pub const EventDefinition = struct {
     relatedArtifact: ?[]const RelatedArtifact = null,
     /// The trigger element defines when the event occurs. If more than one trigger condition is specified, the event fires whenever any one of the trigger conditions is met.
     trigger: []const TriggerDefinition,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The Evidence resource describes the conditional state (population and any exposures being compared within the population) and outcome (if specified) that the knowledge (evidence, assertion, recommendation) is about.
@@ -4298,12 +4461,14 @@ pub const FamilyMemberHistory = struct {
         Period: Period,
         Date: []const u8,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The age of the relative at the time the family member history is recorded.
     age: ?union(enum) {
         Age: Age,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// If true, indicates that the age value specified is an estimated value.
     estimatedAge: ?bool = null,
@@ -4316,6 +4481,7 @@ pub const FamilyMemberHistory = struct {
         Range: Range,
         Date: []const u8,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Describes why the family member history occurred in coded or textual form.
     reasonCode: ?[]const CodeableConcept = null,
@@ -4325,6 +4491,14 @@ pub const FamilyMemberHistory = struct {
     note: ?[]const Annotation = null,
     /// The significant Conditions (or condition) that the family member had. This is a repeating section to allow a system to represent more than one condition per resource, though there is nothing stopping multiple resources - one per condition.
     condition: ?[]const FamilyMemberHistory_Condition = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Prospective warnings of potential issues when providing care to the patient.
@@ -4421,6 +4595,7 @@ pub const Goal = struct {
     start: ?union(enum) {
         Date: []const u8,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates what should be done by when.
     target: ?[]const Goal_Target = null,
@@ -4442,6 +4617,14 @@ pub const Goal = struct {
     outcomeCode: ?[]const CodeableConcept = null,
     /// Details of what's changed (or not changed).
     outcomeReference: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A formal computable definition of a graph of resources - that is, a coherent set of resources that form a graph by following references. The Graph Definition resource defines a set and makes rules about the set.
@@ -4620,6 +4803,7 @@ pub const GuidanceResponse = struct {
         Uri: []const u8,
         Canonical: []const u8,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     },
     /// The status of the response. If the evaluation is completed successfully, the status will indicate success. However, in order to complete the evaluation, the engine may require more information. In this case, the status will be data-required, and the response will contain a description of the additional required information. If the evaluation completed successfully, but the engine determines that a potentially more accurate response could be provided if more data was available, the status will be data-requested, and the response will contain a description of the additional requested information.
     status: []const u8,
@@ -4649,6 +4833,14 @@ pub const GuidanceResponse = struct {
     result: ?Reference = null,
     /// If the evaluation could not be completed due to lack of information, or additional information would potentially result in a more accurate response, this element will a description of the data required in order to proceed with the evaluation. A subsequent request to the service should include this data.
     dataRequirement: ?[]const DataRequirement = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The details of a healthcare service available at a location.
@@ -4864,6 +5056,7 @@ pub const Immunization = struct {
     occurrence: union(enum) {
         DateTime: []const u8,
         String: []const u8,
+        pub const __fhirChoice = true;
     },
     /// The date the occurrence of the immunization was first captured in the record - potentially significantly after the occurrence of the event.
     recorded: ?[]const u8 = null,
@@ -4917,6 +5110,14 @@ pub const Immunization = struct {
     reaction: ?[]const Immunization_Reaction = null,
     /// The protocol (set of recommendations) being followed by the provider who administered the dose.
     protocolApplied: ?[]const Immunization_ProtocolApplied = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Describes a comparison of an immunization event against published recommendations to determine if the administration is "valid" in relation to those  recommendations.
@@ -4980,12 +5181,22 @@ pub const ImmunizationEvaluation = struct {
     doseNumber: ?union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The recommended number of doses to achieve immunity.
     seriesDoses: ?union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A patient's point-in-time set of recommendations (i.e. forecasting) according to a published schedule with optional supporting justification.
@@ -5319,6 +5530,7 @@ pub const Library = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the library was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the library changes.
     date: ?[]const u8 = null,
@@ -5378,6 +5590,14 @@ pub const Library = struct {
     dataRequirement: ?[]const DataRequirement = null,
     /// The content of the library as an Attachment. The content may be a reference to a url, or may be directly embedded as a base-64 string. Either way, the contentType of the attachment determines how to interpret the content.
     content: ?[]const Attachment = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Identifies two or more records (resource instances) that refer to the same real-world "occurrence".
@@ -5616,6 +5836,7 @@ pub const Measure = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the measure was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the measure changes.
     date: ?[]const u8 = null,
@@ -5713,6 +5934,14 @@ pub const Measure = struct {
     group: ?[]const Measure_Group = null,
     /// The supplemental data criteria for the measure report, specified as either the name of a valid CQL expression within a referenced library, or a valid FHIR Resource Path.
     supplementalData: ?[]const Measure_SupplementalData = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The MeasureReport resource contains the results of the calculation of a measure; and optionally a reference to the resources involved in that calculation.
@@ -5825,6 +6054,7 @@ pub const Media = struct {
     created: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The date and time this version of the media was made available to providers, typically after having been reviewed.
     issued: ?[]const u8 = null,
@@ -5862,6 +6092,14 @@ pub const Media = struct {
     content: Attachment,
     /// Comments made about the media by the performer, subject or other participants.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// This resource is primarily used for the identification and definition of a medication for the purposes of prescribing, dispensing, and administering a medication as well as for making statements about medication use.
@@ -5958,6 +6196,7 @@ pub const MedicationAdministration = struct {
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// The person or animal or group receiving the medication.
     subject: Reference,
@@ -5969,6 +6208,7 @@ pub const MedicationAdministration = struct {
     effective: union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     },
     /// Indicates who or what performed the medication administration and how they were involved.
     performer: ?[]const MedicationAdministration_Performer = null,
@@ -5986,6 +6226,14 @@ pub const MedicationAdministration = struct {
     dosage: ?MedicationAdministration_Dosage = null,
     /// A summary of the events of interest that have occurred, such as when the administration was verified.
     eventHistory: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates that a medication product is to be or has been dispensed for a named person/patient.  This includes a description of the medication product (supply) provided and the instructions for administering the medication.  The medication dispense is the result of a pharmacy system responding to a medication order.
@@ -6027,6 +6275,7 @@ pub const MedicationDispense = struct {
     statusReason: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates the type of medication dispense (for example, where the medication is expected to be consumed or administered (i.e. inpatient or outpatient)).
     category: ?CodeableConcept = null,
@@ -6034,6 +6283,7 @@ pub const MedicationDispense = struct {
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// A link to a resource representing the person or the group to whom the medication will be given.
     subject: ?Reference = null,
@@ -6075,6 +6325,14 @@ pub const MedicationDispense = struct {
     detectedIssue: ?[]const Reference = null,
     /// A summary of the events of interest that have occurred, such as when the dispense was verified.
     eventHistory: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about a medication that is used to support knowledge.
@@ -6209,11 +6467,13 @@ pub const MedicationRequest = struct {
     reported: ?union(enum) {
         Boolean: bool,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies the medication being requested. This is a link to a resource that represents the medication which may be the details of the medication or simply an attribute carrying a code that identifies the medication from a known list of medications.
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// A link to a resource representing the person or set of individuals to whom the medication will be given.
     subject: Reference,
@@ -6267,6 +6527,14 @@ pub const MedicationRequest = struct {
     detectedIssue: ?[]const Reference = null,
     /// Links to Provenance records for past versions of this resource or fulfilling request or event resources that identify key state transitions or updates that are likely to be relevant to a user looking at the current version of the resource.
     eventHistory: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A record of a medication that is being consumed by a patient.   A MedicationStatement may indicate that the patient may be taking the medication now or has taken the medication in the past or will be taking the medication in the future.  The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician.  A common scenario where this information is captured is during the history taking process during a patient visit or stay.   The medication information may come from sources such as the patient's memory, from a prescription bottle,  or from a list of medications the patient, clinician or other party maintains.
@@ -6316,6 +6584,7 @@ pub const MedicationStatement = struct {
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// The person, animal or group who is/was taking the medication.
     subject: Reference,
@@ -6325,6 +6594,7 @@ pub const MedicationStatement = struct {
     effective: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The date when the medication statement was asserted by the information source.
     dateAsserted: ?[]const u8 = null,
@@ -6342,6 +6612,14 @@ pub const MedicationStatement = struct {
     note: ?[]const Annotation = null,
     /// Indicates how the medication is/was or should be taken by the patient.
     dosage: ?[]const Dosage = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Detailed definition of a medicinal product, typically for uses other than direct patient care (e.g. regulatory use).
@@ -6931,6 +7209,7 @@ pub const MessageDefinition = struct {
     event: union(enum) {
         Coding: Coding,
         Uri: []const u8,
+        pub const __fhirChoice = true;
     },
     /// The impact of the content of the message.
     category: ?[]const u8 = null,
@@ -6948,6 +7227,14 @@ pub const MessageDefinition = struct {
     graph: ?[]const []const u8 = null,
     /// Canonical reference to a GraphDefinition. If a URL is provided, it is the canonical reference to a [GraphDefinition](graphdefinition.html) that it controls what resources are to be added to the bundle when building the document. The GraphDefinition can also specify profiles that apply to the various resources.
     _graph: ?[]const Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The header for a message exchange that is either requesting or responding to an action.  The reference(s) that are the subject of the action as well as other information related to the action are typically transmitted in a bundle in which the MessageHeader resource instance is the first resource in the bundle.
@@ -6981,6 +7268,7 @@ pub const MessageHeader = struct {
     event: union(enum) {
         Coding: Coding,
         Uri: []const u8,
+        pub const __fhirChoice = true;
     },
     /// The destination application which the message is intended for.
     destination: ?[]const MessageHeader_Destination = null,
@@ -7004,6 +7292,14 @@ pub const MessageHeader = struct {
     definition: ?[]const u8 = null,
     /// Permanent link to the MessageDefinition for this message.
     _definition: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Raw data describing a biological sequence.
@@ -7274,6 +7570,7 @@ pub const Observation = struct {
         Period: Period,
         Timing: Timing,
         Instant: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The date and time this version of the observation was made available to providers, typically after the results have been reviewed and verified.
     issued: ?[]const u8 = null,
@@ -7294,6 +7591,7 @@ pub const Observation = struct {
         Time: []const u8,
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Provides a reason why the expected value in the element Observation.value[x] is missing.
     dataAbsentReason: ?CodeableConcept = null,
@@ -7317,6 +7615,14 @@ pub const Observation = struct {
     derivedFrom: ?[]const Reference = null,
     /// Some observations have multiple component observations.  These component observations are expressed as separate code value pairs that share the same attributes.  Examples include systolic and diastolic component observations for blood pressure measurement and multiple component observations for genetics observations.
     component: ?[]const Observation_Component = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Set of definitional characteristics for a kind of observation or measurement produced or consumed by an orderable health care service.
@@ -7724,6 +8030,7 @@ pub const Patient = struct {
     deceased: ?union(enum) {
         Boolean: bool,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// An address for the individual.
     address: ?[]const Address = null,
@@ -7733,6 +8040,7 @@ pub const Patient = struct {
     multipleBirth: ?union(enum) {
         Boolean: bool,
         Integer: i32,
+        pub const __fhirChoice = true;
     } = null,
     /// Image of the patient.
     photo: ?[]const Attachment = null,
@@ -7746,6 +8054,14 @@ pub const Patient = struct {
     managingOrganization: ?Reference = null,
     /// Link to another patient resource that concerns the same actual patient.
     link: ?[]const Patient_Link = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// This resource provides the status of the payment for goods and services rendered, and the request and response resource references.
@@ -7994,6 +8310,7 @@ pub const PlanDefinition = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the plan definition was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the plan definition changes.
     date: ?[]const u8 = null,
@@ -8055,6 +8372,14 @@ pub const PlanDefinition = struct {
     goal: ?[]const PlanDefinition_Goal = null,
     /// An action or group of actions to be taken as part of the plan.
     action: ?[]const PlanDefinition_Action = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A person who is directly or indirectly involved in the provisioning of healthcare.
@@ -8235,6 +8560,7 @@ pub const Procedure = struct {
         String: []const u8,
         Age: Age,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
     /// Individual who recorded the record and takes responsibility for its content.
     recorder: ?Reference = null,
@@ -8268,6 +8594,14 @@ pub const Procedure = struct {
     usedReference: ?[]const Reference = null,
     /// Identifies coded items that were used as part of the procedure.
     usedCode: ?[]const CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Provenance of a resource is a record that describes entities and processes involved in producing and delivering or otherwise influencing that resource. Provenance provides a critical foundation for assessing authenticity, enabling trust, and allowing reproducibility. Provenance assertions are a form of contextual metadata and can themselves become important records with their own provenance. Provenance statement indicates clinical significance in terms of confidence in authenticity, reliability, and trustworthiness, integrity, and stage in lifecycle (e.g. Document Completion - has the artifact been legally authenticated), all of which may impact security, privacy, and trust policies.
@@ -8303,6 +8637,7 @@ pub const Provenance = struct {
     occurred: ?union(enum) {
         Period: Period,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The instant of time at which the activity was recorded.
     recorded: []const u8,
@@ -8324,6 +8659,14 @@ pub const Provenance = struct {
     entity: ?[]const Provenance_Entity = null,
     /// A digital signature on the target Reference(s). The signer should match a Provenance.agent. The purpose of the signature is indicated.
     signature: ?[]const Signature = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A structured set of questions intended to guide the collection of answers from end-users. Questionnaires provide detailed control over order, presentation, phraseology and grouping to allow coherent, consistent data collection.
@@ -8687,6 +9030,7 @@ pub const ResearchDefinition = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the research definition was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the research definition changes.
     date: ?[]const u8 = null,
@@ -8756,6 +9100,14 @@ pub const ResearchDefinition = struct {
     exposureAlternative: ?Reference = null,
     /// A reference to a ResearchElementDefinition resomece that defines the outcome for the research.
     outcome: ?Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The ResearchElementDefinition resource describes a "PICO" element that knowledge (evidence, assertion, recommendation) is about.
@@ -8823,6 +9175,7 @@ pub const ResearchElementDefinition = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The date  (and optionally time) when the research element definition was published. The date must change when the business version changes and it must change if the status code changes. In addition, it should change when the substantive content of the research element definition changes.
     date: ?[]const u8 = null,
@@ -8894,6 +9247,14 @@ pub const ResearchElementDefinition = struct {
     _variableType: ?Element = null,
     /// A characteristic that defines the members of the research element. Multiple characteristics are applied with "and" semantics.
     characteristic: []const ResearchElementDefinition_Characteristic,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A process where a researcher or organization plans and then executes a series of steps intended to increase the field of healthcare-related knowledge.  This includes studies of safety, efficacy, comparative effectiveness and other information about medications, devices, therapies and other interventional and investigative techniques.  A ResearchStudy involves the gathering of information about human or animal subjects.
@@ -9079,6 +9440,7 @@ pub const RiskAssessment = struct {
     occurrence: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// For assessments or prognosis specific to a particular condition, indicates the condition being assessed.
     condition: ?Reference = null,
@@ -9098,6 +9460,14 @@ pub const RiskAssessment = struct {
     _mitigation: ?Element = null,
     /// Additional comments about the risk assessment.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The RiskEvidenceSynthesis resource describes the likelihood of an outcome in a population plus exposure state where the risk estimate is derived from a combination of research studies.
@@ -9457,6 +9827,7 @@ pub const ServiceRequest = struct {
         Quantity: Quantity,
         Ratio: Ratio,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
     /// On whom or what the service is to be performed. This is usually a human patient, but can also be requested on animals, groups of humans or animals, devices such as dialysis machines, or even locations (typically for environmental scans).
     subject: Reference,
@@ -9467,11 +9838,13 @@ pub const ServiceRequest = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// If a CodeableConcept is present, it indicates the pre-condition for performing the service.  For example "pain", "on flare-up", etc.
     asNeeded: ?union(enum) {
         Boolean: bool,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// When the request transitioned to being actionable.
     authoredOn: ?[]const u8 = null,
@@ -9507,6 +9880,14 @@ pub const ServiceRequest = struct {
     _patientInstruction: ?Element = null,
     /// Key events in the history of the request.
     relevantHistory: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A slot of time on a schedule that may be available for booking appointments.
@@ -10328,6 +10709,7 @@ pub const SupplyDelivery = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// The individual responsible for dispensing the medication, supplier or device.
     supplier: ?Reference = null,
@@ -10335,6 +10717,14 @@ pub const SupplyDelivery = struct {
     destination: ?Reference = null,
     /// Identifies the person who picked up the Supply.
     receiver: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A record of a request for a medication, substance or device used in the healthcare setting.
@@ -10380,6 +10770,7 @@ pub const SupplyRequest = struct {
     item: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// The amount that is being ordered of the indicated item.
     quantity: Quantity,
@@ -10390,6 +10781,7 @@ pub const SupplyRequest = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// When the request was made.
     authoredOn: ?[]const u8 = null,
@@ -10407,6 +10799,14 @@ pub const SupplyRequest = struct {
     deliverFrom: ?Reference = null,
     /// Where the supply is destined to go.
     deliverTo: ?Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A task to be performed.
@@ -11455,6 +11855,7 @@ pub const Annotation = struct {
     author: ?union(enum) {
         Reference: Reference,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates when this particular annotation was made.
     time: ?[]const u8 = null,
@@ -11464,6 +11865,14 @@ pub const Annotation = struct {
     text: []const u8,
     /// The text of the annotation in markdown format.
     _text: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for Attachment Type: For referring to data content defined in other formats.
@@ -11668,6 +12077,7 @@ pub const DataRequirement = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates that specific elements of the type are referenced by the knowledge module and must be supported by the consumer in order to obtain an effective evaluation. This does not mean that a value is required for this element, only that the consuming system must understand the element and be able to provide values for it if they are available.
     ///
@@ -11687,6 +12097,14 @@ pub const DataRequirement = struct {
     _limit: ?Element = null,
     /// Specifies the order of the results to be returned.
     sort: ?[]const DataRequirement_Sort = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for Distance Type: A length - a value with a unit that is a physical distance.
@@ -11751,6 +12169,7 @@ pub const Dosage = struct {
     asNeeded: ?union(enum) {
         Boolean: bool,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Body site to administer to.
     site: ?CodeableConcept = null,
@@ -11766,6 +12185,14 @@ pub const Dosage = struct {
     maxDosePerAdministration: ?Quantity = null,
     /// Upper limit on medication per lifetime of the patient.
     maxDosePerLifetime: ?Quantity = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for Duration Type: A length of time.
@@ -11922,6 +12349,7 @@ pub const ElementDefinition = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
     /// The Implicit meaning that is to be understood when this element is missing (e.g. 'when this element is missing, the period is ongoing').
     meaningWhenMissing: ?[]const u8 = null,
@@ -11983,6 +12411,7 @@ pub const ElementDefinition = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
     /// Specifies a value that the value in the instance SHALL follow - that is, any value in the pattern must be found in the instance. Other additional values may be found too. This is effectively constraint by example.
     ///
@@ -12046,6 +12475,7 @@ pub const ElementDefinition = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
     /// A sample value for this element demonstrating the type of information that would typically be found in the element.
     example: ?[]const ElementDefinition_Example = null,
@@ -12060,6 +12490,7 @@ pub const ElementDefinition = struct {
         PositiveInt: u32,
         UnsignedInt: u32,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     } = null,
     /// The maximum allowed value for the element. The value is inclusive. This is allowed for the types date, dateTime, instant, time, decimal, integer, and Quantity.
     maxValue: ?union(enum) {
@@ -12072,6 +12503,7 @@ pub const ElementDefinition = struct {
         PositiveInt: u32,
         UnsignedInt: u32,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates the maximum length in characters that is permitted to be present in conformant instances and which is expected to be supported by conformant consumers that support the element.
     maxLength: ?i32 = null,
@@ -12103,6 +12535,14 @@ pub const ElementDefinition = struct {
     binding: ?ElementDefinition_Binding = null,
     /// Identifies a concept from an external specification that roughly corresponds to this element.
     mapping: ?[]const ElementDefinition_Mapping = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for Expression Type: A expression that is evaluated in a specified context and returns a value. The context of use of the expression must specify the context in which the expression is evaluated, and how the result of the expression is used.
@@ -12199,7 +12639,16 @@ pub const Extension = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for HumanName Type: A human's name with the ability to identify parts and usage.
@@ -12430,6 +12879,7 @@ pub const Population = struct {
     age: ?union(enum) {
         Range: Range,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// The gender of the specific population.
     gender: ?CodeableConcept = null,
@@ -12437,6 +12887,14 @@ pub const Population = struct {
     race: ?CodeableConcept = null,
     /// The existing physiological conditions of the specific population to which this applies.
     physiologicalCondition: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for ProdCharacteristic Type: The marketing status describes the date when a medicinal product is actually put on the market or the date as of which it is no longer available.
@@ -12710,6 +13168,7 @@ pub const SubstanceAmount = struct {
         Quantity: Quantity,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Most elements that require a quantitative value will also have a field called amount type. Amount type should always be specified because the actual value of the amount is often dependent on it. EXAMPLE: In capturing the actual relative amounts of substances or molecular fragments it is essential to indicate whether the amount refers to a mole ratio or weight ratio. For any given element an effort should be made to use same the amount type for all related definitional elements.
     amountType: ?CodeableConcept = null,
@@ -12719,6 +13178,14 @@ pub const SubstanceAmount = struct {
     _amountText: ?Element = null,
     /// Reference range of possible or expected values.
     referenceRange: ?SubstanceAmount_ReferenceRange = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for Timing Type: Specifies an event that may occur multiple times. Timing schedules are used to record when things are planned, expected or requested to occur. The most common usage is in dosage instructions for medications. They are also used when planning care of various kinds, and may be used for reporting the schedule to which past regular activities were carried out.
@@ -12765,11 +13232,20 @@ pub const TriggerDefinition = struct {
         Reference: Reference,
         Date: []const u8,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The triggering data of the event (if this is a data trigger). If more than one data is requirement is specified, then all the data requirements must be true.
     data: ?[]const DataRequirement = null,
     /// A boolean-valued expression that is evaluated in the context of the container of the trigger definition and returns whether or not the trigger fires.
     condition: ?Expression = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Base StructureDefinition for UsageContext Type: Specifies clinical/business/etc. metadata that can be used to retrieve, index and/or categorize an artifact. This metadata can either be specific to the applicable population (e.g., age category, DRG) or the specific context of care (e.g., venue, care setting, provider of care).
@@ -12788,7 +13264,16 @@ pub const UsageContext = struct {
         Quantity: Quantity,
         Range: Range,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// An amount of money. With regard to precision, see [Decimal Precision](datatypes.html#precision)
@@ -13139,7 +13624,16 @@ pub const BiologicallyDerivedProduct_Collection = struct {
     collected: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Any processing of the product during collection that does not change the fundamental nature of the product. For example adding anti-coagulants during the collection of Peripheral Blood Stem Cells.
@@ -13166,7 +13660,16 @@ pub const BiologicallyDerivedProduct_Processing = struct {
     time: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Any manipulation of product post-collection that is intended to alter the product.  For example a buffy-coat enrichment or CD8 reduction of Peripheral Blood Stem Cells to make it more suitable for infusion.
@@ -13189,7 +13692,16 @@ pub const BiologicallyDerivedProduct_Manipulation = struct {
     time: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Product storage.
@@ -13630,6 +14142,7 @@ pub const Claim_SupportingInfo = struct {
     timing: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Additional data or information such as resources, documents, images etc. including references to the data or the actual inclusion of the data.
     value: ?union(enum) {
@@ -13638,9 +14151,18 @@ pub const Claim_SupportingInfo = struct {
         Quantity: Quantity,
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Provides the reason in the situation where a reason code is required in addition to the content.
     reason: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about diagnoses relevant to the claim items.
@@ -13663,6 +14185,7 @@ pub const Claim_Diagnosis = struct {
     diagnosis: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// When the condition was observed or the relative ranking.
     type: ?[]const CodeableConcept = null,
@@ -13670,6 +14193,14 @@ pub const Claim_Diagnosis = struct {
     onAdmission: ?CodeableConcept = null,
     /// A package billing code or bundle code used to group products and services to a particular health condition (such as heart attack) which is based on a predetermined grouping code system.
     packageCode: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Procedures performed on the patient relevant to the billing items with the claim.
@@ -13698,9 +14229,18 @@ pub const Claim_Procedure = struct {
     procedure: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// Unique Device Identifiers associated with this line item.
     udi: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Financial instruments for reimbursement for the health care products and services specified on the claim.
@@ -13761,7 +14301,16 @@ pub const Claim_Accident = struct {
     location: ?union(enum) {
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A claim line. Either a simple  product or service or a 'group' of details which can each be a simple items or groups of sub-details.
@@ -13810,12 +14359,14 @@ pub const Claim_Item = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Where the product or service was provided.
     location: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The number of repetitions of a service or product.
     quantity: ?Quantity = null,
@@ -13837,6 +14388,14 @@ pub const Claim_Item = struct {
     encounter: ?[]const Reference = null,
     /// A claim detail line. Either a simple (a product or service) or a 'group' of sub-details which are simple items.
     detail: ?[]const Claim_Item_Detail = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A claim line. Either a simple (a product or service) or a 'group' of details which can also be a simple items or groups of sub-details.
@@ -13901,12 +14460,14 @@ pub const ClaimResponse_AddItem = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Where the product or service was provided.
     location: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The number of repetitions of a service or product.
     quantity: ?Quantity = null,
@@ -13930,6 +14491,14 @@ pub const ClaimResponse_AddItem = struct {
     adjudication: []const ClaimResponse_Item_Adjudication,
     /// The second-tier service adjudications for payor added services.
     detail: ?[]const ClaimResponse_AddItem_Detail = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Categorized monetary totals for the adjudication.
@@ -14213,7 +14782,16 @@ pub const Communication_Payload = struct {
         String: []const u8,
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Text, attachment(s), or resource(s) to be communicated to the recipient.
@@ -14233,7 +14811,16 @@ pub const CommunicationRequest_Payload = struct {
         String: []const u8,
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about how a resource is related to the compartment.
@@ -14306,7 +14893,16 @@ pub const Composition_RelatesTo = struct {
     target: union(enum) {
         Identifier: Identifier,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The clinical service, such as a colonoscopy or an appendectomy, being documented.
@@ -14579,6 +15175,7 @@ pub const Contract_Term = struct {
     topic: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// A legal clause or condition contained within a contract that requires one or both parties to perform a particular requirement by some specified time or prevents one or both parties from performing a particular requirement by some specified time.
     type: ?CodeableConcept = null,
@@ -14598,6 +15195,14 @@ pub const Contract_Term = struct {
     action: ?[]const Contract_Term_Action = null,
     /// Nested group of Contract Provisions.
     group: ?[]const Contract_Term = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Parties with legal standing in the Contract, including the principal parties, the grantor(s) and grantee(s), which are any person or organization bound by the contract, and any ancillary parties, which facilitate the execution of the contract such as a notary or witness.
@@ -14636,7 +15241,16 @@ pub const Contract_Friendly = struct {
     content: union(enum) {
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// List of Legal expressions or representations of this Contract.
@@ -14655,7 +15269,16 @@ pub const Contract_Legal = struct {
     content: union(enum) {
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// List of Computable Policy Rule Language Representations of this Contract.
@@ -14674,7 +15297,16 @@ pub const Contract_Rule = struct {
     content: union(enum) {
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A suite of underwriter specific classifiers.
@@ -14719,9 +15351,18 @@ pub const Coverage_CostToBeneficiary = struct {
     value: union(enum) {
         Quantity: Quantity,
         Money: Money,
+        pub const __fhirChoice = true;
     },
     /// A suite of codes indicating exceptions or reductions to patient costs and their effective periods.
     exception: ?[]const Coverage_CostToBeneficiary_Exception = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Additional information codes regarding exceptions, special considerations, the condition, situation, prior or concurrent issues.
@@ -15208,7 +15849,16 @@ pub const DeviceRequest_Parameter = struct {
         Quantity: Quantity,
         Range: Range,
         Boolean: bool,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A list of key images associated with this report. The images are generally created during the diagnostic process, and may be directly of the patient, or of treated specimens (i.e. slides of interest).
@@ -15619,6 +16269,7 @@ pub const EvidenceVariable_Characteristic = struct {
         Expression: Expression,
         DataRequirement: DataRequirement,
         TriggerDefinition: TriggerDefinition,
+        pub const __fhirChoice = true;
     },
     /// Use UsageContext to define the members of the population, such as Age Ranges, Genders, Settings.
     usageContext: ?[]const UsageContext = null,
@@ -15632,6 +16283,7 @@ pub const EvidenceVariable_Characteristic = struct {
         Period: Period,
         Duration: Duration,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates duration from the participant's study entry.
     timeFromStart: ?Duration = null,
@@ -15639,6 +16291,14 @@ pub const EvidenceVariable_Characteristic = struct {
     groupMeasure: ?[]const u8 = null,
     /// Indicates how elements are aggregated within the study effective period.
     _groupMeasure: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Actor participating in the resource.
@@ -15827,6 +16487,7 @@ pub const ExplanationOfBenefit_SupportingInfo = struct {
     timing: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Additional data or information such as resources, documents, images etc. including references to the data or the actual inclusion of the data.
     value: ?union(enum) {
@@ -15835,9 +16496,18 @@ pub const ExplanationOfBenefit_SupportingInfo = struct {
         Quantity: Quantity,
         Attachment: Attachment,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Provides the reason in the situation where a reason code is required in addition to the content.
     reason: ?Coding = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about diagnoses relevant to the claim items.
@@ -15860,6 +16530,7 @@ pub const ExplanationOfBenefit_Diagnosis = struct {
     diagnosis: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// When the condition was observed or the relative ranking.
     type: ?[]const CodeableConcept = null,
@@ -15867,6 +16538,14 @@ pub const ExplanationOfBenefit_Diagnosis = struct {
     onAdmission: ?CodeableConcept = null,
     /// A package billing code or bundle code used to group products and services to a particular health condition (such as heart attack) which is based on a predetermined grouping code system.
     packageCode: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Procedures performed on the patient relevant to the billing items with the claim.
@@ -15895,9 +16574,18 @@ pub const ExplanationOfBenefit_Procedure = struct {
     procedure: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// Unique Device Identifiers associated with this line item.
     udi: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Financial instruments for reimbursement for the health care products and services specified on the claim.
@@ -15946,7 +16634,16 @@ pub const ExplanationOfBenefit_Accident = struct {
     location: ?union(enum) {
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A claim line. Either a simple (a product or service) or a 'group' of details which can also be a simple items or groups of sub-details.
@@ -15995,12 +16692,14 @@ pub const ExplanationOfBenefit_Item = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Where the product or service was provided.
     location: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The number of repetitions of a service or product.
     quantity: ?Quantity = null,
@@ -16028,6 +16727,14 @@ pub const ExplanationOfBenefit_Item = struct {
     adjudication: ?[]const ExplanationOfBenefit_Item_Adjudication = null,
     /// Second-tier of goods and services.
     detail: ?[]const ExplanationOfBenefit_Item_Detail = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The first-tier service adjudications for payor added product or service lines.
@@ -16066,12 +16773,14 @@ pub const ExplanationOfBenefit_AddItem = struct {
     serviced: ?union(enum) {
         Date: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Where the product or service was provided.
     location: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Address: Address,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// The number of repetitions of a service or product.
     quantity: ?Quantity = null,
@@ -16095,6 +16804,14 @@ pub const ExplanationOfBenefit_AddItem = struct {
     adjudication: ?[]const ExplanationOfBenefit_Item_Adjudication = null,
     /// The second-tier service adjudications for payor added services.
     detail: ?[]const ExplanationOfBenefit_AddItem_Detail = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Categorized monetary totals for the adjudication.
@@ -16233,9 +16950,18 @@ pub const FamilyMemberHistory_Condition = struct {
         Range: Range,
         Period: Period,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// An area where general notes can be placed about this specific condition.
     note: ?[]const Annotation = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates what should be done by when.
@@ -16261,12 +16987,22 @@ pub const Goal_Target = struct {
         Boolean: bool,
         Integer: i32,
         Ratio: Ratio,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates either the date or the duration after start by which the goal should be met.
     due: ?union(enum) {
         Date: []const u8,
         Duration: Duration,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Links this graph makes rules about.
@@ -16326,6 +17062,7 @@ pub const Group_Characteristic = struct {
         Quantity: Quantity,
         Range: Range,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// If true, indicates the characteristic is one that is NOT held by members of the group.
     exclude: bool,
@@ -16333,6 +17070,14 @@ pub const Group_Characteristic = struct {
     _exclude: ?Element = null,
     /// The period over which the characteristic is tested; e.g. the patient had an operation during the month of June.
     period: ?Period = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Identifies the resource instances that are members of the group.
@@ -16571,12 +17316,22 @@ pub const Immunization_ProtocolApplied = struct {
     doseNumber: union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     },
     /// The recommended number of doses to achieve immunity.
     seriesDoses: ?union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Vaccine administration recommendations.
@@ -16615,16 +17370,26 @@ pub const ImmunizationRecommendation_Recommendation = struct {
     doseNumber: ?union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The recommended number of doses to achieve immunity.
     seriesDoses: ?union(enum) {
         PositiveInt: u32,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Immunization event history and/or evaluation that supports the status and recommendation.
     supportingImmunization: ?[]const Reference = null,
     /// Patient Information that supports the status and recommendation.  This includes patient observations, adverse reactions and allergy/intolerance information.
     supportingPatientInformation: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Another implementation guide that this implementation depends on. Typically, an implementation guide uses value sets, profiles etc.defined in other implementation guides.
@@ -16835,9 +17600,18 @@ pub const Invoice_LineItem = struct {
     chargeItem: union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     },
     /// The price for a ChargeItem may be calculated as a base price with surcharges/deductions that apply in certain conditions. A ChargeItemDefinition resource that defines the prices, factors and conditions that apply to a billing code is currently under development. The priceComponent element can be used to offer transparency to the recipient of the Invoice as to how the prices have been calculated.
     priceComponent: ?[]const Invoice_LineItem_PriceComponent = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Identifies which record considered as the reference to the same real-world occurrence as well as how the items should be evaluated within the collection of linked items.
@@ -17028,6 +17802,7 @@ pub const Medication_Ingredient = struct {
     item: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// Indication of whether this ingredient affects the therapeutic action of the drug.
     isActive: ?bool = null,
@@ -17035,6 +17810,14 @@ pub const Medication_Ingredient = struct {
     _isActive: ?Element = null,
     /// Specifies how many (or how much) of the items there are in this Medication.  For example, 250 mg per tablet.  This is expressed as a ratio where the numerator is 250mg and the denominator is 1 tablet.
     strength: ?Ratio = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information that only applies to packages (not products).
@@ -17105,7 +17888,16 @@ pub const MedicationAdministration_Dosage = struct {
     rate: ?union(enum) {
         Ratio: Ratio,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates who or what performed the event.
@@ -17202,6 +17994,7 @@ pub const MedicationKnowledge_Ingredient = struct {
     item: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// Indication of whether this ingredient affects the therapeutic action of the drug.
     isActive: ?bool = null,
@@ -17209,6 +18002,14 @@ pub const MedicationKnowledge_Ingredient = struct {
     _isActive: ?Element = null,
     /// Specifies how many (or how much) of the items there are in this Medication.  For example, 250 mg per tablet.  This is expressed as a ratio where the numerator is 250mg and the denominator is 1 tablet.
     strength: ?Ratio = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The price of the medication.
@@ -17271,9 +18072,18 @@ pub const MedicationKnowledge_AdministrationGuidelines = struct {
     indication: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Characteristics of the patient that are relevant to the administration guidelines (for example, height, weight, gender, etc.).
     patientCharacteristics: ?[]const MedicationKnowledge_AdministrationGuidelines_PatientCharacteristics = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Categorization of the medication within a formulary or classification system.
@@ -17332,7 +18142,16 @@ pub const MedicationKnowledge_DrugCharacteristic = struct {
         String: []const u8,
         Quantity: Quantity,
         Base64Binary: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Regulatory information about a medication.
@@ -17423,9 +18242,18 @@ pub const MedicationRequest_Substitution = struct {
     allowed: union(enum) {
         Boolean: bool,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     },
     /// Indicates the reason for the substitution, or why substitution must or must not be performed.
     reason: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The product's name, including full name and possibly coded parts.
@@ -17500,6 +18328,7 @@ pub const MedicinalProduct_SpecialDesignation = struct {
     indication: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// For example granted, pending, expired or withdrawn.
     status: ?CodeableConcept = null,
@@ -17509,6 +18338,14 @@ pub const MedicinalProduct_SpecialDesignation = struct {
     _date: ?Element = null,
     /// Animal species for which this applies.
     species: ?CodeableConcept = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Authorization in areas within a country.
@@ -17555,9 +18392,18 @@ pub const MedicinalProductAuthorization_Procedure = struct {
     date: ?union(enum) {
         Period: Period,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Applcations submitted to obtain a marketing authorization.
     application: ?[]const MedicinalProductAuthorization_Procedure = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about the use of the medicinal product in relation to other therapies described as part of the indication.
@@ -17578,7 +18424,16 @@ pub const MedicinalProductContraindication_OtherTherapy = struct {
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about the use of the medicinal product in relation to other therapies described as part of the indication.
@@ -17599,7 +18454,16 @@ pub const MedicinalProductIndication_OtherTherapy = struct {
     medication: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A specified substance that comprises this ingredient.
@@ -17658,7 +18522,16 @@ pub const MedicinalProductInteraction_Interactant = struct {
     item: union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Batch numbering.
@@ -18290,6 +19163,7 @@ pub const Observation_Component = struct {
         Time: []const u8,
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// Provides a reason why the expected value in the element Observation.component.value[x] is missing.
     dataAbsentReason: ?CodeableConcept = null,
@@ -18297,6 +19171,14 @@ pub const Observation_Component = struct {
     interpretation: ?[]const CodeableConcept = null,
     /// Guidance on how to interpret the value by comparison to a normal or recommended range.
     referenceRange: ?[]const Observation_ReferenceRange = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Characteristics for quantitative results of this observation.
@@ -18565,11 +19447,20 @@ pub const Parameters_Parameter = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
     /// If the parameter is a whole resource.
     resource: ?Resource = null,
     /// A named part of a multi-part parameter.
     part: ?[]const Parameters_Parameter = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A contact party (e.g. guardian, partner, friend) for the patient.
@@ -18794,6 +19685,7 @@ pub const PlanDefinition_Action = struct {
     subject: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// A description of when the action should be triggered.
     trigger: ?[]const TriggerDefinition = null,
@@ -18813,6 +19705,7 @@ pub const PlanDefinition_Action = struct {
         Duration: Duration,
         Range: Range,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates who should participate in performing the action described.
     participant: ?[]const PlanDefinition_Action_Participant = null,
@@ -18842,6 +19735,7 @@ pub const PlanDefinition_Action = struct {
     definition: ?union(enum) {
         Canonical: []const u8,
         Uri: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// A reference to a StructureMap resource that defines a transform that can be executed to produce the intent resource using the ActivityDefinition instance as the input.
     transform: ?[]const u8 = null,
@@ -18851,6 +19745,14 @@ pub const PlanDefinition_Action = struct {
     dynamicValue: ?[]const PlanDefinition_Action_DynamicValue = null,
     /// Sub actions that are contained within the action. The behavior of this action determines the functionality of the sub-actions. For example, a selection behavior of at-most-one indicates that of the sub-actions, at most one may be chosen as part of realizing the action definition.
     action: ?[]const PlanDefinition_Action = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The official certifications, training, and licenses that authorize or otherwise pertain to the provision of care by the practitioner.  For example, a medical license issued by a medical board authorizing the practitioner to practice medicine within a certian locality.
@@ -19189,6 +20091,7 @@ pub const RequestGroup_Action = struct {
         Duration: Duration,
         Range: Range,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// The participant that should perform or be responsible for this action.
     participant: ?[]const Reference = null,
@@ -19218,6 +20121,14 @@ pub const RequestGroup_Action = struct {
     resource: ?Reference = null,
     /// Sub actions.
     action: ?[]const RequestGroup_Action = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A characteristic that defines the members of the research element. Multiple characteristics are applied with "and" semantics.
@@ -19238,6 +20149,7 @@ pub const ResearchElementDefinition_Characteristic = struct {
         Canonical: []const u8,
         Expression: Expression,
         DataRequirement: DataRequirement,
+        pub const __fhirChoice = true;
     },
     /// Use UsageContext to define the members of the population, such as Age Ranges, Genders, Settings.
     usageContext: ?[]const UsageContext = null,
@@ -19257,6 +20169,7 @@ pub const ResearchElementDefinition_Characteristic = struct {
         Period: Period,
         Duration: Duration,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates duration from the study initiation.
     studyEffectiveTimeFromStart: ?Duration = null,
@@ -19274,6 +20187,7 @@ pub const ResearchElementDefinition_Characteristic = struct {
         Period: Period,
         Duration: Duration,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates duration from the participant's study entry.
     participantEffectiveTimeFromStart: ?Duration = null,
@@ -19281,6 +20195,14 @@ pub const ResearchElementDefinition_Characteristic = struct {
     participantEffectiveGroupMeasure: ?[]const u8 = null,
     /// Indicates how elements are aggregated within the study effective period.
     _participantEffectiveGroupMeasure: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Describes an expected sequence of events for one of the participants of a study.  E.g. Exposure to drug A, wash-out, exposure to drug B, wash-out, follow-up.
@@ -19345,6 +20267,7 @@ pub const RiskAssessment_Prediction = struct {
     probability: ?union(enum) {
         Decimal: []const u8,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates how likely the outcome is (in the specified timeframe), expressed as a qualitative value (e.g. low, medium, or high).
     qualitativeRisk: ?CodeableConcept = null,
@@ -19356,11 +20279,20 @@ pub const RiskAssessment_Prediction = struct {
     when: ?union(enum) {
         Period: Period,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
     /// Additional information explaining the basis for the prediction.
     rationale: ?[]const u8 = null,
     /// Additional information explaining the basis for the prediction.
     _rationale: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A description of the size of the sample involved in the synthesis.
@@ -19485,6 +20417,7 @@ pub const Specimen_Collection = struct {
     collected: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// The span of time over which the collection of a specimen occurred.
     duration: ?Duration = null,
@@ -19498,7 +20431,16 @@ pub const Specimen_Collection = struct {
     fastingStatus: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Duration: Duration,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Details concerning processing and processing steps for the specimen.
@@ -19525,7 +20467,16 @@ pub const Specimen_Processing = struct {
     time: ?union(enum) {
         DateTime: []const u8,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The container holding the specimen.  The recursive nature of containers; i.e. blood in tube in tray in rack is not addressed here.
@@ -19556,7 +20507,16 @@ pub const Specimen_Container = struct {
     additive: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Specimen conditioned in a container as expected by the testing laboratory.
@@ -19813,7 +20773,16 @@ pub const Substance_Ingredient = struct {
     substance: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Subunits are listed in order of decreasing length; sequences of the same length will be ordered by molecular weight; subunits that have identical sequences will be repeated multiple times.
@@ -20024,11 +20993,20 @@ pub const SubstanceReferenceInformation_Target = struct {
         Quantity: Quantity,
         Range: Range,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Todo.
     amountType: ?CodeableConcept = null,
     /// Todo.
     source: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Many complex materials are fractions of parts of plants, animals, or minerals. Fraction elements are often necessary to define both Substances and Specified Group 1 Substances. For substances derived from Plants, fraction information will be captured at the Substance information level ( . Oils, Juices and Exudates). Additional information for Extracts, such as extraction solvent composition, will be captured at the Specified Substance Group 1 information level. For plasma-derived products fraction information will be captured at the Substance and the Specified Substance Group 1 levels.
@@ -20133,7 +21111,16 @@ pub const SubstanceSpecification_Moiety = struct {
     amount: ?union(enum) {
         Quantity: Quantity,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// General specifications for this substance, including how it is related to other substances.
@@ -20160,12 +21147,22 @@ pub const SubstanceSpecification_Property = struct {
     definingSubstance: ?union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Quantitative value for this property.
     amount: ?union(enum) {
         Quantity: Quantity,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Structural information.
@@ -20286,6 +21283,7 @@ pub const SubstanceSpecification_Relationship = struct {
     substance: ?union(enum) {
         Reference: Reference,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// For example "salt to parent", "active moiety", "starting material".
     relationship: ?CodeableConcept = null,
@@ -20299,6 +21297,7 @@ pub const SubstanceSpecification_Relationship = struct {
         Range: Range,
         Ratio: Ratio,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// For use when the numeric.
     amountRatioLowLimit: ?Ratio = null,
@@ -20306,6 +21305,14 @@ pub const SubstanceSpecification_Relationship = struct {
     amountType: ?CodeableConcept = null,
     /// Supporting literature.
     source: ?[]const Reference = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The item that is being delivered or has been supplied.
@@ -20326,7 +21333,16 @@ pub const SupplyDelivery_SuppliedItem = struct {
     item: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Specific parameters for the ordered item.  For example, the size of the indicated item.
@@ -20349,7 +21365,16 @@ pub const SupplyRequest_Parameter = struct {
         Quantity: Quantity,
         Range: Range,
         Boolean: bool,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// If the Task.focus is a request resource and the task is seeking fulfillment (i.e. is asking for the request to be actioned), this element identifies any limitations on what parts of the referenced request should be actioned.
@@ -20440,7 +21465,16 @@ pub const Task_Input = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Outputs produced by the Task.
@@ -20509,7 +21543,16 @@ pub const Task_Output = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Software that is covered by this terminology capability statement.  It is used when the statement describes the capabilities of a particular software version, independent of an installation.
@@ -21187,7 +22230,16 @@ pub const DataRequirement_DateFilter = struct {
         DateTime: []const u8,
         Period: Period,
         Duration: Duration,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Specifies the order of the results to be returned.
@@ -21222,13 +22274,23 @@ pub const Dosage_DoseAndRate = struct {
     dose: ?union(enum) {
         Range: Range,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     } = null,
     /// Amount of medication per unit of time.
     rate: ?union(enum) {
         Ratio: Ratio,
         Range: Range,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates that the element is sliced into a set of alternative definitions (i.e. in a structure definition, there are multiple different constraints on a single element in the base resource). Slicing can be used in any resource that has cardinality ..* on the base resource, or any resource with a choice of types. The set of slices is any elements that come after this in the element sequence that have the same path, until a shorter path occurs (the shorter path terminates the set).
@@ -21371,7 +22433,16 @@ pub const ElementDefinition_Example = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Formal constraints such as co-occurrence and other constraints that can be computationally evaluated within the context of the instance.
@@ -21487,6 +22558,7 @@ pub const Timing_Repeat = struct {
         Duration: Duration,
         Range: Range,
         Period: Period,
+        pub const __fhirChoice = true;
     } = null,
     /// A total count of the desired number of repetitions across the duration of the entire timing specification. If countMax is present, this element indicates the lower bound of the allowed range of count values.
     count: ?u32 = null,
@@ -21544,6 +22616,14 @@ pub const Timing_Repeat = struct {
     offset: ?u32 = null,
     /// The number of minutes from the event. If the event code does not indicate whether the minutes is before or after the event, then the offset is assumed to be after the event.
     _offset: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information on the possible cause of the event.
@@ -21612,7 +22692,16 @@ pub const AuditEvent_Entity_Detail = struct {
     value: union(enum) {
         String: []const u8,
         Base64Binary: []const u8,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about the search process that lead to the creation of this entry.
@@ -21918,6 +23007,7 @@ pub const CarePlan_Activity_Detail = struct {
         Timing: Timing,
         Period: Period,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies the facility where the activity will occur; e.g. home, hospital, specific clinic, etc.
     location: ?Reference = null,
@@ -21927,6 +23017,7 @@ pub const CarePlan_Activity_Detail = struct {
     product: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies the quantity expected to be consumed in a given day.
     dailyAmount: ?Quantity = null,
@@ -21936,6 +23027,14 @@ pub const CarePlan_Activity_Detail = struct {
     description: ?[]const u8 = null,
     /// This provides a textual description of constraints on the intended activity occurrence, including relation to other activities.  It may also include objectives, pre-conditions and end-conditions.  Finally, it may convey specifics about the activity such as body site, method, route, etc.
     _description: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The price for a ChargeItem may be calculated as a base price with surcharges/deductions that apply in certain conditions. A ChargeItemDefinition resource that defines the prices, factors and conditions that apply to a billing code is currently under development. The priceComponent element can be used to offer transparency to the recipient of the Invoice of how the prices have been calculated.
@@ -22141,7 +23240,16 @@ pub const CodeSystem_Concept_Property = struct {
         Boolean: bool,
         DateTime: []const u8,
         Decimal: []const u8,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Mappings for an individual concept in the source to one or more concepts in the target.
@@ -22391,6 +23499,7 @@ pub const Contract_Term_Action = struct {
         DateTime: []const u8,
         Period: Period,
         Timing: Timing,
+        pub const __fhirChoice = true;
     } = null,
     /// Who or what initiated the action and has responsibility for its activation.
     requester: ?[]const Reference = null,
@@ -22426,6 +23535,14 @@ pub const Contract_Term_Action = struct {
     securityLabelNumber: ?[]const u32 = null,
     /// Security labels that protects the action.
     _securityLabelNumber: ?[]const Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A suite of codes indicating exceptions or reductions to patient costs and their effective periods.
@@ -22462,7 +23579,16 @@ pub const CoverageEligibilityRequest_Item_Diagnosis = struct {
     diagnosis: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Benefits and optionally current balances, and authorization details by category or service.
@@ -22760,12 +23886,22 @@ pub const ExplanationOfBenefit_BenefitBalance_Financial = struct {
         UnsignedInt: u32,
         String: []const u8,
         Money: Money,
+        pub const __fhirChoice = true;
     } = null,
     /// The quantity of the benefit which have been consumed to date.
     used: ?union(enum) {
         UnsignedInt: u32,
         Money: Money,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Potential target for the link.
@@ -22916,11 +24052,20 @@ pub const ImplementationGuide_Definition_Resource = struct {
     example: ?union(enum) {
         Boolean: bool,
         Canonical: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Reference to the id of the grouping this resource appears in.
     groupingId: ?[]const u8 = null,
     /// Reference to the id of the grouping this resource appears in.
     _groupingId: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A page / section in the implementation guide. The root page is the implementation guide home page.
@@ -22939,6 +24084,7 @@ pub const ImplementationGuide_Definition_Page = struct {
     name: union(enum) {
         Url: []const u8,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// A short title used to represent this page in navigational structures such as table of contents, bread crumbs, etc.
     title: []const u8,
@@ -22950,6 +24096,14 @@ pub const ImplementationGuide_Definition_Page = struct {
     _generation: ?Element = null,
     /// Nested Pages/Sections under this page.
     page: ?[]const ImplementationGuide_Definition_Page = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Defines how IG is built by tools.
@@ -23018,11 +24172,20 @@ pub const ImplementationGuide_Manifest_Resource = struct {
     example: ?union(enum) {
         Boolean: bool,
         Canonical: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// The relative path for primary page for this resource within the IG.
     relativePath: ?[]const u8 = null,
     /// The relative path for primary page for this resource within the IG.
     _relativePath: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Information about a page within the IG.
@@ -23263,11 +24426,20 @@ pub const MedicationKnowledge_AdministrationGuidelines_PatientCharacteristics = 
     characteristic: union(enum) {
         CodeableConcept: CodeableConcept,
         Quantity: Quantity,
+        pub const __fhirChoice = true;
     },
     /// The specific characteristic (e.g. height, weight, gender, etc.).
     value: ?[]const []const u8 = null,
     /// The specific characteristic (e.g. height, weight, gender, etc.).
     _value: ?[]const Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Specifies if changes are allowed when dispensing a medication from a regulatory perspective.
@@ -23572,7 +24744,16 @@ pub const NutritionOrder_EnteralFormula_Administration = struct {
     rate: ?union(enum) {
         Quantity: Quantity,
         Ratio: Ratio,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Binds to a value set if this parameter is coded (code, Coding, CodeableConcept).
@@ -23638,9 +24819,18 @@ pub const PlanDefinition_Goal_Target = struct {
         Quantity: Quantity,
         Range: Range,
         CodeableConcept: CodeableConcept,
+        pub const __fhirChoice = true;
     } = null,
     /// Indicates the timeframe after the start of the goal in which the goal should be met.
     due: ?Duration = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// An expression that describes applicability criteria or start/stop conditions for the action.
@@ -23687,7 +24877,16 @@ pub const PlanDefinition_Action_RelatedAction = struct {
     offset: ?union(enum) {
         Duration: Duration,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Indicates who should participate in performing the action described.
@@ -23762,7 +24961,16 @@ pub const Questionnaire_Item_EnableWhen = struct {
         Coding: Coding,
         Quantity: Quantity,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// One of the permitted answers for a "choice" or "open-choice" question.
@@ -23785,11 +24993,20 @@ pub const Questionnaire_Item_AnswerOption = struct {
         String: []const u8,
         Coding: Coding,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
     /// Indicates whether the answer value is selected when the list of possible answers is initially shown.
     initialSelected: ?bool = null,
     /// Indicates whether the answer value is selected when the list of possible answers is initially shown.
     _initialSelected: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// One or more values that should be pre-populated in the answer when initially rendering the questionnaire for user input.
@@ -23818,7 +25035,16 @@ pub const Questionnaire_Item_Initial = struct {
         Coding: Coding,
         Quantity: Quantity,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The respondent's answer(s) to the question.
@@ -23847,9 +25073,18 @@ pub const QuestionnaireResponse_Item_Answer = struct {
         Coding: Coding,
         Quantity: Quantity,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Nested groups and/or questions found within this particular answer.
     item: ?[]const QuestionnaireResponse_Item = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// An expression that describes applicability criteria, or start/stop conditions for the action.
@@ -23896,7 +25131,16 @@ pub const RequestGroup_Action_RelatedAction = struct {
     offset: ?union(enum) {
         Duration: Duration,
         Range: Range,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// A description of the precision of the estimate for the effect.
@@ -23975,6 +25219,7 @@ pub const SpecimenDefinition_TypeTested_Container = struct {
     minimumVolume: ?union(enum) {
         Quantity: Quantity,
         String: []const u8,
+        pub const __fhirChoice = true;
     } = null,
     /// Substance introduced in the kind of container to preserve, maintain or enhance the specimen. Examples: Formalin, Citrate, EDTA.
     additive: ?[]const SpecimenDefinition_TypeTested_Container_Additive = null,
@@ -23982,6 +25227,14 @@ pub const SpecimenDefinition_TypeTested_Container = struct {
     preparation: ?[]const u8 = null,
     /// Special processing that should be applied to the container for this kind of specimen.
     _preparation: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Set of instructions for preservation/transport of the specimen at a defined temperature interval, prior the testing process.
@@ -24593,7 +25846,16 @@ pub const ValueSet_Expansion_Parameter = struct {
         Uri: []const u8,
         Code: []const u8,
         DateTime: []const u8,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// The codes that are contained in the value set expansion.
@@ -24932,7 +26194,16 @@ pub const Contract_Term_Offer_Answer = struct {
         Coding: Coding,
         Quantity: Quantity,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Circumstance of the asset.
@@ -24973,6 +26244,7 @@ pub const Contract_Term_Asset_ValuedItem = struct {
     entity: ?union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     } = null,
     /// Identifies a Contract Valued Item instance.
     identifier: ?Identifier = null,
@@ -25014,6 +26286,14 @@ pub const Contract_Term_Asset_ValuedItem = struct {
     securityLabelNumber: ?[]const u32 = null,
     /// A set of security labels that define which terms are controlled by this condition.
     _securityLabelNumber: ?[]const Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Entity of the action.
@@ -25053,13 +26333,23 @@ pub const CoverageEligibilityResponse_Insurance_Item_Benefit = struct {
         UnsignedInt: u32,
         String: []const u8,
         Money: Money,
+        pub const __fhirChoice = true;
     } = null,
     /// The quantity of the benefit which have been consumed to date.
     used: ?union(enum) {
         UnsignedInt: u32,
         String: []const u8,
         Money: Money,
+        pub const __fhirChoice = true;
     } = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Each interaction or action.
@@ -25394,7 +26684,16 @@ pub const SpecimenDefinition_TypeTested_Container_Additive = struct {
     additive: union(enum) {
         CodeableConcept: CodeableConcept,
         Reference: Reference,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Source inputs to the mapping.
@@ -25477,6 +26776,7 @@ pub const StructureMap_Group_Rule_Source = struct {
         UsageContext: UsageContext,
         Dosage: Dosage,
         Meta: Meta,
+        pub const __fhirChoice = true;
     } = null,
     /// Optional field for this source.
     element: ?[]const u8 = null,
@@ -25502,6 +26802,14 @@ pub const StructureMap_Group_Rule_Source = struct {
     logMessage: ?[]const u8 = null,
     /// A FHIRPath expression which specifies a message to put in the transform log when content matching the source rule is found.
     _logMessage: ?Element = null,
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Content to create because of this mapping rule.
@@ -26045,7 +27353,16 @@ pub const StructureMap_Group_Rule_Target_Parameter = struct {
         Boolean: bool,
         Integer: i32,
         Decimal: []const u8,
+        pub const __fhirChoice = true;
     },
+
+    pub fn jsonParse(allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStruct(@This(), allocator, source, options);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
 };
 
 /// Header elements would be used to set HTTP headers.
@@ -26094,8 +27411,6 @@ pub const ValueSet_Compose_Include_Concept_Designation = struct {
     _value: ?Element = null,
 };
 
-const shared = @import("../../shared/mod.zig");
-const std = @import("std");
 pub const Resource = union(enum) {
     Account: Account,
     ActivityDefinition: ActivityDefinition,

@@ -171,3 +171,110 @@ test "stringifyResourceUnion emits resourceType for the active variant" {
 
     try testing.expect(std.mem.indexOf(u8, out.written(), "\"resourceType\":\"Patient\"") != null);
 }
+
+test "Patient's deceased choice field survives when nested inside a Bundle" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const allocator = arena.allocator();
+
+    const json_text =
+        \\{
+        \\  "resourceType": "Bundle",
+        \\  "type": "collection",
+        \\  "entry": [
+        \\    {
+        \\      "resource": {
+        \\        "resourceType": "Patient",
+        \\        "id": "example",
+        \\        "deceasedBoolean": true
+        \\      }
+        \\    }
+        \\  ]
+        \\}
+    ;
+
+    const bundle = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Bundle,
+        allocator,
+        json_text,
+        .{},
+    );
+
+    const resource = bundle.entry.?[0].resource.?;
+    try testing.expect(resource == .Patient);
+    try testing.expect(resource.Patient.deceased != null);
+    try testing.expect(resource.Patient.deceased.? == .Boolean);
+    try testing.expectEqual(true, resource.Patient.deceased.?.Boolean);
+}
+
+test "Patient parses deceasedBoolean choice variant" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const allocator = arena.allocator();
+
+    const json_text =
+        \\{
+        \\  "resourceType": "Patient",
+        \\  "id": "example",
+        \\  "deceasedBoolean": true
+        \\}
+    ;
+
+    const patient = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Patient,
+        allocator,
+        json_text,
+        .{},
+    );
+
+    try testing.expect(patient.deceased != null);
+    try testing.expect(patient.deceased.? == .Boolean);
+    try testing.expectEqual(true, patient.deceased.?.Boolean);
+}
+
+test "Patient parses deceasedDateTime choice variant" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const allocator = arena.allocator();
+
+    const json_text =
+        \\{
+        \\  "resourceType": "Patient",
+        \\  "id": "example",
+        \\  "deceasedDateTime": "2024-01-01"
+        \\}
+    ;
+
+    const patient = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Patient,
+        allocator,
+        json_text,
+        .{},
+    );
+
+    try testing.expect(patient.deceased != null);
+    try testing.expect(patient.deceased.? == .DateTime);
+    try testing.expectEqualStrings("2024-01-01", patient.deceased.?.DateTime);
+}
+
+test "Patient leaves deceased null when neither choice key present" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const allocator = arena.allocator();
+
+    const json_text =
+        \\{
+        \\  "resourceType": "Patient",
+        \\  "id": "example"
+        \\}
+    ;
+
+    const patient = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Patient,
+        allocator,
+        json_text,
+        .{},
+    );
+
+    try testing.expect(patient.deceased == null);
+}
