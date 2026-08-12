@@ -10,11 +10,11 @@ Mirrored to Github for visibility.
 
 [Kanban board on Codeberg](https://codeberg.org/rsarv3006/fhir-zig/projects/60386)
 
-Currently a major work in progress. Good news though! The R4 and R4 base type files are generated and seem to be (mostly) correct from what I can tell. Further testing needed for sure.
+Currently the generated types are done and wired up for JSON serialization and deserialization.
 
 ## RoadMap
 
-### Step 1: Codegen
+### Step 1: Codegen - Done
 
 Step One is to build valid, robust and most importantly working Codegen of FHIR types in Zig. This addresses a large gap in the Zig ecosystem and it also a great learning Experience. Ensure compatibility with standard FHIR versions and the common IG versions as well.
 
@@ -27,9 +27,15 @@ STREAMING VALIDATOR - absolute must, built from the ground up to stream
 
 Make sure the validator is on par w/ the standard benchmark and minimize memory usage.
 
-## Output
+## Notes
 
-built schema files are in the output folder
+### Emit Nulls
+
+Zig stringify defaults to writing all fields even if they're null. If you don't like it then you can set the field in the options as below.
+
+```zig
+    try std.json.Stringify.value(resourcesParsed.value, .{ .whitespace = .indent_2, .emit_null_optional_fields = false }, writer);
+```
 
 ## AI Policy
 
