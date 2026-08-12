@@ -73,6 +73,11 @@ fn generateZigSourceFhirOneOf(arena: std.mem.Allocator, fhirTypeOneOf: ir.FhirTy
         try buffer.appendSlice(arena, "    pub fn jsonStringify(self: Resource, jws: anytype) !void {\n");
         try buffer.appendSlice(arena, "        return shared.stringifyResourceUnion(Resource, self, jws);\n");
         try buffer.appendSlice(arena, "    }\n\n");
+
+        try buffer.appendSlice(arena, "\n");
+        try buffer.appendSlice(arena, "    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {\n");
+        try buffer.appendSlice(arena, "        return shared.parseResourceUnionFromValue (@This(), allocator, source, options);\n");
+        try buffer.appendSlice(arena, "    }\n\n");
     }
 
     try buffer.appendSlice(arena, "};\n");
@@ -173,9 +178,9 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
         try buffer.appendSlice(arena, "    }\n\n");
 
         // json stringify
-        // try buffer.appendSlice(arena, "    pub fn jsonStringify(self: Resource, jws: anytype) !void {\n");
-        // try buffer.appendSlice(arena, "        return shared.stringifyResourceUnion(Resource, self, jws);\n");
-        // try buffer.appendSlice(arena, "    }\n\n");
+        try buffer.appendSlice(arena, "    pub fn jsonStringify(self: @This(), jws: anytype) !void {\n");
+        try buffer.appendSlice(arena, "        return shared.stringifyFhirStruct(@This(), self, jws);\n");
+        try buffer.appendSlice(arena, "    }\n\n");
     }
 
     try buffer.appendSlice(arena, "\n};\n\n");

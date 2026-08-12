@@ -278,3 +278,80 @@ test "Patient leaves deceased null when neither choice key present" {
 
     try testing.expect(patient.deceased == null);
 }
+
+test "Bundle<Patient> full round-trip: parse then stringify preserves choice fields" {
+    var arena = std.heap.ArenaAllocator.init(testing.allocator);
+    defer arena.deinit();
+    const allocator = arena.allocator();
+
+    const json_text =
+        \\{
+        \\  "resourceType": "Bundle",
+        \\  "type": "collection",
+        \\  "entry": [
+        \\    {
+        \\      "resource": {
+        \\        "resourceType": "Patient",
+        \\        "id": "example",
+        \\        "active": true,
+        \\        "deceasedBoolean": true,
+        \\        "multipleBirthInteger": 2
+        \\      }
+        \\    }
+        \\  ]
+        \\}
+    ;
+
+    // --- Parse ---
+    const bundle = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Bundle,
+        allocator,
+        json_text,
+        .{},
+    );
+
+    const resource = bundle.entry.?[0].resource.?;
+    try testing.expect(resource == .Patient);
+
+    const patient = resource.Patient;
+    try testing.expectEqualStrings("example", patient.id.?);
+    try testing.expectEqual(true, patient.active.?);
+    try testing.expect(patient.deceased.? == .Boolean);
+    try testing.expectEqual(true, patient.deceased.?.Boolean);
+    try testing.expect(patient.multipleBirth.? == .Integer);
+    try testing.expectEqual(@as(i32, 2), patient.multipleBirth.?.Integer);
+
+    // --- Stringify back out ---
+    var out: std.Io.Writer.Allocating = .init(allocator);
+    try std.json.Stringify.value(bundle, .{}, &out.writer);
+
+    const written = out.written();
+
+    // Spot-check the fields that matter most: choice fields under their suffixed keys
+    try testing.expect(std.mem.indexOf(u8, written, "\"resourceType\":\"Patient\"") != null);
+    try testing.expect(std.mem.indexOf(u8, written, "\"deceasedBoolean\":true") != null);
+    try testing.expect(std.mem.indexOf(u8, written, "\"multipleBirthInteger\":2") != null);
+
+    // Confirm the bare (unsuffixed) field names never appear — proves suffixing, not field-name-as-is
+    try testing.expect(std.mem.indexOf(u8, written, "\"deceased\":") == null);
+    try testing.expect(std.mem.indexOf(u8, written, "\"multipleBirth\":") == null);
+
+    // --- Full round-trip: reparse the stringified output, confirm it matches the original ---
+    const reparsed_bundle = try std.json.parseFromSliceLeaky(
+        fhir.r4.generated.Bundle,
+        allocator,
+        written,
+        .{},
+    );
+
+    const reparsed_resource = reparsed_bundle.entry.?[0].resource.?;
+    try testing.expect(reparsed_resource == .Patient);
+
+    const reparsed_patient = reparsed_resource.Patient;
+    try testing.expectEqualStrings("example", reparsed_patient.id.?);
+    try testing.expectEqual(true, reparsed_patient.active.?);
+    try testing.expect(reparsed_patient.deceased.? == .Boolean);
+    try testing.expectEqual(true, reparsed_patient.deceased.?.Boolean);
+    try testing.expect(reparsed_patient.multipleBirth.? == .Integer);
+    try testing.expectEqual(@as(i32, 2), reparsed_patient.multipleBirth.?.Integer);
+}

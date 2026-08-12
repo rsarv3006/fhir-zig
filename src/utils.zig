@@ -6,7 +6,7 @@ pub const fhirPrimitiveZigTypeMap = std.StaticStringMap([]const u8).initComptime
     .{ "unsignedInt", "u32" },
     .{ "positiveInt", "u32" },
     .{ "integer64", "i64" },
-    .{ "decimal", "[]const u8" },
+    .{ "decimal", "shared.Decimal" },
     .{ "string", "[]const u8" },
     .{ "code", "[]const u8" },
     .{ "id", "[]const u8" },

@@ -280,6 +280,10 @@ pub const ActivityDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The ActorDefinition resource is used to describe an actor - a human or an application that plays a role in data exchange, and that may have obligations associated with the role the actor plays.
@@ -398,6 +402,10 @@ pub const ActorDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -554,6 +562,10 @@ pub const AdverseEvent = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Risk of harmful or undesirable, physiological response which is unique to an individual and associated with exposure to a substance.
@@ -635,6 +647,10 @@ pub const AllergyIntolerance = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -900,6 +916,10 @@ pub const ArtifactAssessment = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A record of an event relevant for purposes such as operations, privacy, security, maintenance, and performance analysis.
@@ -974,6 +994,10 @@ pub const AuditEvent = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -1404,6 +1428,10 @@ pub const CapabilityStatement = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Describes the intention of how one or more practitioners intend to deliver care for a particular patient, group or community for a period of time, possibly limited to care for a specific condition or set of conditions.
@@ -1650,6 +1678,10 @@ pub const ChargeItem = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The ChargeItemDefinition resource provides the properties that apply to the (billing) codes necessary to calculate costs and prices. The properties may differ largely depending on type and realm, therefore this resource gives only a rough structure and requires profiling for each type of billing code system.
@@ -1776,6 +1808,10 @@ pub const ChargeItemDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -1907,6 +1943,10 @@ pub const Citation = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -2201,6 +2241,10 @@ pub const ClinicalImpression = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A single issue - either an indication, contraindication, interaction or an undesirable effect for a medicinal product, medication, device or procedure.
@@ -2417,6 +2461,10 @@ pub const CodeSystem = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A clinical or business level record of information being transmitted or shared; e.g. an alert that was sent to a responsible provider, a public health agency communication to a provider/reporter in response to a case report for a reportable condition.
@@ -2597,6 +2645,10 @@ pub const CommunicationRequest = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A compartment definition that defines how resources are accessed on a server.
@@ -2693,6 +2745,10 @@ pub const CompartmentDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -2912,6 +2968,10 @@ pub const ConceptMap = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A clinical condition, problem, diagnosis, or other event, situation, issue, or clinical concept that has risen to a level of concern.
@@ -2996,6 +3056,10 @@ pub const Condition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -3123,6 +3187,10 @@ pub const ConditionDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -3324,6 +3392,10 @@ pub const Contract = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Financial instrument which may be used to reimburse or pay for health care products and services. Includes both insurance and self-payment.
@@ -3482,6 +3554,10 @@ pub const CoverageEligibilityRequest = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// This resource provides eligibility and plan details from the processing of an CoverageEligibilityRequest resource.
@@ -3567,6 +3643,10 @@ pub const CoverageEligibilityResponse = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Indicates an actual or potential clinical issue with or between one or more active or proposed clinical actions for a patient; e.g. Drug-drug interaction, Ineffective treatment frequency, Procedure-condition conflict, gaps in care, etc.
@@ -3643,6 +3723,10 @@ pub const DetectedIssue = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -4137,6 +4221,10 @@ pub const DeviceRequest = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A record of a device being used by a patient where the record is the result of a report from the patient or a clinician.
@@ -4216,6 +4304,10 @@ pub const DeviceUsage = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -4305,6 +4397,10 @@ pub const DiagnosticReport = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -4900,6 +4996,10 @@ pub const EventDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The Evidence Resource provides a machine-interpretable expression of an evidence concept including the evidence variables (e.g., population, exposures/interventions, comparators, outcomes, measured variables, confounding variables), the statistics, and the certainty of this evidence.
@@ -5037,6 +5137,10 @@ pub const Evidence = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The EvidenceReport Resource is a specialized container for a collection of resources and codeable concepts, adapted to support compositions of Evidence, EvidenceVariable, and Citation resources and related concepts.
@@ -5119,6 +5223,10 @@ pub const EvidenceReport = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -5259,6 +5367,10 @@ pub const EvidenceVariable = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A walkthrough of a workflow showing the interaction between systems and the instances shared, possibly including the evolution of instances over time.
@@ -5363,6 +5475,10 @@ pub const ExampleScenario = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -5609,6 +5725,10 @@ pub const FamilyMemberHistory = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Prospective warnings of potential issues when providing care to the patient.
@@ -5843,6 +5963,10 @@ pub const Goal = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A formal computable definition of a graph of resources - that is, a coherent set of resources that form a graph by following references. The Graph Definition resource defines a set and makes rules about the set.
@@ -5949,6 +6073,10 @@ pub const GraphDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -6092,6 +6220,10 @@ pub const GuidanceResponse = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -6435,6 +6567,10 @@ pub const Immunization = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Describes a comparison of an immunization event against published recommendations to determine if the administration is "valid" in relation to those  recommendations.
@@ -6661,6 +6797,10 @@ pub const ImplementationGuide = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -6981,6 +7121,10 @@ pub const Invoice = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The Library resource is a general-purpose container for knowledge asset definitions. It can be used to describe and expose existing knowledge assets such as logic libraries and information model descriptions, as well as to describe a collection of knowledge assets.
@@ -7123,6 +7267,10 @@ pub const Library = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -7535,6 +7683,10 @@ pub const Measure = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The MeasureReport resource contains the results of the calculation of a measure; and optionally a reference to the resources involved in that calculation.
@@ -7746,6 +7898,10 @@ pub const MedicationAdministration = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -8112,6 +8268,10 @@ pub const MedicationStatement = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Detailed definition of a medicinal product, typically for uses other than direct patient care (e.g. regulatory use, drug catalogs, to support prescribing, adverse events management etc.).
@@ -8340,6 +8500,10 @@ pub const MessageDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The header for a message exchange that is either requesting or responding to an action.  The reference(s) that are the subject of the action as well as other information related to the action are typically transmitted in a bundle in which the MessageHeader resource instance is the first resource in the bundle.
@@ -8402,6 +8566,10 @@ pub const MessageHeader = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -8593,6 +8761,10 @@ pub const NamingSystem = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A record of food or fluid that is being consumed by a patient.  A NutritionIntake may indicate that the patient may be consuming the food or fluid now or has consumed the food or fluid in the past.  The source of this information can be the patient, significant other (such as a family member or spouse), or a clinician.  A common scenario where this information is captured is during the history taking process during a patient visit or stay or through an app that tracks food or fluids consumed.   The consumption information may come from sources such as the patient's memory, from a nutrition label,  or from a clinician documenting observed intake.
@@ -8685,6 +8857,10 @@ pub const NutritionIntake = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -8948,6 +9124,10 @@ pub const Observation = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Set of definitional characteristics for a kind of observation or measurement produced or consumed by an orderable health care service.
@@ -9101,6 +9281,10 @@ pub const ObservationDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A formal computable definition of an operation (on the RESTful interface) or a named query (using the search interaction).
@@ -9247,6 +9431,10 @@ pub const OperationDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -9572,6 +9760,10 @@ pub const Patient = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// This resource provides the status of the payment for goods and services rendered, and the request and response resource references.
@@ -9862,6 +10054,10 @@ pub const Person = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// This resource allows for the definition of various types of plans as a sharable, consumable, and executable artifact. The resource is general enough to support the description of a broad range of clinical and non-clinical artifacts such as clinical decision support rules, order sets, protocols, and drug quality specifications.
@@ -10016,6 +10212,10 @@ pub const PlanDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A person who is directly or indirectly involved in the provisioning of healthcare or related services.
@@ -10084,6 +10284,10 @@ pub const Practitioner = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -10257,6 +10461,10 @@ pub const Procedure = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Provenance of a resource is a record that describes entities and processes involved in producing and delivering or otherwise influencing that resource. Provenance provides a critical foundation for assessing authenticity, enabling trust, and allowing reproducibility. Provenance assertions are a form of contextual metadata and can themselves become important records with their own provenance. Provenance statement indicates clinical significance in terms of confidence in authenticity, reliability, and trustworthiness, integrity, and stage in lifecycle (e.g. Document Completion - has the artifact been legally authenticated), all of which may impact security, privacy, and trust policies.
@@ -10327,6 +10535,10 @@ pub const Provenance = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -10448,6 +10660,10 @@ pub const Questionnaire = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -10818,6 +11034,10 @@ pub const Requirements = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A scientific study of nature that sometimes includes processes involved in health and disease. For example, clinical trials are research studies that involve people. These studies may be related to new ways to screen, prevent, diagnose, and treat disease. They may also study certain outcomes and certain groups of people by looking at data collected in the past or future.
@@ -11057,6 +11277,10 @@ pub const RiskAssessment = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A container for slots of time that may be available for booking appointments.
@@ -11263,6 +11487,10 @@ pub const SearchParameter = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A record of a request for service such as diagnostic investigations, treatments, or operations to be performed.
@@ -11393,6 +11621,10 @@ pub const ServiceRequest = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -11657,6 +11889,10 @@ pub const SpecimenDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A definition of a FHIR structure. This resource is used to describe the underlying resources, data types defined in FHIR, and also for describing extensions and constraints on resources and data types.
@@ -11794,6 +12030,10 @@ pub const StructureDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A Map of relationships between 2 structures that can be used to transform data.
@@ -11902,6 +12142,10 @@ pub const StructureMap = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -12167,6 +12411,10 @@ pub const SubscriptionTopic = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -12599,6 +12847,10 @@ pub const SupplyDelivery = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A record of a non-patient specific request for a medication, substance, device, certain types of biologically derived product, and nutrition product used in the healthcare setting.
@@ -12678,6 +12930,10 @@ pub const SupplyRequest = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -12917,6 +13173,10 @@ pub const TerminologyCapabilities = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A plan for executing testing on an artifact or specifications
@@ -13032,6 +13292,10 @@ pub const TestPlan = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A summary of information based on the results of executing a TestScript.
@@ -13080,7 +13344,7 @@ pub const TestReport = struct {
     /// The overall result from the execution of the TestScript.
     _result: ?Element = null,
     /// The final score (percentage of tests passed) resulting from the execution of the TestScript.
-    score: ?[]const u8 = null,
+    score: ?shared.Decimal = null,
     /// The final score (percentage of tests passed) resulting from the execution of the TestScript.
     _score: ?Element = null,
     /// Name of the tester producing this report (Organization or individual).
@@ -13219,6 +13483,10 @@ pub const TestScript = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -13462,6 +13730,10 @@ pub const ValueSet = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Describes validation requirements, source(s), status and dates for one or more elements.
@@ -13699,7 +13971,7 @@ pub const decimal = struct {
     /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The actual value
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The actual value
     _value: ?Element = null,
 };
@@ -13957,7 +14229,7 @@ pub const Age = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -14007,6 +14279,10 @@ pub const Annotation = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -14063,7 +14339,7 @@ pub const Attachment = struct {
     /// The number of frames in a photo. This is used with a multi-page fax, or an imaging acquisition context that takes multiple slices in a single image, or an animated gif. If there is more than one frame, this SHALL have a value in order to alert interface software that a multi-frame capable rendering widget is required.
     _frames: ?Element = null,
     /// The duration of the recording in seconds - for audio and video.
-    duration: ?[]const u8 = null,
+    duration: ?shared.Decimal = null,
     /// The duration of the recording in seconds - for audio and video.
     _duration: ?Element = null,
     /// The number of pages when printed.
@@ -14236,7 +14512,7 @@ pub const Count = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -14307,6 +14583,10 @@ pub const DataRequirement = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// DataType Type: The base class for all re-useable types defined as part of the FHIR Specification.
@@ -14328,7 +14608,7 @@ pub const Distance = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -14408,7 +14688,7 @@ pub const Duration = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -14509,7 +14789,7 @@ pub const ElementDefinition = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -14575,7 +14855,7 @@ pub const ElementDefinition = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -14645,7 +14925,7 @@ pub const ElementDefinition = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -14703,7 +14983,7 @@ pub const ElementDefinition = struct {
         DateTime: []const u8,
         Instant: []const u8,
         Time: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Integer64: i64,
         PositiveInt: u32,
@@ -14717,7 +14997,7 @@ pub const ElementDefinition = struct {
         DateTime: []const u8,
         Instant: []const u8,
         Time: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Integer64: i64,
         PositiveInt: u32,
@@ -14770,6 +15050,10 @@ pub const ElementDefinition = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -14845,7 +15129,7 @@ pub const Extension = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -14902,6 +15186,10 @@ pub const Extension = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -15040,7 +15328,7 @@ pub const MonetaryComponent = struct {
     /// Codes may be used to differentiate between kinds of taxes, surcharges, discounts etc.
     code: ?CodeableConcept = null,
     /// Factor used for calculating this component.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// Factor used for calculating this component.
     _factor: ?Element = null,
     /// Explicit value amount to be used.
@@ -15056,7 +15344,7 @@ pub const Money = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// Numerical value (with implicit precision).
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// Numerical value (with implicit precision).
     _value: ?Element = null,
     /// ISO 4217 Currency Code.
@@ -15179,6 +15467,10 @@ pub const ProductShelfLife = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Quantity Type: A measured amount (or an amount that can potentially be measured). Note that measured amounts include amounts that are not precisely quantified, including amounts involving arbitrary units and floating currencies.
@@ -15190,7 +15482,7 @@ pub const Quantity = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -15338,7 +15630,7 @@ pub const SampledData = struct {
     /// The base quantity that a measured value of zero represents. In addition, this provides the units of the entire measurement series.
     origin: Quantity,
     /// Amount of intervalUnits between samples, e.g. milliseconds for time-based sampling.
-    interval: ?[]const u8 = null,
+    interval: ?shared.Decimal = null,
     /// Amount of intervalUnits between samples, e.g. milliseconds for time-based sampling.
     _interval: ?Element = null,
     /// The measurement unit in which the sample interval is expressed.
@@ -15346,15 +15638,15 @@ pub const SampledData = struct {
     /// The measurement unit in which the sample interval is expressed.
     _intervalUnit: ?Element = null,
     /// A correction factor that is applied to the sampled data points before they are added to the origin.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A correction factor that is applied to the sampled data points before they are added to the origin.
     _factor: ?Element = null,
     /// The lower limit of detection of the measured points. This is needed if any of the data points have the value "L" (lower than detection limit).
-    lowerLimit: ?[]const u8 = null,
+    lowerLimit: ?shared.Decimal = null,
     /// The lower limit of detection of the measured points. This is needed if any of the data points have the value "L" (lower than detection limit).
     _lowerLimit: ?Element = null,
     /// The upper limit of detection of the measured points. This is needed if any of the data points have the value "U" (higher than detection limit).
-    upperLimit: ?[]const u8 = null,
+    upperLimit: ?shared.Decimal = null,
     /// The upper limit of detection of the measured points. This is needed if any of the data points have the value "U" (higher than detection limit).
     _upperLimit: ?Element = null,
     /// The number of sample points at each time point. If this value is greater than one, then the dimensions will be interlaced - all the sample points for a point in time will be recorded at once.
@@ -15471,6 +15763,10 @@ pub const TriggerDefinition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// UsageContext Type: Specifies clinical/business/etc. metadata that can be used to retrieve, index and/or categorize an artifact. This metadata can either be specific to the applicable population (e.g., age category, DRG) or the specific context of care (e.g., venue, care setting, provider of care).
@@ -15498,6 +15794,10 @@ pub const UsageContext = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -15539,6 +15839,10 @@ pub const VirtualServiceDetail = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// An amount of money. With regard to precision, see [Decimal Precision](datatypes.html#precision)
@@ -15550,7 +15854,7 @@ pub const MoneyQuantity = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// How the value should be understood and represented - whether the actual value is greater or less than the stated value due to measurement issues; e.g. if the comparator is "<" , then the real value is < stated value.
@@ -15580,7 +15884,7 @@ pub const SimpleQuantity = struct {
     /// May be used to represent additional information that is not part of the basic definition of the element. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
     extension: ?[]const Extension = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
-    value: ?[]const u8 = null,
+    value: ?shared.Decimal = null,
     /// The value of the measured amount. The value includes an implicit precision in the presentation of the value.
     _value: ?Element = null,
     /// Not allowed to be used in this context
@@ -15832,6 +16136,10 @@ pub const AdministrableProductDefinition_Property = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The path by which the product is taken into or makes contact with the body. In some regions this is referred to as the licenced or approved route. RouteOfAdministration cannot be used when the 'formOf' product already uses MedicinalProductDefinition.route (and vice versa).
@@ -15908,6 +16216,10 @@ pub const AdverseEvent_SuspectEntity = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The contributing factors suspected to have increased the probability or severity of the adverse event.
@@ -15935,6 +16247,10 @@ pub const AdverseEvent_ContributingFactor = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -15964,6 +16280,10 @@ pub const AdverseEvent_PreventiveAction = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The ameliorating action taken after the adverse event occured in order to reduce the extent of harm.
@@ -15992,6 +16312,10 @@ pub const AdverseEvent_MitigatingAction = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Supporting information relevant to the event.
@@ -16019,6 +16343,10 @@ pub const AdverseEvent_SupportingInfo = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -16251,6 +16579,10 @@ pub const AuditEvent_Agent = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The actor that is reporting the event.
@@ -16331,6 +16663,10 @@ pub const BiologicallyDerivedProduct_Collection = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A property that is specific to this BiologicallyDerviedProduct instance.
@@ -16367,6 +16703,10 @@ pub const BiologicallyDerivedProduct_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -16658,6 +16998,10 @@ pub const CareTeam_Participant = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Indicates who or what performed or participated in the charged service.
@@ -16888,6 +17232,10 @@ pub const Claim_Event = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The members of the team who provided the products and services.
@@ -16964,6 +17312,10 @@ pub const Claim_SupportingInfo = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Information about diagnoses relevant to the claim items.
@@ -16999,6 +17351,10 @@ pub const Claim_Diagnosis = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -17039,6 +17395,10 @@ pub const Claim_Procedure = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -17110,6 +17470,10 @@ pub const Claim_Accident = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A claim line. Either a simple  product or service or a 'group' of details which can each be a simple items or groups of sub-details.
@@ -17180,7 +17544,7 @@ pub const Claim_Item = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -17202,6 +17566,10 @@ pub const Claim_Item = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -17232,6 +17600,10 @@ pub const ClaimResponse_Event = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -17323,7 +17695,7 @@ pub const ClaimResponse_AddItem = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -17349,6 +17721,10 @@ pub const ClaimResponse_AddItem = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -17572,6 +17948,10 @@ pub const ClinicalUseDefinition_Indication = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Specifics for when this is an interaction.
@@ -17757,6 +18137,10 @@ pub const Communication_Payload = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Text, attachment(s), or resource(s) to be communicated to the recipient.
@@ -17785,6 +18169,10 @@ pub const CommunicationRequest_Payload = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -18092,6 +18480,10 @@ pub const ConditionDefinition_Precondition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Questionnaire for this condition.
@@ -18302,6 +18694,10 @@ pub const Contract_Term = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Parties with legal standing in the Contract, including the principal parties, the grantor(s) and grantee(s), which are any person or organization bound by the contract, and any ancillary parties, which facilitate the execution of the contract such as a notary or witness.
@@ -18350,6 +18746,10 @@ pub const Contract_Friendly = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// List of Legal expressions or representations of this Contract.
@@ -18378,6 +18778,10 @@ pub const Contract_Legal = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// List of Computable Policy Rule Language Representations of this Contract.
@@ -18405,6 +18809,10 @@ pub const Contract_Rule = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -18488,6 +18896,10 @@ pub const Coverage_CostToBeneficiary = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Information code for an event with a corresponding date or period.
@@ -18517,6 +18929,10 @@ pub const CoverageEligibilityRequest_Event = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -18631,6 +19047,10 @@ pub const CoverageEligibilityResponse_Event = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -18872,6 +19292,10 @@ pub const Device_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -19122,6 +19546,10 @@ pub const DeviceDefinition_Property = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// An associated device, attached to, used with, communicating with or linking a previous or new device model to the focal device.
@@ -19317,6 +19745,10 @@ pub const DeviceRequest_Parameter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -19878,6 +20310,10 @@ pub const EvidenceVariable_Characteristic = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A grouping for ordinal or polychotomous variables.
@@ -19910,6 +20346,10 @@ pub const EvidenceVariable_Category = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -19993,6 +20433,10 @@ pub const ExampleScenario_Instance = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A group of operations that represents a significant step within a scenario.
@@ -20074,6 +20518,10 @@ pub const ExplanationOfBenefit_Event = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20169,6 +20617,10 @@ pub const ExplanationOfBenefit_SupportingInfo = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Information about diagnoses relevant to the claim items.
@@ -20204,6 +20656,10 @@ pub const ExplanationOfBenefit_Diagnosis = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20244,6 +20700,10 @@ pub const ExplanationOfBenefit_Procedure = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20302,6 +20762,10 @@ pub const ExplanationOfBenefit_Accident = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20373,7 +20837,7 @@ pub const ExplanationOfBenefit_Item = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -20403,6 +20867,10 @@ pub const ExplanationOfBenefit_Item = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20466,7 +20934,7 @@ pub const ExplanationOfBenefit_AddItem = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -20492,6 +20960,10 @@ pub const ExplanationOfBenefit_AddItem = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20659,6 +21131,10 @@ pub const FamilyMemberHistory_Condition = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The significant Procedures (or procedure) that the family member had. This is a repeating section to allow a system to represent more than one procedure per resource, though there is nothing stopping multiple resources - one per procedure.
@@ -20699,6 +21175,10 @@ pub const FamilyMemberHistory_Procedure = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20798,6 +21278,10 @@ pub const Goal_Target = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -20915,6 +21399,10 @@ pub const Group_Characteristic = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -21497,7 +21985,7 @@ pub const InventoryItem_Characteristic = struct {
     value: union(enum) {
         String: []const u8,
         Integer: i32,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Boolean: bool,
         Url: []const u8,
         DateTime: []const u8,
@@ -21517,6 +22005,10 @@ pub const InventoryItem_Characteristic = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -21628,6 +22120,10 @@ pub const Invoice_LineItem = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Identifies which record considered as the reference to the same real-world occurrence as well as how the items should be evaluated within the collection of linked items.
@@ -21689,15 +22185,15 @@ pub const Location_Position = struct {
     /// Modifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).
     modifierExtension: ?[]const Extension = null,
     /// Longitude. The value domain and the interpretation are the same as for the text of the longitude element in KML (see notes on Location main page).
-    longitude: []const u8,
+    longitude: shared.Decimal,
     /// Longitude. The value domain and the interpretation are the same as for the text of the longitude element in KML (see notes on Location main page).
     _longitude: ?Element = null,
     /// Latitude. The value domain and the interpretation are the same as for the text of the latitude element in KML (see notes on Location main page).
-    latitude: []const u8,
+    latitude: shared.Decimal,
     /// Latitude. The value domain and the interpretation are the same as for the text of the latitude element in KML (see notes on Location main page).
     _latitude: ?Element = null,
     /// Altitude. The value domain and the interpretation are the same as for the text of the altitude element in KML (see notes on Location main page).
-    altitude: ?[]const u8 = null,
+    altitude: ?shared.Decimal = null,
     /// Altitude. The value domain and the interpretation are the same as for the text of the altitude element in KML (see notes on Location main page).
     _altitude: ?Element = null,
 };
@@ -21734,6 +22230,10 @@ pub const ManufacturedItemDefinition_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -21843,6 +22343,10 @@ pub const Measure_Group = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The supplemental data criteria for the measure report, specified as either the name of a valid CQL expression within a referenced library, or a valid FHIR Resource Path.
@@ -21915,6 +22419,10 @@ pub const MeasureReport_Group = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Identifies a particular constituent of interest in the product.
@@ -21949,6 +22457,10 @@ pub const Medication_Ingredient = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -22029,6 +22541,10 @@ pub const MedicationAdministration_Dosage = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -22144,6 +22660,10 @@ pub const MedicationKnowledge_Cost = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The program under which the medication is reviewed.
@@ -22213,6 +22733,10 @@ pub const MedicationKnowledge_MedicineClassification = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -22366,6 +22890,10 @@ pub const MedicationRequest_Substitution = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Indicates whether the medication is or is not being consumed or administered.
@@ -22501,6 +23029,10 @@ pub const MedicinalProductDefinition_Characteristic = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Identifies the resource (or resources) that are being addressed by the event.  For example, the Encounter for an admit message or two Account records for a merge.
@@ -22589,6 +23121,10 @@ pub const MessageHeader_Destination = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The source application from which this message originated.
@@ -22630,6 +23166,10 @@ pub const MessageHeader_Source = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -22943,6 +23483,10 @@ pub const NutritionProduct_Characteristic = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Conveys instance-level information about this product item. One or several physical, countable instances or occurrences of the product.
@@ -23081,6 +23625,10 @@ pub const Observation_Component = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -23386,7 +23934,7 @@ pub const Parameters_Parameter = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -23447,6 +23995,10 @@ pub const Parameters_Parameter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -23572,6 +24124,10 @@ pub const PaymentReconciliation_Allocation = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -23850,6 +24406,10 @@ pub const PlanDefinition_Action = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The official qualifications, certifications, accreditations, training, licenses (and other types of educations/skills/capabilities) that authorize or otherwise pertain to the provision of care by the practitioner.  For example, a medical license issued by a medical board of licensure authorizing the practitioner to practice medicine within a certain locality.
@@ -24118,6 +24678,10 @@ pub const RegulatedAuthorization_Case = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A language which may be used to communicate with the related person about the patient's health.
@@ -24249,6 +24813,10 @@ pub const RequestOrchestration_Action = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -24526,14 +25094,14 @@ pub const RiskAssessment_Prediction = struct {
     outcome: ?CodeableConcept = null,
     /// Indicates how likely the outcome is (in the specified timeframe).
     probability: ?union(enum) {
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Range: Range,
         pub const __fhirChoice = true;
     } = null,
     /// Indicates how likely the outcome is (in the specified timeframe), expressed as a qualitative value (e.g. low, medium, or high).
     qualitativeRisk: ?CodeableConcept = null,
     /// Indicates the risk for this particular subject (with their specific characteristics) divided by the risk of the population in general.  (Numbers greater than 1 = higher risk than the population, numbers less than 1 = lower risk.).
-    relativeRisk: ?[]const u8 = null,
+    relativeRisk: ?shared.Decimal = null,
     /// Indicates the risk for this particular subject (with their specific characteristics) divided by the risk of the population in general.  (Numbers greater than 1 = higher risk than the population, numbers less than 1 = lower risk.).
     _relativeRisk: ?Element = null,
     /// Indicates the period of time or age range of the subject to which the specified probability applies.
@@ -24553,6 +25121,10 @@ pub const RiskAssessment_Prediction = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -24622,6 +25194,10 @@ pub const ServiceRequest_PatientInstruction = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A physical feature or landmark on a specimen, highlighted for context by the collector of the specimen (e.g. surgeon), that identifies the type of feature as well as its meaning (e.g. the red ink indicating the resection margin of the right lobe of the excised prostate tissue or wire loop at radiologically suspected tumor location).
@@ -24690,6 +25266,10 @@ pub const Specimen_Collection = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Details concerning processing and processing steps for the specimen.
@@ -24725,6 +25305,10 @@ pub const Specimen_Processing = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25190,6 +25774,10 @@ pub const Substance_Ingredient = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Moiety, for structural modifications.
@@ -25235,6 +25823,10 @@ pub const SubstanceDefinition_Moiety = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25292,6 +25884,10 @@ pub const SubstanceDefinition_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25459,6 +26055,10 @@ pub const SubstanceDefinition_Relationship = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25682,6 +26282,10 @@ pub const SubstanceReferenceInformation_Target = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Many complex materials are fractions of parts of plants, animals, or minerals. Fraction elements are often necessary to define both Substances and Specified Group 1 Substances. For substances derived from Plants, fraction information will be captured at the Substance information level ( . Oils, Juices and Exudates). Additional information for Extracts, such as extraction solvent composition, will be captured at the Specified Substance Group 1 information level. For plasma-derived products fraction information will be captured at the Substance and the Specified Substance Group 1 levels.
@@ -25782,6 +26386,10 @@ pub const SupplyDelivery_SuppliedItem = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Specific parameters for the ordered item.  For example, the size of the indicated item.
@@ -25813,6 +26421,10 @@ pub const SupplyRequest_Parameter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25878,7 +26490,7 @@ pub const Task_Input = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -25935,6 +26547,10 @@ pub const Task_Input = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -25960,7 +26576,7 @@ pub const Task_Output = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -26017,6 +26633,10 @@ pub const Task_Output = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -26566,7 +27186,7 @@ pub const Transport_Input = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -26623,6 +27243,10 @@ pub const Transport_Input = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -26648,7 +27272,7 @@ pub const Transport_Output = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -26705,6 +27329,10 @@ pub const Transport_Output = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -26907,11 +27535,11 @@ pub const VisionPrescription_LensSpecification = struct {
     /// The eye for which the lens specification applies.
     _eye: ?Element = null,
     /// Lens power measured in dioptres (0.25 units).
-    sphere: ?[]const u8 = null,
+    sphere: ?shared.Decimal = null,
     /// Lens power measured in dioptres (0.25 units).
     _sphere: ?Element = null,
     /// Power adjustment for astigmatism measured in dioptres (0.25 units).
-    cylinder: ?[]const u8 = null,
+    cylinder: ?shared.Decimal = null,
     /// Power adjustment for astigmatism measured in dioptres (0.25 units).
     _cylinder: ?Element = null,
     /// Adjustment for astigmatism measured in integer degrees.
@@ -26921,19 +27549,19 @@ pub const VisionPrescription_LensSpecification = struct {
     /// Allows for adjustment on two axis.
     prism: ?[]const VisionPrescription_LensSpecification_Prism = null,
     /// Power adjustment for multifocal lenses measured in dioptres (0.25 units).
-    add: ?[]const u8 = null,
+    add: ?shared.Decimal = null,
     /// Power adjustment for multifocal lenses measured in dioptres (0.25 units).
     _add: ?Element = null,
     /// Contact lens power measured in dioptres (0.25 units).
-    power: ?[]const u8 = null,
+    power: ?shared.Decimal = null,
     /// Contact lens power measured in dioptres (0.25 units).
     _power: ?Element = null,
     /// Back curvature measured in millimetres.
-    backCurve: ?[]const u8 = null,
+    backCurve: ?shared.Decimal = null,
     /// Back curvature measured in millimetres.
     _backCurve: ?Element = null,
     /// Contact lens diameter measured in millimetres.
-    diameter: ?[]const u8 = null,
+    diameter: ?shared.Decimal = null,
     /// Contact lens diameter measured in millimetres.
     _diameter: ?Element = null,
     /// The recommended maximum wear period for the lens.
@@ -27047,6 +27675,10 @@ pub const DataRequirement_DateFilter = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Value filters specify additional constraints on the data for elements other than code-valued or date-valued. Each value filter specifies an additional constraint on the data (i.e. valueFilters are AND'ed, not OR'ed).
@@ -27083,6 +27715,10 @@ pub const DataRequirement_ValueFilter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -27134,6 +27770,10 @@ pub const Dosage_DoseAndRate = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -27233,7 +27873,7 @@ pub const ElementDefinition_Example = struct {
         Code: []const u8,
         Date: []const u8,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Id: []const u8,
         Instant: []const u8,
         Integer: i32,
@@ -27290,6 +27930,10 @@ pub const ElementDefinition_Example = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -27405,11 +28049,11 @@ pub const Timing_Repeat = struct {
     /// If present, indicates that the count is a range - so to perform the action between [count] and [countMax] times.
     _countMax: ?Element = null,
     /// How long this thing happens for when it happens. If durationMax is present, this element indicates the lower bound of the allowed range of the duration.
-    duration: ?[]const u8 = null,
+    duration: ?shared.Decimal = null,
     /// How long this thing happens for when it happens. If durationMax is present, this element indicates the lower bound of the allowed range of the duration.
     _duration: ?Element = null,
     /// If present, indicates that the duration is a range - so to perform the action between [duration] and [durationMax] time length.
-    durationMax: ?[]const u8 = null,
+    durationMax: ?shared.Decimal = null,
     /// If present, indicates that the duration is a range - so to perform the action between [duration] and [durationMax] time length.
     _durationMax: ?Element = null,
     /// The units of time for the duration, in UCUM units
@@ -27427,11 +28071,11 @@ pub const Timing_Repeat = struct {
     /// If present, indicates that the frequency is a range - so to repeat between [frequency] and [frequencyMax] times within the period or period range.
     _frequencyMax: ?Element = null,
     /// Indicates the duration of time over which repetitions are to occur; e.g. to express "3 times per day", 3 would be the frequency and "1 day" would be the period. If periodMax is present, this element indicates the lower bound of the allowed range of the period length.
-    period: ?[]const u8 = null,
+    period: ?shared.Decimal = null,
     /// Indicates the duration of time over which repetitions are to occur; e.g. to express "3 times per day", 3 would be the frequency and "1 day" would be the period. If periodMax is present, this element indicates the lower bound of the allowed range of the period length.
     _period: ?Element = null,
     /// If present, indicates that the period is a range from [period] to [periodMax], allowing expressing concepts such as "do this once every 3-5 days.
-    periodMax: ?[]const u8 = null,
+    periodMax: ?shared.Decimal = null,
     /// If present, indicates that the period is a range from [period] to [periodMax], allowing expressing concepts such as "do this once every 3-5 days.
     _periodMax: ?Element = null,
     /// The units of time for the period in UCUM units
@@ -27463,6 +28107,10 @@ pub const Timing_Repeat = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -27631,6 +28279,10 @@ pub const AuditEvent_Entity_Detail = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Body locations in relation to a specific body landmark (tatoo, scar, other body structure).
@@ -27672,7 +28324,7 @@ pub const Bundle_Entry_Search = struct {
     /// Why this entry is in the result set - whether it's included as a match or because of an _include requirement, or to convey information or warning information about the search process.
     _mode: ?Element = null,
     /// When searching, the server's search ranking score for the entry.
-    score: ?[]const u8 = null,
+    score: ?shared.Decimal = null,
     /// When searching, the server's search ranking score for the entry.
     _score: ?Element = null,
 };
@@ -28252,7 +28904,7 @@ pub const Claim_Item_Detail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -28386,7 +29038,7 @@ pub const ClaimResponse_AddItem_Detail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -28449,6 +29101,10 @@ pub const ClinicalUseDefinition_Interaction_Interactant = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Additional representations for the concept - other languages, aliases, specialized purposes, used for particular purposes, etc.
@@ -28501,7 +29157,7 @@ pub const CodeSystem_Concept_Property = struct {
         Integer: i32,
         Boolean: bool,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         pub const __fhirChoice = true;
     },
 
@@ -28511,6 +29167,10 @@ pub const CodeSystem_Concept_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -28815,6 +29475,10 @@ pub const Contract_Term_Action = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A suite of codes indicating exceptions or reductions to patient costs and their effective periods.
@@ -28860,6 +29524,10 @@ pub const CoverageEligibilityRequest_Item_Diagnosis = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -28982,6 +29650,10 @@ pub const DocumentReference_Content_Profile = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Number of samples in the statistic.
@@ -29039,7 +29711,7 @@ pub const Evidence_Statistic_AttributeEstimate = struct {
     /// The singular quantity of the attribute estimate, for attribute estimates represented as single values; also used to report unit of measure.
     quantity: ?Quantity = null,
     /// Use 95 for a 95% confidence interval.
-    level: ?[]const u8 = null,
+    level: ?shared.Decimal = null,
     /// Use 95 for a 95% confidence interval.
     _level: ?Element = null,
     /// Lower bound of confidence interval.
@@ -29107,6 +29779,10 @@ pub const EvidenceReport_Subject_Characteristic = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The target composition/document of this relationship.
@@ -29173,6 +29849,10 @@ pub const EvidenceVariable_Characteristic_DefinitionByTypeAndValue = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Defines the characteristic as a combination of two or more characteristics.
@@ -29236,6 +29916,10 @@ pub const EvidenceVariable_Characteristic_TimeFromEvent = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -29422,7 +30106,7 @@ pub const ExplanationOfBenefit_Item_Detail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -29490,7 +30174,7 @@ pub const ExplanationOfBenefit_AddItem_Detail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -29544,6 +30228,10 @@ pub const ExplanationOfBenefit_BenefitBalance_Financial = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Inputs for the analysis event.
@@ -29575,6 +30263,10 @@ pub const GenomicStudy_Analysis_Input = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -29685,7 +30377,7 @@ pub const ImagingSelection_Instance_ImageRegion2D = struct {
     _regionType: ?Element = null,
     /// The coordinates describing the image region. Encoded as a set of (column, row) pairs that denote positions in the selected image / frames specified with sub-pixel resolution.
     ///        The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel is 1.0\1.0, and the BRHC of the BRHC pixel is the number of columns\rows in the image / frames. The values must be within the range 0\0 to the number of columns\rows in the image / frames.
-    coordinate: []const []const u8,
+    coordinate: []const shared.Decimal,
     /// The coordinates describing the image region. Encoded as a set of (column, row) pairs that denote positions in the selected image / frames specified with sub-pixel resolution.
     ///        The origin at the TLHC of the TLHC pixel is 0.0\0.0, the BRHC of the TLHC pixel is 1.0\1.0, and the BRHC of the BRHC pixel is the number of columns\rows in the image / frames. The values must be within the range 0\0 to the number of columns\rows in the image / frames.
     _coordinate: ?[]const Element = null,
@@ -29708,7 +30400,7 @@ pub const ImagingSelection_Instance_ImageRegion3D = struct {
     /// Specifies the type of image region.
     _regionType: ?Element = null,
     /// The coordinates describing the image region. Encoded as an ordered set of (x,y,z) triplets (in mm and may be negative) that define a region of interest in the patient-relative Reference Coordinate System defined by ImagingSelection.frameOfReferenceUid element.
-    coordinate: []const []const u8,
+    coordinate: []const shared.Decimal,
     /// The coordinates describing the image region. Encoded as an ordered set of (x,y,z) triplets (in mm and may be negative) that define a region of interest in the patient-relative Reference Coordinate System defined by ImagingSelection.frameOfReferenceUid element.
     _coordinate: ?[]const Element = null,
 };
@@ -29882,6 +30574,10 @@ pub const ImplementationGuide_Definition_Page = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// A set of parameters that defines how the implementation guide is built. The parameters are defined by the relevant tools that build the implementation guides.
@@ -30037,6 +30733,10 @@ pub const Ingredient_Substance_Strength = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -30315,6 +31015,10 @@ pub const MedicationKnowledge_StorageGuideline_EnvironmentalSetting = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Specifies if changes are allowed when dispensing a medication from a regulatory perspective.
@@ -30386,6 +31090,10 @@ pub const MedicationKnowledge_Definitional_Ingredient = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Specifies descriptive properties of the medicine, such as color, shape, imprints, etc.
@@ -30418,6 +31126,10 @@ pub const MedicationKnowledge_Definitional_DrugCharacteristic = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -30525,6 +31237,10 @@ pub const MolecularSequence_Relative_StartingSequence = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -30690,6 +31406,10 @@ pub const NutritionOrder_EnteralFormula_Administration = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Binds to a value set if this parameter is coded (code, Coding, CodeableConcept).
@@ -30766,6 +31486,10 @@ pub const PackagedProductDefinition_Packaging_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -30863,6 +31587,10 @@ pub const PlanDefinition_Goal_Target = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -30998,6 +31726,10 @@ pub const PlanDefinition_Action_RelatedAction = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Indicates who should participate in performing the action described.
@@ -31075,7 +31807,7 @@ pub const Questionnaire_Item_EnableWhen = struct {
     /// A value that the referenced question is tested using the specified operator in order for the item to be enabled.  If there are multiple answers, a match on any of the answers suffices.  If different behavior is desired (all must match, at least 2 must match, etc.), consider using the enableWhenExpression extension.
     answer: union(enum) {
         Boolean: bool,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Date: []const u8,
         DateTime: []const u8,
@@ -31093,6 +31825,10 @@ pub const Questionnaire_Item_EnableWhen = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -31130,6 +31866,10 @@ pub const Questionnaire_Item_AnswerOption = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// One or more values that should be pre-populated in the answer when initially rendering the questionnaire for user input.
@@ -31147,7 +31887,7 @@ pub const Questionnaire_Item_Initial = struct {
     /// The actual value to for an initial answer.
     value: union(enum) {
         Boolean: bool,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Date: []const u8,
         DateTime: []const u8,
@@ -31168,6 +31908,10 @@ pub const Questionnaire_Item_Initial = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The respondent's answer(s) to the question.
@@ -31185,7 +31929,7 @@ pub const QuestionnaireResponse_Item_Answer = struct {
     /// The answer (or one of the answers) provided by the respondent to the question.
     value: union(enum) {
         Boolean: bool,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Date: []const u8,
         DateTime: []const u8,
@@ -31207,6 +31951,10 @@ pub const QuestionnaireResponse_Item_Answer = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -31316,6 +32064,10 @@ pub const RequestOrchestration_Action_RelatedAction = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The participant that should perform or be responsible for this action.
@@ -31357,6 +32109,10 @@ pub const RequestOrchestration_Action_Participant = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -31413,6 +32169,10 @@ pub const ServiceRequest_OrderDetail_Parameter = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The specimen's container.
@@ -31458,6 +32218,10 @@ pub const SpecimenDefinition_TypeTested_Container = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -31931,6 +32695,10 @@ pub const TestPlan_TestCase_TestData = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The test assertions - the expectations of test results from the execution of the test case.
@@ -32176,7 +32944,7 @@ pub const ValueSet_Expansion_Parameter = struct {
         String: []const u8,
         Boolean: bool,
         Integer: i32,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Uri: []const u8,
         Code: []const u8,
         DateTime: []const u8,
@@ -32189,6 +32957,10 @@ pub const ValueSet_Expansion_Parameter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -32271,7 +33043,7 @@ pub const VisionPrescription_LensSpecification_Prism = struct {
     /// Modifier extensions SHALL NOT change the meaning of any elements on Resource or DomainResource (including cannot change the meaning of modifierExtension itself).
     modifierExtension: ?[]const Extension = null,
     /// Amount of prism to compensate for eye alignment in fractional units.
-    amount: []const u8,
+    amount: shared.Decimal,
     /// Amount of prism to compensate for eye alignment in fractional units.
     _amount: ?Element = null,
     /// The relative base, or reference lens edge, for the prism.
@@ -32573,7 +33345,7 @@ pub const Claim_Item_Detail_SubDetail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -32639,7 +33411,7 @@ pub const ClaimResponse_AddItem_Detail_SubDetail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -32729,7 +33501,7 @@ pub const Contract_Term_Offer_Answer = struct {
     /// Response to an offer clause or question text,  which enables selection of values to be agreed to, e.g., the period of participation, the date of occupancy of a rental, warranty duration, or whether biospecimen may be used for further research.
     value: union(enum) {
         Boolean: bool,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Integer: i32,
         Date: []const u8,
         DateTime: []const u8,
@@ -32749,6 +33521,10 @@ pub const Contract_Term_Offer_Answer = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -32803,11 +33579,11 @@ pub const Contract_Term_Asset_ValuedItem = struct {
     /// A Contract Valued Item unit valuation measure.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of the Contract Valued Item delivered. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of the Contract Valued Item delivered. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// An amount that expresses the weighting (based on difficulty, cost and/or resource intensiveness) associated with the Contract Valued Item delivered. The concept of Points allows for assignment of point values for a Contract Valued Item, such that a monetary amount can be assigned to each point.
-    points: ?[]const u8 = null,
+    points: ?shared.Decimal = null,
     /// An amount that expresses the weighting (based on difficulty, cost and/or resource intensiveness) associated with the Contract Valued Item delivered. The concept of Points allows for assignment of point values for a Contract Valued Item, such that a monetary amount can be assigned to each point.
     _points: ?Element = null,
     /// Expresses the product of the Contract Valued Item unitQuantity and the unitPriceAmt. For example, the formula: unit Quantity * unit Price (Cost per Point) * factor Number  * points = net Amount. Quantity, factor and points are assumed to be 1 if not supplied.
@@ -32839,6 +33615,10 @@ pub const Contract_Term_Asset_ValuedItem = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -32895,6 +33675,10 @@ pub const CoverageEligibilityResponse_Insurance_Item_Benefit = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33029,7 +33813,7 @@ pub const ExplanationOfBenefit_Item_Detail_SubDetail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -33077,7 +33861,7 @@ pub const ExplanationOfBenefit_AddItem_Detail_SubDetail = struct {
     /// If the item is not a group then this is the fee for the product or service, otherwise this is the total of the fees for the details of the group.
     unitPrice: ?Money = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
-    factor: ?[]const u8 = null,
+    factor: ?shared.Decimal = null,
     /// A real number that represents a multiplier used in determining the overall value of services delivered and/or goods received. The concept of a Factor allows for a discount or surcharge multiplier to be applied to a monetary amount.
     _factor: ?Element = null,
     /// The total of taxes applicable for this product or service.
@@ -33128,6 +33912,10 @@ pub const Ingredient_Substance_Strength_ReferenceStrength = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33238,6 +34026,10 @@ pub const MeasureReport_Group_Stratifier_Stratum = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// Dosage for the medication for the specific guidelines.
@@ -33286,6 +34078,10 @@ pub const MedicationKnowledge_IndicationGuideline_DosingGuideline_PatientCharact
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33356,6 +34152,10 @@ pub const SpecimenDefinition_TypeTested_Container_Additive = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33578,6 +34378,10 @@ pub const TestPlan_TestCase_TestRun_Script = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33899,7 +34703,7 @@ pub const ValueSet_Expansion_Contains_Property = struct {
         Integer: i32,
         Boolean: bool,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         pub const __fhirChoice = true;
     },
     /// A subproperty value for this concept.
@@ -33911,6 +34715,10 @@ pub const ValueSet_Expansion_Contains_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -33957,7 +34765,7 @@ pub const ConceptMap_Group_Element_Target_Property = struct {
         Integer: i32,
         Boolean: bool,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Code: []const u8,
         pub const __fhirChoice = true;
     },
@@ -33968,6 +34776,10 @@ pub const ConceptMap_Group_Element_Target_Property = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34007,6 +34819,10 @@ pub const ConceptMap_Group_Element_Target_DependsOn = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34067,6 +34883,10 @@ pub const MeasureReport_Group_Stratifier_Stratum_Component = struct {
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
     }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
+    }
 };
 
 /// The populations that make up the stratum, one for each type of population appropriate to the measure.
@@ -34117,7 +34937,7 @@ pub const StructureMap_Group_Rule_Target_Parameter = struct {
         String: []const u8,
         Boolean: bool,
         Integer: i32,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         Date: []const u8,
         Time: []const u8,
         DateTime: []const u8,
@@ -34130,6 +34950,10 @@ pub const StructureMap_Group_Rule_Target_Parameter = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34158,6 +34982,10 @@ pub const TestReport_Setup_Action_Assert_Requirement = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34208,6 +35036,10 @@ pub const TestScript_Setup_Action_Assert_Requirement = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34261,7 +35093,7 @@ pub const ValueSet_Expansion_Contains_Property_SubProperty = struct {
         Integer: i32,
         Boolean: bool,
         DateTime: []const u8,
-        Decimal: []const u8,
+        Decimal: shared.Decimal,
         pub const __fhirChoice = true;
     },
 
@@ -34271,6 +35103,10 @@ pub const ValueSet_Expansion_Contains_Property_SubProperty = struct {
 
     pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
         return shared.parseFhirStructFromValue(@This(), allocator, source, options);
+    }
+
+    pub fn jsonStringify(self: @This(), jws: anytype) !void {
+        return shared.stringifyFhirStruct(@This(), self, jws);
     }
 };
 
@@ -34440,5 +35276,9 @@ pub const Resource = union(enum) {
 
     pub fn jsonStringify(self: Resource, jws: anytype) !void {
         return shared.stringifyResourceUnion(Resource, self, jws);
+    }
+
+    pub fn jsonParseFromValue(allocator: std.mem.Allocator, source: std.json.Value, options: std.json.ParseOptions) !@This() {
+        return shared.parseResourceUnionFromValue(@This(), allocator, source, options);
     }
 };

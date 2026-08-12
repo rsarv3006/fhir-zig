@@ -4,6 +4,7 @@ const utils = @import("../utils.zig");
 pub fn parseFhirStruct(comptime T: type, allocator: std.mem.Allocator, source: anytype, options: std.json.ParseOptions) std.json.ParseError(@TypeOf(source.*))!T {
     var opts = options;
     if (opts.max_value_len == null) opts.max_value_len = std.json.default_max_value_len;
+    opts.parse_numbers = false;
 
     const parsedVal = try std.json.Value.jsonParse(allocator, source, opts);
     return try parseFhirStructFromValue(T, allocator, parsedVal, opts);
@@ -64,7 +65,3 @@ pub fn parseChoiceField(comptime FieldUnionType: type, comptime fieldName: []con
 
     return null;
 }
-
-// pub fn stringifyFhirStruct(comptime T: type, self: T, jws: anytype) !void {}
-
-// pub fn stringifyChoiceField(comptime fieldName: []const u8, value: anytype, jws: anytype) !void {}
