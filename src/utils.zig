@@ -94,6 +94,8 @@ const BAD_CHARS = [_][]const u8{
     "/",
     ".",
     ",",
+    ":",
+    ";",
 };
 
 pub fn doesContainCharNotAllowedInName(name: []const u8) bool {

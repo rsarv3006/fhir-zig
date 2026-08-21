@@ -51,6 +51,7 @@ fn buildFromBundle(arena: std.mem.Allocator, bundle: std.json.Parsed(std.json.Va
 
     const entryArrayValue = obj.get("entry") orelse
         return ir.FhirIntermediateRepresentationError.MissingEntryJsonValue;
+    // TODO: If we fail ^ we need to attempt to assume that we've been passed a structured definitions file and parse accordingly
 
     const entryArray = switch (entryArrayValue) {
         .array => |a| a,

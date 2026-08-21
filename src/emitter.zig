@@ -136,7 +136,8 @@ fn generateZigSourceFhirStructure(arena: std.mem.Allocator, fhirStruct: ir.FhirT
                 try buffer.appendSlice(arena, "}\n");
             },
             .ref => |refFieldType| {
-                try buffer.appendSlice(arena, refFieldType);
+                const sanitizedFieldType = try getSanitizedName(arena, refFieldType);
+                try buffer.appendSlice(arena, sanitizedFieldType);
             },
             .choice => |choiceFieldType| {
                 hasChoiceTypeField = true;

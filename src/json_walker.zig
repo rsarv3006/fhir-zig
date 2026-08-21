@@ -1,4 +1,7 @@
 const std = @import("std");
+const thing = @import("./r4/generated/fhir.zig");
+
+const LOOP_COUNT: u32 = 10000;
 
 pub fn walkJsonFile(
     arena: std.mem.Allocator,
@@ -52,6 +55,10 @@ pub fn walkJsonFile(
     var entryArena = std.heap.ArenaAllocator.init(arena);
     defer entryArena.deinit();
 
+    var resourceParsedCount: u32 = 0;
+
+    var start = std.Io.Clock.now(.awake, initIo);
+
     shouldLoop = true;
     while (shouldLoop) {
         const peek = try jsonReader.peekNextTokenType();
@@ -63,15 +70,31 @@ pub fn walkJsonFile(
         _ = entryArena.reset(.retain_capacity);
 
         const entryAllocator = entryArena.allocator();
-        _ = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
+        const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
             .max_value_len = std.json.default_max_value_len,
+            .parse_numbers = false,
         });
 
         // std.debug.print("\n=== entryValue ===\n", .{});
         // std.debug.print("{f}\n", .{std.json.fmt(entryValue, .{ .whitespace = .indent_2 })});
         // std.debug.print("\n==================\n", .{});
 
-        // resource = myCodec.parseResourceFromValue(entry_value, entry_allocator)
+        if (entryValue.object.get("resource")) |otherThing| {
+            const resource = try std.json.parseFromValue(thing.Resource, entryAllocator, otherThing, .{ .parse_numbers = false });
+            resourceParsedCount += 1;
+
+            _ = resource;
+        }
+
+        if (resourceParsedCount % LOOP_COUNT == 0) {
+            const end = std.Io.Clock.now(.awake, initIo);
+            const duration = start.durationTo(end);
+            std.debug.print("Elapsed time: {} ms\n", .{duration.toMilliseconds()});
+
+            std.debug.print("Parsed Resources: {d} - Elapsed Time: {} ms\n", .{ resourceParsedCount, duration.toMilliseconds() });
+
+            start = std.Io.Clock.now(.awake, initIo);
+        }
 
         // validate(resource)
 
