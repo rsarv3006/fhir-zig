@@ -27,6 +27,49 @@ STREAMING VALIDATOR - absolute must, built from the ground up to stream
 
 Make sure the validator is on par w/ the standard benchmark and minimize memory usage.
 
+## Installation
+
+Fetch Fhir Zig:
+
+```shell
+zig fetch --save https://codeberg.org/rsarv3006/fhir-zig/archive/0.0.1.tar.gz
+```
+
+Add the following to your build.zig:
+
+```zig
+    const fhir_zig_dep = b.dependency("fhir_zig", .{
+        .target = target,
+        .optimize = optimize,
+    });
+
+    exe.root_module.addImport("fhir_zig", fhir_zig_dep.module("fhir_zig"));
+```
+
+### Toy Example
+
+```zig
+const std = @import("std");
+const Io = std.Io;
+const fhir_zig = @import("fhir_zig");
+
+pub fn main(init: std.process.Init) !void {
+    const allocator = init.arena.allocator();
+
+    const name: fhir_zig.r4.generated.HumanName = .{
+        .family = "Test",
+        .given = &.{"Mc"},
+    };
+    const patient: fhir_zig.r4.generated.Patient = .{ .id = "123456", .name = &.{name}, .active = true };
+
+    var writer: Io.Writer.Allocating = .init(allocator);
+    defer writer.deinit();
+    try std.json.Stringify.value(patient, .{ .whitespace = .indent_2, .emit_null_optional_fields = false }, &writer.writer);
+    try writer.writer.flush();
+    std.debug.print("{s}\n", .{writer.written()});
+}
+```
+
 ## Notes
 
 ### Emit Nulls
