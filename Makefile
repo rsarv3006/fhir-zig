@@ -1,4 +1,4 @@
-.PHONY: run test clean fmt
+.PHONY: run test clean fmt validate validate-bad
 
 # Run the main application
 run:
@@ -15,3 +15,9 @@ clean:
 
 fmt:
 	zig fmt src/r5/generated/fhir.zig && zig fmt src/r4/generated/fhir.zig
+
+validate:
+	zig build validate -- ./output/fhir/Bobbie849_Bernhard322_ed3a8a4e-5acf-17e4-c35c-7b28fdcfd6fb.json -version 4.0
+
+validate-bad:
+	zig build validate -- ./output/fhir/bad.json -version 4.0

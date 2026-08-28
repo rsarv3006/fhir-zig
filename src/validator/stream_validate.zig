@@ -1,13 +1,16 @@
 const std = @import("std");
-const thing = @import("./r4/generated/fhir.zig");
+const model = @import("model.zig");
+const fhir_zig = @import("fhir_zig");
 
 const LOOP_COUNT: u32 = 10000;
 
-pub fn walkJsonFile(
+pub fn streamValidate(
     arena: std.mem.Allocator,
     initIo: std.Io,
     inputFilePath: []const u8,
+    version: model.SupportedVersion,
 ) !void {
+    _ = version;
     std.debug.print("Walking json file: {s}\n", .{inputFilePath});
     const cwd = std.Io.Dir.cwd();
 
@@ -75,12 +78,8 @@ pub fn walkJsonFile(
             .parse_numbers = false,
         });
 
-        // std.debug.print("\n=== entryValue ===\n", .{});
-        // std.debug.print("{f}\n", .{std.json.fmt(entryValue, .{ .whitespace = .indent_2 })});
-        // std.debug.print("\n==================\n", .{});
-
         if (entryValue.object.get("resource")) |otherThing| {
-            const resource = try std.json.parseFromValue(thing.Resource, entryAllocator, otherThing, .{ .parse_numbers = false });
+            const resource = try std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, otherThing, .{ .parse_numbers = false });
             resourceParsedCount += 1;
 
             _ = resource;
@@ -95,8 +94,5 @@ pub fn walkJsonFile(
 
             start = std.Io.Clock.now(.awake, initIo);
         }
-
-        // validate(resource)
-
     }
 }

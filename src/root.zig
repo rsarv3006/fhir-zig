@@ -9,7 +9,6 @@ const Io = std.Io;
 const ir = @import("intermediate_representation.zig");
 const irTypes = @import("ir.zig");
 const emitter = @import("emitter.zig");
-const walk = @import("json_walker.zig");
 
 fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList([]const u8), fhirVersion: []const u8) !void {
     const start = std.Io.Clock.now(.awake, initIo);
@@ -78,12 +77,6 @@ fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList(
     const end = std.Io.Clock.now(.awake, initIo);
     const duration = start.durationTo(end);
     std.debug.print("Elapsed time: {} ms\n", .{duration.toMilliseconds()});
-}
-
-pub fn pocTestJsonRead(arena: std.mem.Allocator, initIo: Io) !void {
-    const inputFilePath = "/home/rjs/dev/fhir-zig/synthea/output/all_patients.json";
-
-    try walk.walkJsonFile(arena, initIo, inputFilePath);
 }
 
 pub fn emitFhirR4Types(arena: std.mem.Allocator, initIo: Io) !void {

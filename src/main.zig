@@ -5,6 +5,7 @@ const fhir_zig = @import("fhir_zig");
 const Zprof = @import("zprof").Zprof;
 
 pub fn main(init: std.process.Init) !void {
+    _ = init;
     // const arena: std.mem.Allocator = init.arena.allocator();
 
     var debug_alloc: std.heap.DebugAllocator(.{ .stack_trace_frames = 32 }) = .init;
@@ -12,12 +13,10 @@ pub fn main(init: std.process.Init) !void {
 
     var zprof: Zprof(.{}) = .init(debug_alloc.allocator(), undefined);
 
-    const allocator = zprof.allocator();
+    // const allocator = zprof.allocator();
 
     // try fhir_zig.emitFhirR4Types(allocator, init.io);
     // try fhir_zig.emitFhirR5Types(allocator, init.io);
-
-    try fhir_zig.pocTestJsonRead(allocator, init.io);
 
     std.debug.print("Has leaks: {}\n", .{zprof.profiler.hasLeaks()});
 
