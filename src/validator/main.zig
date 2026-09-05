@@ -36,9 +36,14 @@ pub fn main(init: std.process.Init) !void {
         return;
     };
 
-    try streamValidate(arena, init.io, filepath, version);
+    const stdout = std.Io.File.stdout();
+    var buf: [4096]u8 = undefined;
+    var writer = stdout.writer(init.io, &buf);
 
-    std.debug.print("\nFinished validating file: {s}\n", .{filepath});
+    try streamValidate(arena, init.io, filepath, version, &writer.interface);
+    try writer.interface.flush();
+
+    std.debug.print("Finished validating file: {s}\n", .{filepath});
 }
 
 fn convertStringVersionToEnum(versionStr: []const u8) !model.SupportedVersion {

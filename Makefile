@@ -1,4 +1,4 @@
-.PHONY: run test clean fmt validate validate-bad
+.PHONY: run test clean fmt validate validate-bad validate-big validate-patient
 
 # Run the main application
 run:
@@ -21,3 +21,10 @@ validate:
 
 validate-bad:
 	zig build validate -- ./output/fhir/bad.json -version 4.0
+
+validate-big:
+	zig build validate -- ./synthea/output/all_patients.json -version 4.0
+
+validate-patient:
+	zig build validate -- ./output/fhir/patient.json -version 4.0
+
