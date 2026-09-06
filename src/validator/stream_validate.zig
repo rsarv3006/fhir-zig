@@ -27,7 +27,9 @@ pub fn streamValidate(
 
     var bufferedReader = file.reader(initIo, buffer);
 
+    var diagnostics = std.json.Diagnostics{};
     var jsonReader = std.json.Reader.init(arena, &bufferedReader.interface);
+    jsonReader.enableDiagnostics(&diagnostics);
 
     std.debug.assert(try jsonReader.next() == .object_begin);
 
@@ -71,6 +73,7 @@ pub fn streamValidate(
     if (!isBundle) {
         bufferedReader = file.reader(initIo, buffer);
         jsonReader = std.json.Reader.init(arena, &bufferedReader.interface);
+        jsonReader.enableDiagnostics(&diagnostics);
     }
     defer jsonReader.deinit();
 
@@ -97,6 +100,9 @@ pub fn streamValidate(
 
         _ = entryArena.reset(.retain_capacity);
 
+        const entryLine = diagnostics.getLine();
+        const entryCol = diagnostics.getColumn();
+
         const entryAllocator = entryArena.allocator();
         const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
             .max_value_len = std.json.default_max_value_len,
@@ -114,13 +120,14 @@ pub fn streamValidate(
             const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
 
             const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
+            const diag = try std.fmt.allocPrint(entryAllocator, "[{d},{d}]", .{ entryLine, entryCol });
 
             const issue = models.Issue{
                 .severity = .err,
                 .code = "invalid",
                 .details = .{ .text = @errorName(err) },
                 .expression = &[_][]const u8{expr},
-                .diagnostics = null,
+                .diagnostics = diag,
                 .extension = null,
             };
             try issue.write(writer);

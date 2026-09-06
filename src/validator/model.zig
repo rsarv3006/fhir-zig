@@ -30,6 +30,7 @@ pub const Issue = struct {
             @tagName(self.severity),
             if (self.expression) |e| e[0] else "?",
         });
+        if (self.diagnostics) |d| try writer.print(" {s}", .{d});
         if (self.details) |d| try writer.print(": {s}", .{d.text});
         try writer.print("\n", .{});
     }
