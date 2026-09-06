@@ -1,6 +1,7 @@
 const std = @import("std");
 const model = @import("model.zig");
 const fhir_zig = @import("fhir_zig");
+const models = @import("model.zig");
 
 const LOOP_COUNT: u32 = 10000;
 
@@ -77,6 +78,7 @@ pub fn streamValidate(
     defer entryArena.deinit();
 
     var resourceParsedCount: u32 = 0;
+    var failedResourceCount: u32 = 0;
 
     var start = std.Io.Clock.now(.awake, initIo);
 
@@ -110,12 +112,21 @@ pub fn streamValidate(
 
         const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false }) catch |err| {
             const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
-            if (isBundle) {
-                try writer.print("error @ Bundle.entry[{d}].resource ({s}): {s}\n", .{ resourceParsedCount, resourceType, @errorName(err) });
-            } else {
-                try writer.print("error @ {s}: {s}\n", .{ resourceType, @errorName(err) });
-            }
+
+            const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
+
+            const issue = models.Issue{
+                .severity = .err,
+                .code = "invalid",
+                .details = .{ .text = @errorName(err) },
+                .expression = &[_][]const u8{expr},
+                .diagnostics = null,
+                .extension = null,
+            };
+            try issue.write(writer);
+
             resourceParsedCount += 1;
+            failedResourceCount += 1;
             continue;
         };
         resourceParsedCount += 1;
@@ -123,20 +134,20 @@ pub fn streamValidate(
         _ = resource;
 
         if (resourceParsedCount % LOOP_COUNT == 0) {
-            const end = std.Io.Clock.now(.awake, initIo);
-            const duration = start.durationTo(end);
-
-            std.debug.print("Parsed Resources: {d} - Elapsed Time: {} ms\n", .{ resourceParsedCount, duration.toMilliseconds() });
-
+            try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
             start = std.Io.Clock.now(.awake, initIo);
-
             try writer.flush();
         }
     }
 
-    const end = std.Io.Clock.now(.awake, initIo);
-    const duration = start.durationTo(end);
-    std.debug.print("Parsed Resources: {d} - Elapsed Time: {} ms\n", .{ resourceParsedCount, duration.toMilliseconds() });
+    try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
     start = std.Io.Clock.now(.awake, initIo);
     try writer.flush();
+}
+
+fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: u32, start: std.Io.Timestamp) !void {
+    const end = std.Io.Clock.now(.awake, initIo);
+    const duration = start.durationTo(end);
+
+    std.debug.print("Total Resources: {d} Parsed Resources: {d} Failed Resources: {d} - Elapsed Time: {} ms\n", .{ resourceParsedCount, resourceParsedCount - failedResourceCount, failedResourceCount, duration.toMilliseconds() });
 }

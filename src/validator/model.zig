@@ -6,22 +6,33 @@ pub const ValidationOperationOutcome = struct {
     issue: []Issue,
 };
 
-pub const Issue_Details = struct {
+pub const IssueDetails = struct {
     text: []const u8,
 };
 
-pub const Issue_Extension = struct {
+pub const IssueExtension = struct {
     url: []const u8 = "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
     valueString: []const u8,
 };
 
+const IssueSeverity = enum { fatal, err, warning, information };
+
 pub const Issue = struct {
-    severity: enum { fatal, err, warning, information },
+    severity: IssueSeverity,
     code: []const u8,
-    details: ?Issue_Details,
+    details: ?IssueDetails,
     diagnostics: ?[]const u8,
-    expression: ?[][]const u8,
-    extension: ?[]const Issue_Extension,
+    expression: ?[]const []const u8,
+    extension: ?[]const IssueExtension,
+
+    pub fn write(self: Issue, writer: *std.Io.Writer) !void {
+        try writer.print("{s} @ {s}", .{
+            @tagName(self.severity),
+            if (self.expression) |e| e[0] else "?",
+        });
+        if (self.details) |d| try writer.print(": {s}", .{d.text});
+        try writer.print("\n", .{});
+    }
 };
 
 pub const SupportedVersion = enum {
