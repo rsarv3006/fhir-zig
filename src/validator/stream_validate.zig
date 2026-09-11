@@ -73,6 +73,7 @@ pub fn streamValidate(
     if (!isBundle) {
         bufferedReader = file.reader(initIo, buffer);
         jsonReader = std.json.Reader.init(arena, &bufferedReader.interface);
+        diagnostics = std.json.Diagnostics{};
         jsonReader.enableDiagnostics(&diagnostics);
     }
     defer jsonReader.deinit();

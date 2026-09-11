@@ -57,9 +57,16 @@ pub fn build(b: *std.Build) void {
     run_cmd.step.dependOn(b.getInstallStep());
     run_cmd_validate_cli.step.dependOn(b.getInstallStep());
 
-    if (b.args) |args| {
-        run_cmd.addArgs(args);
-        run_cmd_validate_cli.addArgs(args);
+    if (@hasDecl(@TypeOf(run_cmd.*), "addPassthruArgs")) {
+        // zig 0.17.0
+        run_cmd.addPassthruArgs();
+        run_cmd_validate_cli.addPassthruArgs();
+    } else {
+        // zig 0.16.0
+        if (b.args) |args| {
+            run_cmd.addArgs(args);
+            run_cmd_validate_cli.addArgs(args);
+        }
     }
 
     const mod_tests = b.addTest(.{
