@@ -31,6 +31,7 @@ pub fn parseResourceUnionFromValue(comptime Union: type, allocator: std.mem.Allo
             }
         }
     } else {
+        // zig 0.17.0
         inline for (unionInfo.field_names, unionInfo.field_types) |name, FieldType| {
             if (std.mem.eql(u8, resourceType, name)) {
                 const parsed = try std.json.innerParseFromValue(FieldType, allocator, value, opts);
