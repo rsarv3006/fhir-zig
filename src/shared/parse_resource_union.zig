@@ -25,6 +25,7 @@ pub fn parseResourceUnionFromValue(comptime Union: type, allocator: std.mem.Allo
     // zig 0.16.0
     if (@hasField(@TypeOf(unionInfo), "fields")) {
         inline for (unionInfo.fields) |f| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(f.name);
             if (std.mem.eql(u8, resourceType, f.name)) {
                 const parsed = try std.json.innerParseFromValue(f.type, allocator, value, opts);
                 return @unionInit(Union, f.name, parsed);
@@ -33,6 +34,7 @@ pub fn parseResourceUnionFromValue(comptime Union: type, allocator: std.mem.Allo
     } else {
         // zig 0.17.0
         inline for (unionInfo.field_names, unionInfo.field_types) |name, FieldType| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(name);
             if (std.mem.eql(u8, resourceType, name)) {
                 const parsed = try std.json.innerParseFromValue(FieldType, allocator, value, opts);
                 return @unionInit(Union, name, parsed);

@@ -1,4 +1,4 @@
-.PHONY: run test clean fmt validate validate-bad validate-big validate-patient
+.PHONY: run test clean fmt validate validate-bad validate-big validate-patient-bad build-json build-run
 
 # Run the main application
 run:
@@ -27,4 +27,17 @@ validate-big:
 
 validate-patient:
 	zig build validate -- ./output/fhir/patient.json -version 4.0
+
+validate-patient-bad:
+	zig build validate -- ./output/fhir/bad-patient.json -version 4.0
+
+build-json:
+	zig build --zig-lib=../zig/lib validate -- ./output/fhir/Bobbie849_Bernhard322_ed3a8a4e-5acf-17e4-c35c-7b28fdcfd6fb.json -version 4.0 -outfilePath ./output/validator-output/Bobbie849_Bernhard322_ed3a8a4e-5acf-17e4-c35c-7b28fdcfd6fb.json
+
+build-run:
+	/home/rjs/dev/zig/build/stage4/bin/zig build run
+	/home/rjs/dev/zig/build/stage4/bin/zig fmt src/r5/generated/fhir.zig && /home/rjs/dev/zig/build/stage4/bin/zig fmt src/r4/generated/fhir.zig
+
+build-validate-patient-bad:
+	zig build --zig-lib=../zig/lib validate -- ./output/fhir/bad-patient.json -version 4.0 -outfilePath ./output/validator-output/bad-patient.json
 

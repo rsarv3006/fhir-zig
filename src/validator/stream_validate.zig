@@ -10,7 +10,7 @@ pub fn streamValidate(
     initIo: std.Io,
     inputFilePath: []const u8,
     version: model.SupportedVersion,
-    writer: *std.Io.Writer,
+    issueWriter: *std.Io.Writer,
 ) !void {
     _ = version;
     std.debug.print("Walking json file: {s}\n", .{inputFilePath});
@@ -101,8 +101,8 @@ pub fn streamValidate(
 
         _ = entryArena.reset(.retain_capacity);
 
-        const entryLine = diagnostics.getLine();
-        const entryCol = diagnostics.getColumn();
+        // const entryLine = diagnostics.getLine();
+        // const entryCol = diagnostics.getColumn();
 
         const entryAllocator = entryArena.allocator();
         const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
@@ -117,21 +117,29 @@ pub fn streamValidate(
             }
         }
 
-        const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false }) catch |err| {
+        var local_diagnostics = std.json.Diagnostics{};
+        const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
             const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
 
             const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
-            const diag = try std.fmt.allocPrint(entryAllocator, "[{d},{d}]", .{ entryLine, entryCol });
+
+            var buf: [4096]u8 = undefined;
+            // TODO: don't use fixed buffer writer
+            var fixedWriter: std.Io.Writer = .fixed(&buf);
+            local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
+            try fixedWriter.flush();
+            const output = fixedWriter.buffered();
 
             const issue = models.Issue{
-                .severity = .err,
+                .severity = .@"error",
                 .code = "invalid",
                 .details = .{ .text = @errorName(err) },
                 .expression = &[_][]const u8{expr},
-                .diagnostics = diag,
+                .diagnostics = output,
                 .extension = null,
             };
-            try issue.write(writer);
+            // try issue.write(writer);
+            try issue.stringify(issueWriter);
 
             resourceParsedCount += 1;
             failedResourceCount += 1;
@@ -144,13 +152,13 @@ pub fn streamValidate(
         if (resourceParsedCount % LOOP_COUNT == 0) {
             try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
             start = std.Io.Clock.now(.awake, initIo);
-            try writer.flush();
+            try issueWriter.flush();
         }
     }
 
     try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
     start = std.Io.Clock.now(.awake, initIo);
-    try writer.flush();
+    try issueWriter.flush();
 }
 
 fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: u32, start: std.Io.Timestamp) !void {

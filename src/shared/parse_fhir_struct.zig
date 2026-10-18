@@ -26,6 +26,8 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
     // zig 0.16.0
     if (@hasField(@TypeOf(fieldInfo), "fields")) {
         inline for (fieldInfo.fields) |f| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(@typeName(T) ++ "." ++ f.name);
+
             const typeInfo = @typeInfo(f.type);
             const isOptional = typeInfo == .optional;
             const innerType = if (isOptional) typeInfo.optional.child else f.type;
@@ -49,6 +51,7 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
                 } else if (f.defaultValue()) |default| {
                     @field(result, f.name) = default;
                 } else {
+                    if (options.diagnostics) |diag| diag.setMessage("missing field: " ++ @typeName(T) ++ "." ++ f.name);
                     return error.MissingField;
                 }
             }
@@ -56,6 +59,7 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
     } else {
         // zig 0.17.0
         inline for (fieldInfo.field_names, fieldInfo.field_types, fieldInfo.field_attrs) |name, FieldType, attrs| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(@typeName(T) ++ "." ++ name);
             const typeInfo = @typeInfo(FieldType);
             const isOptional = typeInfo == .optional;
             const innerType = if (isOptional) typeInfo.optional.child else FieldType;
@@ -80,6 +84,7 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
                     const default: *const FieldType = @ptrCast(@alignCast(default_ptr));
                     @field(result, name) = default.*;
                 } else {
+                    if (options.diagnostics) |diag| diag.setMessage("missing field: " ++ @typeName(T) ++ "." ++ name);
                     return error.MissingField;
                 }
             }

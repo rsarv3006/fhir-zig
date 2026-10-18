@@ -15,7 +15,7 @@ pub const IssueExtension = struct {
     valueString: []const u8,
 };
 
-const IssueSeverity = enum { fatal, err, warning, information };
+const IssueSeverity = enum { fatal, @"error", warning, information };
 
 pub const Issue = struct {
     severity: IssueSeverity,
@@ -33,6 +33,12 @@ pub const Issue = struct {
         if (self.diagnostics) |d| try writer.print(" {s}", .{d});
         if (self.details) |d| try writer.print(": {s}", .{d.text});
         try writer.print("\n", .{});
+    }
+
+    pub fn stringify(self: Issue, writer: *std.Io.Writer) !void {
+        try std.json.Stringify.value(self, .{
+            .emit_null_optional_fields = false,
+        }, writer);
     }
 };
 
