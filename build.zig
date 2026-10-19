@@ -42,30 +42,49 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
+    const zig_validate_test_exe = b.addExecutable(.{
+        .name = "zig_validate_test",
+        .root_module = b.createModule(.{
+            .root_source_file = b.path("src/validator-test/main.zig"),
+            .target = target,
+            .optimize = optimize,
+            .imports = &.{
+                .{ .name = "fhir_zig", .module = mod },
+                .{ .name = "fhir_zig_validator", .module = validator_mod },
+            },
+        }),
+    });
+
     b.installArtifact(exe);
     b.installArtifact(zig_validate_exe);
+    b.installArtifact(zig_validate_test_exe);
 
     const run_step = b.step("run", "Run the app");
     const run_validate_cli = b.step("validate", "run validate");
+    const run_validate_test_cli = b.step("validate-test", "run validate test");
 
     const run_cmd = b.addRunArtifact(exe);
     const run_cmd_validate_cli = b.addRunArtifact(zig_validate_exe);
+    const run_cmd_validate_test_cli = b.addRunArtifact(zig_validate_test_exe);
 
     run_step.dependOn(&run_cmd.step);
     run_validate_cli.dependOn(&run_cmd_validate_cli.step);
+    run_validate_test_cli.dependOn(&run_cmd_validate_test_cli.step);
 
     run_cmd.step.dependOn(b.getInstallStep());
     run_cmd_validate_cli.step.dependOn(b.getInstallStep());
+    run_cmd_validate_test_cli.step.dependOn(b.getInstallStep());
 
     if (@hasDecl(@TypeOf(run_cmd.*), "addPassthruArgs")) {
         // zig 0.17.0
         run_cmd.addPassthruArgs();
         run_cmd_validate_cli.addPassthruArgs();
+        run_cmd_validate_test_cli.addPassthruArgs();
     } else {
         // zig 0.16.0
         if (b.args) |args| {
             run_cmd.addArgs(args);
-            run_cmd_validate_cli.addArgs(args);
+            run_cmd_validate_test_cli.addArgs(args);
         }
     }
 

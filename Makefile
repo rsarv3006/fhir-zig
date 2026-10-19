@@ -41,3 +41,6 @@ build-run:
 build-validate-patient-bad:
 	zig build --zig-lib=../zig/lib validate -- ./output/fhir/bad-patient.json -version 4.0 -outfilePath ./output/validator-output/bad-patient.json
 
+validate-test:
+	zig build --zig-lib=../zig/lib validate-test -- -manifest ./output/fhir-test-cases/validator/manifest.json
+
