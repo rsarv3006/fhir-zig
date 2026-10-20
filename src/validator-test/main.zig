@@ -1,4 +1,5 @@
 const std = @import("std");
+const validator = @import("fhir_zig_validator");
 
 const JavaResultRules = struct {
     errorCount: usize,
@@ -77,13 +78,11 @@ pub fn main(init: std.process.Init) !void {
     };
     defer parsedManifest.deinit();
 
-    var validTestCasesCount: usize = 0;
     for (parsedManifest.value.@"test-cases") |test_case| {
         if (isValidModule(test_case) and hasJavaOutput(test_case)) {
-            validTestCasesCount += 1;
+            try runValidationOnTestCase(init, arena, test_case);
         }
     }
-    std.debug.print("manifest test case length: {d}\n", .{validTestCasesCount});
 }
 
 fn isValidModule(test_case: TestCase) bool {
@@ -100,4 +99,44 @@ fn hasJavaOutput(test_case: TestCase) bool {
         return true;
     }
     return false;
+}
+
+fn parseTestCaseVersion(test_case: TestCase) validator.models.SupportedVersion {
+    if (test_case.version) |version| {
+        if (std.mem.eql(u8, version, "4.0")) {
+            return .R4;
+        } else if (std.mem.eql(u8, version, "5.0")) {
+            return .R5;
+        }
+    }
+
+    if (test_case.java) |java_val| {
+        const java_string = switch (java_val) {
+            .string => |s| s,
+            else => return .R4,
+        };
+
+        if (std.mem.containsAtLeast(u8, java_string, 1, "R5")) {
+            return .R5;
+        }
+    }
+
+    return .R4;
+}
+
+fn runValidationOnTestCase(
+    init: std.process.Init,
+    arena: std.mem.Allocator,
+    test_case: TestCase,
+) !void {
+    const version = parseTestCaseVersion(test_case);
+
+    const outpath = try std.fmt.allocPrint(
+        arena,
+        "fhir-zig-output/{s}",
+        .{test_case.file},
+    );
+    defer arena.free(outpath);
+
+    try validator.initiateStreamingValidation(init, arena, test_case.file, version, test_case.file);
 }
