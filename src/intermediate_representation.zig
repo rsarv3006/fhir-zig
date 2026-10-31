@@ -5,6 +5,7 @@ const utils = @import("utils.zig");
 
 const boxedFields = std.StaticStringMap(void).initComptime(.{
     .{ "Identifier.assigner", {} },
+    .{ "Bundle.issues", {} },
 });
 
 pub fn buildIntermediateRepresentationFromBundles(arena: std.mem.Allocator, bundles: []const std.json.Parsed(std.json.Value)) !std.ArrayList(ir.FhirType) {

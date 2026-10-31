@@ -14,9 +14,11 @@ Currently the generated types are done and wired up for JSON serialization and d
 
 ## RoadMap
 
-### Step 1: Codegen - Done
+### Step 1: Codegen - (Mostly) Done
 
 Step One is to build valid, robust and most importantly working Codegen of FHIR types in Zig. This addresses a large gap in the Zig ecosystem and it also a great learning Experience. Ensure compatibility with standard FHIR versions and the common IG versions as well.
+
+Note: FHIR R4 & R5 supported.
 
 ### Step 2: Validator
 

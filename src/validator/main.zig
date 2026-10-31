@@ -12,26 +12,26 @@ pub fn main(init: std.process.Init) !void {
     }
 
     if (args.len < 2) {
-        std.debug.print("usage: zig-validate <file> [-version 4.0] [-outfilePath {{path}}]\n", .{});
+        std.log.err("usage: zig-validate <file> [-version 4.0] [-outfilePath {{path}}]", .{});
         return;
     }
 
     const filepath = args[1];
 
     if (std.mem.endsWith(u8, filepath, ".json")) {} else {
-        std.log.err("zig validate only supports .json files at this time\n", .{});
+        std.log.err("zig validate only supports .json files at this time", .{});
         return;
     }
 
     var versionStr: []const u8 = "4.0";
-    var outfilePath: []const u8 = "test-outcome-output.json";
+    var out_file_path: []const u8 = "test-outcome-output.json";
     var i: usize = 2;
     while (i < args.len) : (i += 1) {
         if (std.mem.eql(u8, "-version", args[i]) and i + 1 < args.len) {
             versionStr = args[i + 1];
             i += 1;
         } else if (std.mem.eql(u8, "-outfilePath", args[i]) and i + 1 < args.len) {
-            outfilePath = args[i + 1];
+            out_file_path = args[i + 1];
             i += 1;
         }
     }
@@ -41,5 +41,5 @@ pub fn main(init: std.process.Init) !void {
         return;
     };
 
-    try validator.initiateStreamingValidation(init, arena, filepath, version, outfilePath);
+    try validator.initiateStreamingValidation(init, arena, filepath, version, out_file_path);
 }

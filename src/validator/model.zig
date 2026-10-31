@@ -3,7 +3,7 @@ const fhir_zig = @import("fhir_zig");
 
 pub const ValidationOperationOutcome = struct {
     resourceType: []const u8 = "OperationOutcome",
-    issue: []Issue,
+    issue: ?[]Issue = null,
 };
 
 pub const IssueDetails = struct {
@@ -12,7 +12,8 @@ pub const IssueDetails = struct {
 
 pub const IssueExtension = struct {
     url: []const u8 = "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
-    valueString: []const u8,
+    valueString: ?[]const u8 = null,
+    valueUrl: ?[]const u8 = null,
 };
 
 const IssueSeverity = enum { fatal, @"error", warning, information };
@@ -20,10 +21,10 @@ const IssueSeverity = enum { fatal, @"error", warning, information };
 pub const Issue = struct {
     severity: IssueSeverity,
     code: []const u8,
-    details: ?IssueDetails,
-    diagnostics: ?[]const u8,
-    expression: ?[]const []const u8,
-    extension: ?[]const IssueExtension,
+    details: ?IssueDetails = null,
+    diagnostics: ?[]const u8 = null,
+    expression: ?[]const []const u8 = null,
+    extension: ?[]const IssueExtension = null,
 
     pub fn write(self: Issue, writer: *std.Io.Writer) !void {
         try writer.print("{s} @ {s}", .{

@@ -12,33 +12,37 @@ pub fn validateValue(allocator: std.mem.Allocator, comptime T: type, json: std.j
 pub fn initiateStreamingValidation(
     init: std.process.Init,
     arena: std.mem.Allocator,
-    inputFilePath: []const u8,
+    input_file_path: []const u8,
     version: models.SupportedVersion,
-    outFilePath: []const u8,
+    out_file_path: []const u8,
 ) !void {
     const cwd = std.Io.Dir.cwd();
     const dir = try cwd.openDir(init.io, ".", .{ .iterate = true });
     defer dir.close(init.io);
 
-    const out_file = try dir.createFile(init.io, outFilePath, .{});
+    const out_file = try dir.createFile(init.io, out_file_path, .{
+        .read = true,
+        .truncate = true,
+    });
+    defer out_file.close(init.io);
 
-    var out_buffer: [4096]u8 = undefined;
-    var out_writer = out_file.writer(init.io, &out_buffer);
+    var out_buffer = try arena.alloc(u8, 4096);
+    defer arena.destroy(&out_buffer);
+    var out_writer = out_file.writer(init.io, out_buffer);
     var writer = &out_writer.interface;
 
     _ = try writer.write("{\"resourceType\":\"OperationOutcome\", \"issue\": [ ");
 
-    streamValidate(arena, init.io, inputFilePath, version, writer) catch |err| {
+    streamValidate(arena, init.io, input_file_path, version, writer) catch |err| {
         std.log.err("Error during validation - {any}", .{err});
     };
 
     _ = try writer.write("]}");
     try writer.flush();
-    out_file.close(init.io);
 
-    try cleanUpOutputFile(arena, init, dir, outFilePath);
+    try cleanUpOutputFile(arena, init, out_file);
 
-    std.debug.print("Finished validating file: {s}\n", .{inputFilePath});
+    std.log.info("Finished validating file: {s}", .{input_file_path});
 }
 
 pub fn convertStringVersionToEnum(versionStr: []const u8) !models.SupportedVersion {
@@ -50,13 +54,10 @@ pub fn convertStringVersionToEnum(versionStr: []const u8) !models.SupportedVersi
     return error.InvalidProfileVersion;
 }
 
-fn cleanUpOutputFile(arena: std.mem.Allocator, init: std.process.Init, dir: std.Io.Dir, filePath: []const u8) !void {
-    const file = try dir.openFile(init.io, filePath, .{});
-    defer file.close(init.io);
+fn cleanUpOutputFile(arena: std.mem.Allocator, init: std.process.Init, file: std.Io.File) !void {
+    const file_size = try file.length(init.io);
 
-    const stat = try file.stat(init.io);
-
-    const fileBuf = try arena.alloc(u8, stat.size);
+    const fileBuf = try arena.alloc(u8, file_size);
     defer arena.free(fileBuf);
     var file_reader = file.reader(init.io, fileBuf);
 
@@ -77,20 +78,19 @@ fn cleanUpOutputFile(arena: std.mem.Allocator, init: std.process.Init, dir: std.
         };
 
         if (issuesArr.items.len == 0) {
-            try writeEmptyOutputFile(init, dir, filePath);
+            try writeEmptyOutputFile(init, file);
         }
     } else {
         unreachable;
     }
 }
 
-fn writeEmptyOutputFile(init: std.process.Init, dir: std.Io.Dir, filePath: []const u8) !void {
-    const out_file = try dir.createFile(init.io, filePath, .{});
-    defer out_file.close(init.io);
-
+fn writeEmptyOutputFile(init: std.process.Init, file: std.Io.File) !void {
     var out_buffer: [4096]u8 = undefined;
-    var out_writer = out_file.writer(init.io, &out_buffer);
+    var out_writer = file.writer(init.io, &out_buffer);
     var writer = &out_writer.interface;
+
+    try file.setLength(init.io, 0);
 
     _ = try writer.write("{\"resourceType\":\"OperationOutcome\"}");
     try writer.flush();

@@ -6,7 +6,7 @@ const utils = @import("utils.zig");
 const LINE_LENGTH_ESTIMATE: usize = 128;
 
 pub fn emit(arena: std.mem.Allocator, fhirTypes: std.ArrayList(ir.FhirType)) ![]const u8 {
-    std.debug.print("Emitting Fhir Types...\n", .{});
+    std.log.info("Emitting Fhir Types...", .{});
     var buffer = try std.ArrayList(u8).initCapacity(arena, fhirTypes.items.len * LINE_LENGTH_ESTIMATE);
 
     try buffer.appendSlice(arena, "const shared = @import(\"../../shared/mod.zig\");\n");

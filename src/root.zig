@@ -58,8 +58,6 @@ fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList(
 
     const emitted = try emitter.emit(emitterArena.allocator(), fhirTypesArr);
 
-    std.debug.print("emitted - {d}\n", .{emitted.len});
-
     const parts = &[_][]const u8{ "src/", fhirVersion, "/generated" };
 
     var output_dir: std.Io.Dir = try cwd.openDir(initIo, try std.mem.concat(emitterArena.allocator(), u8, parts), .{});
@@ -72,11 +70,11 @@ fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList(
     const writerZigOut = &file_writer.interface;
 
     const byte_written = try writerZigOut.write(emitted);
-    std.debug.print("Successfully wrote {d} bytes.\n", .{byte_written});
+    std.log.debug("Successfully wrote {d} bytes.", .{byte_written});
 
     const end = std.Io.Clock.now(.awake, initIo);
     const duration = start.durationTo(end);
-    std.debug.print("Elapsed time: {} ms\n", .{duration.toMilliseconds()});
+    std.log.debug("Elapsed time: {} ms", .{duration.toMilliseconds()});
 }
 
 pub fn emitFhirR4Types(arena: std.mem.Allocator, initIo: Io) !void {

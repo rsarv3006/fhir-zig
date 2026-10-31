@@ -1,28 +1,12 @@
 const std = @import("std");
 const validator = @import("fhir_zig_validator");
-
-const JavaResultRules = struct {
-    errorCount: usize,
-    warningCount: ?usize = null,
-    infoCount: ?usize = null,
-    output: ?[]const []const u8 = null,
-};
-
-const JavaResult = struct {
-    rules: JavaResultRules,
-};
-
-const TestCase = struct {
-    name: []const u8,
-    file: []const u8,
-    version: ?[]const u8 = null,
-    module: ?[]const u8 = null,
-    java: ?std.json.Value = null, // []const u8 OR JavaResult
-};
-
-const Manifest = struct {
-    @"test-cases": []TestCase,
-};
+const Issue = validator.models.Issue;
+const OutcomesBundle = @import("file_read.zig").OutcomesBundle;
+const readJsonFileIntoStruct = @import("file_read.zig").readJsonFileIntoStruct;
+const matched_file = @import("matched_file.zig");
+const MatchedResultSaveItem = matched_file.MatchedResultSaveItem;
+const models = @import("models.zig");
+const utils = @import("utils.zig");
 
 pub fn main(init: std.process.Init) !void {
     const arena: std.mem.Allocator = init.arena.allocator();
@@ -33,20 +17,20 @@ pub fn main(init: std.process.Init) !void {
     }
 
     if (args.len < 2) {
-        std.log.err("usage: zig-validate-test -manifest {{path}}\n", .{});
+        std.log.err("usage: zig-validate-test -manifest {{path}}", .{});
         return;
     }
 
-    var manifestPath: []const u8 = "";
+    var manifest_path: []const u8 = "";
     var i: usize = 1;
     while (i < args.len) : (i += 1) {
         if (std.mem.eql(u8, "-manifest", args[i]) and i + 1 < args.len) {
-            manifestPath = args[i + 1];
+            manifest_path = args[i + 1];
         }
     }
 
-    if (manifestPath.len == 0) {
-        std.log.err("Manifest path not found\n", .{});
+    if (manifest_path.len == 0) {
+        std.log.err("Manifest path not found", .{});
     }
 
     const cwd = std.Io.Dir.cwd();
@@ -54,89 +38,95 @@ pub fn main(init: std.process.Init) !void {
     const dir = try cwd.openDir(init.io, ".", .{ .iterate = true });
     defer dir.close(init.io);
 
-    const file = try dir.openFile(init.io, manifestPath, .{});
+    const file = try dir.openFile(init.io, manifest_path, .{});
     defer file.close(init.io);
 
     const stat = try file.stat(init.io);
 
-    const resourcesBuffer = try arena.alloc(u8, stat.size);
-    defer arena.free(resourcesBuffer);
-    var file_reader = file.reader(init.io, resourcesBuffer);
+    const resources_buffer = try arena.alloc(u8, stat.size);
+    defer arena.free(resources_buffer);
+    var file_reader = file.reader(init.io, resources_buffer);
 
     const reader = &file_reader.interface;
-    try reader.readSliceAll(resourcesBuffer);
+    try reader.readSliceAll(resources_buffer);
 
     var local_diagnostics = std.json.Diagnostics{};
-    const parsedManifest = std.json.parseFromSlice(Manifest, arena, resourcesBuffer, .{ .ignore_unknown_fields = true, .diagnostics = &local_diagnostics }) catch |err| {
+    const parsed_manifest = std.json.parseFromSlice(models.Manifest, arena, resources_buffer, .{ .ignore_unknown_fields = true, .diagnostics = &local_diagnostics }) catch |err| {
         var buf: [4096]u8 = undefined;
         var fixedWriter: std.Io.Writer = .fixed(&buf);
         local_diagnostics.dump(&fixedWriter, err, "manifest") catch {};
         try fixedWriter.flush();
         const output = fixedWriter.buffered();
-        std.debug.print("{s}", .{output});
+        std.log.warn("{s}", .{output});
         return error.Borked;
     };
-    defer parsedManifest.deinit();
+    defer parsed_manifest.deinit();
 
-    for (parsedManifest.value.@"test-cases") |test_case| {
-        if (isValidModule(test_case) and hasJavaOutput(test_case)) {
-            try runValidationOnTestCase(init, arena, test_case);
-        }
-    }
-}
+    var match_results_array = try std.ArrayList(MatchedResultSaveItem).initCapacity(arena, 100);
+    for (parsed_manifest.value.@"test-cases") |test_case| {
+        if (utils.isValidModule(test_case) and utils.hasJavaOutput(test_case) and utils.isInputFileJson(test_case)) {
+            const version = utils.parseTestCaseVersion(test_case);
 
-fn isValidModule(test_case: TestCase) bool {
-    if (test_case.module) |module| {
-        if (std.mem.eql(u8, module, "tx")) {
-            return true;
-        }
-    }
-    return false;
-}
+            const input_file_path = try std.fmt.allocPrint(arena, "output/fhir-test-cases/validator/{s}", .{test_case.file});
+            defer arena.free(input_file_path);
 
-fn hasJavaOutput(test_case: TestCase) bool {
-    if (test_case.java) |_| {
-        return true;
-    }
-    return false;
-}
+            const out_file_path = try std.fmt.allocPrint(arena, "output/fhir-zig-test-case-output/{s}", .{test_case.file});
 
-fn parseTestCaseVersion(test_case: TestCase) validator.models.SupportedVersion {
-    if (test_case.version) |version| {
-        if (std.mem.eql(u8, version, "4.0")) {
-            return .R4;
-        } else if (std.mem.eql(u8, version, "5.0")) {
-            return .R5;
+            try validator.initiateStreamingValidation(init, arena, input_file_path, version, out_file_path);
+
+            const did_match = try checkResultAgainstJavaResult(init, arena, test_case, out_file_path);
+
+            const java_result_file_path = try utils.getManifestResultPath(arena, test_case);
+            try match_results_array.append(arena, .{ .didMatch = did_match, .javaPath = java_result_file_path, .validatorPath = out_file_path, .version = utils.versionToString(version) });
         }
     }
 
-    if (test_case.java) |java_val| {
-        const java_string = switch (java_val) {
-            .string => |s| s,
-            else => return .R4,
-        };
+    const has_regressions = try matched_file.doResultsHaveRegressions(init, arena, dir, match_results_array);
 
-        if (std.mem.containsAtLeast(u8, java_string, 1, "R5")) {
-            return .R5;
-        }
+    if (!has_regressions) {
+        std.log.debug("No regressions found, writing results...", .{});
+        try matched_file.saveMatchedJson(init, arena, dir, match_results_array);
+    } else {
+        std.log.debug("Regressions found, not writing results.", .{});
     }
-
-    return .R4;
 }
 
-fn runValidationOnTestCase(
+fn checkResultAgainstJavaResult(
     init: std.process.Init,
     arena: std.mem.Allocator,
-    test_case: TestCase,
-) !void {
-    const version = parseTestCaseVersion(test_case);
+    test_case: models.TestCase,
+    out_file_path: []const u8,
+) !bool {
+    const java_result_file_path = try utils.getManifestResultPath(arena, test_case);
 
-    const outpath = try std.fmt.allocPrint(
-        arena,
-        "fhir-zig-output/{s}",
-        .{test_case.file},
-    );
-    defer arena.free(outpath);
+    const cwd = std.Io.Dir.cwd();
+    const dir = try cwd.openDir(init.io, ".", .{ .iterate = true });
+    defer dir.close(init.io);
 
-    try validator.initiateStreamingValidation(init, arena, test_case.file, version, test_case.file);
+    const java_result_issues = try readJsonFileIntoStruct(OutcomesBundle, init, arena, dir, java_result_file_path);
+    defer java_result_issues.deinit();
+
+    const outfile_issues = try readJsonFileIntoStruct(OutcomesBundle, init, arena, dir, out_file_path);
+    defer outfile_issues.deinit();
+
+    const java_issues = java_result_issues.value;
+    const validator_issues = outfile_issues.value;
+    if (!std.mem.eql(u8, validator_issues.resourceType, java_issues.resourceType)) {
+        std.log.warn("Failed to match Resource Type on output", .{});
+        return false;
+    }
+
+    if (java_issues.issue) |j_issue| {
+        if (validator_issues.issue) |v_issue| {
+            if (!(j_issue.len == v_issue.len)) {
+                std.log.warn("number of issues not the same", .{});
+                return false;
+            }
+        }
+
+        std.log.warn("Failed to match issues", .{});
+        return false;
+    }
+
+    return true;
 }

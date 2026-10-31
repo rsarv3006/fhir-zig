@@ -12,8 +12,7 @@ pub fn streamValidate(
     version: model.SupportedVersion,
     issueWriter: *std.Io.Writer,
 ) !void {
-    _ = version;
-    std.debug.print("Walking json file: {s}\n", .{inputFilePath});
+    std.log.debug("Walking json file: {s}", .{inputFilePath});
     const cwd = std.Io.Dir.cwd();
 
     const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
@@ -47,8 +46,6 @@ pub fn streamValidate(
             .string => |key| {
                 if (std.mem.eql(u8, key, "resourceType")) {
                     const nextFromResourceType = try jsonReader.next();
-
-                    std.debug.print("key: {s} - val: {s}\n", .{ key, nextFromResourceType.string });
 
                     topLevelResourceType = switch (nextFromResourceType) {
                         .string => |s| s,
@@ -101,9 +98,6 @@ pub fn streamValidate(
 
         _ = entryArena.reset(.retain_capacity);
 
-        // const entryLine = diagnostics.getLine();
-        // const entryCol = diagnostics.getColumn();
-
         const entryAllocator = entryArena.allocator();
         const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
             .max_value_len = std.json.default_max_value_len,
@@ -118,36 +112,69 @@ pub fn streamValidate(
         }
 
         var local_diagnostics = std.json.Diagnostics{};
-        const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
-            const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
+        if (version == .R4) {
+            const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
+                const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
 
-            const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
+                const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
 
-            var buf: [4096]u8 = undefined;
-            // TODO: don't use fixed buffer writer
-            var fixedWriter: std.Io.Writer = .fixed(&buf);
-            local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
-            try fixedWriter.flush();
-            const output = fixedWriter.buffered();
+                var buf: [4096]u8 = undefined;
+                // TODO: don't use fixed buffer writer
+                var fixedWriter: std.Io.Writer = .fixed(&buf);
+                local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
+                try fixedWriter.flush();
+                const output = fixedWriter.buffered();
 
-            const issue = models.Issue{
-                .severity = .@"error",
-                .code = "invalid",
-                .details = .{ .text = @errorName(err) },
-                .expression = &[_][]const u8{expr},
-                .diagnostics = output,
-                .extension = null,
+                const issue = models.Issue{
+                    .severity = .@"error",
+                    .code = "invalid",
+                    .details = .{ .text = @errorName(err) },
+                    .expression = &[_][]const u8{expr},
+                    .diagnostics = output,
+                    .extension = null,
+                };
+                // try issue.write(writer);
+                try issue.stringify(issueWriter);
+
+                resourceParsedCount += 1;
+                failedResourceCount += 1;
+                continue;
             };
-            // try issue.write(writer);
-            try issue.stringify(issueWriter);
-
             resourceParsedCount += 1;
-            failedResourceCount += 1;
-            continue;
-        };
-        resourceParsedCount += 1;
 
-        _ = resource;
+            _ = resource;
+        } else {
+            const resource = std.json.parseFromValue(fhir_zig.r5.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
+                const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
+
+                const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
+
+                var buf: [4096]u8 = undefined;
+                // TODO: don't use fixed buffer writer
+                var fixedWriter: std.Io.Writer = .fixed(&buf);
+                local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
+                try fixedWriter.flush();
+                const output = fixedWriter.buffered();
+
+                const issue = models.Issue{
+                    .severity = .@"error",
+                    .code = "invalid",
+                    .details = .{ .text = @errorName(err) },
+                    .expression = &[_][]const u8{expr},
+                    .diagnostics = output,
+                    .extension = null,
+                };
+                // try issue.write(writer);
+                try issue.stringify(issueWriter);
+
+                resourceParsedCount += 1;
+                failedResourceCount += 1;
+                continue;
+            };
+            resourceParsedCount += 1;
+
+            _ = resource;
+        }
 
         if (resourceParsedCount % LOOP_COUNT == 0) {
             try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
@@ -165,5 +192,5 @@ fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: 
     const end = std.Io.Clock.now(.awake, initIo);
     const duration = start.durationTo(end);
 
-    std.debug.print("Total Resources: {d} Parsed Resources: {d} Failed Resources: {d} - Elapsed Time: {} ms\n", .{ resourceParsedCount, resourceParsedCount - failedResourceCount, failedResourceCount, duration.toMilliseconds() });
+    std.log.info("Total Resources: {d} Parsed Resources: {d} Failed Resources: {d} - Elapsed Time: {} ms", .{ resourceParsedCount, resourceParsedCount - failedResourceCount, failedResourceCount, duration.toMilliseconds() });
 }

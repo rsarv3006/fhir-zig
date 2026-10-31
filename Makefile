@@ -2,7 +2,7 @@
 
 # Run the main application
 run:
-	zig build run
+	zig build --zig-lib=../zig/lib run
 	zig fmt src/r5/generated/fhir.zig && zig fmt src/r4/generated/fhir.zig
 
 # Run all tests with full summary output

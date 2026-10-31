@@ -1286,7 +1286,7 @@ pub const Bundle = struct {
     /// Digital Signature - base64 encoded. XML-DSig or a JWS.
     signature: ?Signature = null,
     /// Captures issues and warnings that relate to the construction of the Bundle and the content within it.
-    issues: ?Resource = null,
+    issues: ?*const Resource = null,
 };
 
 /// A Capability Statement documents a set of capabilities (behaviors) of a FHIR Server or Client for a particular version of FHIR that may be used as a statement of actual server functionality or a statement of required or desired server implementation.
