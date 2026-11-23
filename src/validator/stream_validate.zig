@@ -2,6 +2,9 @@ const std = @import("std");
 const model = @import("model.zig");
 const fhir_zig = @import("fhir_zig");
 const models = @import("model.zig");
+const json_tree_builder = @import("json_tree_builder.zig");
+const buildJsonTree = json_tree_builder.buildJsonTree;
+const validateEntryFromIr = @import("validate_tree_object_with_intermediate_representation.zig").validateEntryFromIR;
 
 const LOOP_COUNT: u32 = 10000;
 
@@ -10,8 +13,11 @@ pub fn streamValidate(
     initIo: std.Io,
     inputFilePath: []const u8,
     version: model.SupportedVersion,
-    issueWriter: *std.Io.Writer,
+    issue_writer: *std.Io.Writer,
+    intermediate_representation: std.ArrayList(fhir_zig.irTypes.FhirType),
+    ir_crosswalk: std.ArrayList([]const u8),
 ) !void {
+    _ = version;
     std.log.debug("Walking json file: {s}", .{inputFilePath});
     const cwd = std.Io.Dir.cwd();
 
@@ -75,11 +81,11 @@ pub fn streamValidate(
     }
     defer jsonReader.deinit();
 
-    var entryArena = std.heap.ArenaAllocator.init(arena);
-    defer entryArena.deinit();
+    var entry_arena = std.heap.ArenaAllocator.init(arena);
+    defer entry_arena.deinit();
 
-    var resourceParsedCount: u32 = 0;
-    var failedResourceCount: u32 = 0;
+    const resourceParsedCount: u32 = 0;
+    const failedResourceCount: u32 = 0;
 
     var start = std.Io.Clock.now(.awake, initIo);
 
@@ -96,96 +102,59 @@ pub fn streamValidate(
             shouldLoop = false;
         }
 
-        _ = entryArena.reset(.retain_capacity);
+        _ = entry_arena.reset(.retain_capacity);
 
-        const entryAllocator = entryArena.allocator();
-        const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
-            .max_value_len = std.json.default_max_value_len,
-            .parse_numbers = false,
-        });
+        const entry_allocator = entry_arena.allocator();
+        // const entryValue = try std.json.innerParse(std.json.Value, entryAllocator, &jsonReader, .{
+        //     .max_value_len = std.json.default_max_value_len,
+        //     .parse_numbers = false,
+        // });
 
-        var resourceToParse: std.json.Value = entryValue;
-        if (isBundle == true) {
-            if (entryValue.object.get("resource")) |otherThing| {
-                resourceToParse = otherThing;
+        // var resourceToParse: std.json.Value = entryValue;
+        // if (isBundle == true) {
+        //     if (entryValue.object.get("resource")) |otherThing| {
+        //         resourceToParse = otherThing;
+        //     }
+        // }
+
+        // var local_diagnostics = std.json.Diagnostics{};
+
+        const entry_tree = try buildJsonTree(entry_allocator, &jsonReader, &diagnostics);
+
+        const entry_tree_object = switch (entry_tree) {
+            .object => |o| o,
+            else => return error.EntryIsNotAnObject,
+        };
+
+        for (entry_tree_object.members) |member| {
+            if (std.mem.eql(u8, member.key, "resourceType")) {
+                const resourceTypeNode = switch (member.value) {
+                    .string => |s| s,
+                    else => return error.resourceTypeIsNotAString,
+                };
+                const resourceType = resourceTypeNode.value;
+
+                for (ir_crosswalk.items, 0..) |crosswalk_resource_name, i| {
+                    if (std.mem.eql(u8, crosswalk_resource_name, resourceType)) {
+                        const resource_ir = intermediate_representation.items[i];
+
+                        std.log.info("found ir for resource type", .{});
+                        try validateEntryFromIr(entry_tree_object, resource_ir, issue_writer, intermediate_representation, ir_crosswalk);
+                    }
+                }
             }
-        }
-
-        var local_diagnostics = std.json.Diagnostics{};
-        if (version == .R4) {
-            const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
-                const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
-
-                const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
-
-                var buf: [4096]u8 = undefined;
-                // TODO: don't use fixed buffer writer
-                var fixedWriter: std.Io.Writer = .fixed(&buf);
-                local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
-                try fixedWriter.flush();
-                const output = fixedWriter.buffered();
-
-                const issue = models.Issue{
-                    .severity = .@"error",
-                    .code = "invalid",
-                    .details = .{ .text = @errorName(err) },
-                    .expression = &[_][]const u8{expr},
-                    .diagnostics = output,
-                    .extension = null,
-                };
-                // try issue.write(writer);
-                try issue.stringify(issueWriter);
-
-                resourceParsedCount += 1;
-                failedResourceCount += 1;
-                continue;
-            };
-            resourceParsedCount += 1;
-
-            _ = resource;
-        } else {
-            const resource = std.json.parseFromValue(fhir_zig.r5.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
-                const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
-
-                const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
-
-                var buf: [4096]u8 = undefined;
-                // TODO: don't use fixed buffer writer
-                var fixedWriter: std.Io.Writer = .fixed(&buf);
-                local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
-                try fixedWriter.flush();
-                const output = fixedWriter.buffered();
-
-                const issue = models.Issue{
-                    .severity = .@"error",
-                    .code = "invalid",
-                    .details = .{ .text = @errorName(err) },
-                    .expression = &[_][]const u8{expr},
-                    .diagnostics = output,
-                    .extension = null,
-                };
-                // try issue.write(writer);
-                try issue.stringify(issueWriter);
-
-                resourceParsedCount += 1;
-                failedResourceCount += 1;
-                continue;
-            };
-            resourceParsedCount += 1;
-
-            _ = resource;
         }
 
         if (resourceParsedCount % LOOP_COUNT == 0) {
             try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
             start = std.Io.Clock.now(.awake, initIo);
-            try issueWriter.flush();
+            try issue_writer.flush();
         }
     }
 
     try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
     start = std.Io.Clock.now(.awake, initIo);
-    try issueWriter.flush();
+    try issue_writer.flush();
 }
 
 fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: u32, start: std.Io.Timestamp) !void {
@@ -194,3 +163,34 @@ fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: 
 
     std.log.info("Total Resources: {d} Parsed Resources: {d} Failed Resources: {d} - Elapsed Time: {} ms", .{ resourceParsedCount, resourceParsedCount - failedResourceCount, failedResourceCount, duration.toMilliseconds() });
 }
+
+// const resource = std.json.parseFromValue(fhir_zig.r4.generated.Resource, entryAllocator, resourceToParse, .{ .parse_numbers = false, .diagnostics = &local_diagnostics }) catch |err| {
+//     const resourceType = if (resourceToParse.object.get("resourceType")) |v| v.string else "unknown";
+
+//     const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
+
+//     var buf: [4096]u8 = undefined;
+//     // TODO: don't use fixed buffer writer
+//     var fixedWriter: std.Io.Writer = .fixed(&buf);
+//     local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
+//     try fixedWriter.flush();
+//     const output = fixedWriter.buffered();
+
+//     const issue = models.Issue{
+//         .severity = .@"error",
+//         .code = "invalid",
+//         .details = .{ .text = @errorName(err) },
+//         .expression = &[_][]const u8{expr},
+//         .diagnostics = output,
+//         .extension = null,
+//     };
+//     // try issue.write(writer);
+//     try issue.stringify(issueWriter);
+
+//     resourceParsedCount += 1;
+//     failedResourceCount += 1;
+//     continue;
+// };
+// resourceParsedCount += 1;
+
+// _ = resource;

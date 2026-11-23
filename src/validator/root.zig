@@ -1,4 +1,5 @@
 const std = @import("std");
+const fhir_zig = @import("fhir_zig");
 pub const models = @import("model.zig");
 const streamValidate = @import("stream_validate.zig").streamValidate;
 
@@ -15,7 +16,10 @@ pub fn initiateStreamingValidation(
     input_file_path: []const u8,
     version: models.SupportedVersion,
     out_file_path: []const u8,
+    intermediate_representation: std.ArrayList(fhir_zig.irTypes.FhirType),
+    ir_crosswalk: std.ArrayList([]const u8),
 ) !void {
+    std.log.debug("top of initiate streaming", .{});
     const cwd = std.Io.Dir.cwd();
     const dir = try cwd.openDir(init.io, ".", .{ .iterate = true });
     defer dir.close(init.io);
@@ -33,7 +37,15 @@ pub fn initiateStreamingValidation(
 
     _ = try writer.write("{\"resourceType\":\"OperationOutcome\", \"issue\": [ ");
 
-    streamValidate(arena, init.io, input_file_path, version, writer) catch |err| {
+    streamValidate(
+        arena,
+        init.io,
+        input_file_path,
+        version,
+        writer,
+        intermediate_representation,
+        ir_crosswalk,
+    ) catch |err| {
         std.log.err("Error during validation - {any}", .{err});
     };
 

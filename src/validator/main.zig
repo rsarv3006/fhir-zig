@@ -1,4 +1,5 @@
 const std = @import("std");
+const fhir_zig = @import("fhir_zig");
 const model = @import("model.zig");
 const streamValidate = @import("stream_validate.zig").streamValidate;
 const validator = @import("root.zig");
@@ -41,5 +42,8 @@ pub fn main(init: std.process.Init) !void {
         return;
     };
 
-    try validator.initiateStreamingValidation(init, arena, filepath, version, out_file_path);
+    const intermediate_representation = if (version == .R4) try fhir_zig.createR4IntermediateRepresentation(arena, init.io) else try fhir_zig.createR5IntermediateRepresentation(arena, init.io);
+    const ir_crosswalk = try fhir_zig.buildIrCrossWalk(arena, intermediate_representation);
+
+    try validator.initiateStreamingValidation(init, arena, filepath, version, out_file_path, intermediate_representation, ir_crosswalk);
 }

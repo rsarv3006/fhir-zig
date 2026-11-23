@@ -7,12 +7,39 @@ pub const r5 = @import("r5/mod.zig");
 const Io = std.Io;
 
 const ir = @import("intermediate_representation.zig");
-const irTypes = @import("ir.zig");
+pub const irTypes = @import("ir.zig");
 const emitter = @import("emitter.zig");
 
-fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList([]const u8), fhirVersion: []const u8) !void {
-    const start = std.Io.Clock.now(.awake, initIo);
+pub fn buildIrCrossWalk(
+    arena: std.mem.Allocator,
+    ir_array: std.ArrayList(irTypes.FhirType),
+) !std.ArrayList([]const u8) {
+    var ir_name_crosswalk = try std.ArrayList([]const u8).initCapacity(arena, ir_array.items.len);
 
+    for (ir_array.items) |ir_item| {
+        switch (ir_item) {
+            .primitive => |p| {
+                try ir_name_crosswalk.append(arena, p.name);
+            },
+            .structure => |s| {
+                try ir_name_crosswalk.append(arena, s.name);
+            },
+            .enumeration => |e| {
+                try ir_name_crosswalk.append(arena, e.name);
+            },
+            .oneOf => |o| {
+                try ir_name_crosswalk.append(arena, o.name);
+            },
+        }
+    }
+    return ir_name_crosswalk;
+}
+
+pub fn createIntermediateRepresentation(
+    arena: std.mem.Allocator,
+    initIo: Io,
+    filePaths: std.ArrayList([]const u8),
+) !std.ArrayList(irTypes.FhirType) {
     const cwd = std.Io.Dir.cwd();
     const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
     defer dir.close(initIo);
@@ -53,12 +80,33 @@ fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList(
     try std.json.Stringify.value(fhirTypesArr.items, .{ .whitespace = .indent_2 }, writer);
     try writer.flush();
 
+    return fhirTypesArr;
+}
+
+fn emitFhirTypes(
+    arena: std.mem.Allocator,
+    initIo: Io,
+    filePaths: std.ArrayList([]const u8),
+    fhirVersion: []const u8,
+) !void {
+    const start = std.Io.Clock.now(.awake, initIo);
+
+    const fhirTypesArr = try createIntermediateRepresentation(
+        arena,
+        initIo,
+        filePaths,
+    );
+
     var emitterArena = std.heap.ArenaAllocator.init(arena);
     defer emitterArena.deinit();
 
     const emitted = try emitter.emit(emitterArena.allocator(), fhirTypesArr);
 
     const parts = &[_][]const u8{ "src/", fhirVersion, "/generated" };
+
+    const cwd = std.Io.Dir.cwd();
+    const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
+    defer dir.close(initIo);
 
     var output_dir: std.Io.Dir = try cwd.openDir(initIo, try std.mem.concat(emitterArena.allocator(), u8, parts), .{});
     defer output_dir.close(initIo);
@@ -77,6 +125,25 @@ fn emitFhirTypes(arena: std.mem.Allocator, initIo: Io, filePaths: std.ArrayList(
     std.log.debug("Elapsed time: {} ms", .{duration.toMilliseconds()});
 }
 
+pub fn createR4IntermediateRepresentation(arena: std.mem.Allocator, initIo: Io) !std.ArrayList(irTypes.FhirType) {
+    var filePaths = try std.ArrayList([]const u8).initCapacity(arena, 2);
+    defer filePaths.deinit(arena);
+    try filePaths.append(arena, "schemas/schema-json-r4/profiles-resources.json");
+    try filePaths.append(arena, "schemas/schema-json-r4/profiles-types.json");
+
+    return try createIntermediateRepresentation(arena, initIo, filePaths);
+}
+
+pub fn createR5IntermediateRepresentation(arena: std.mem.Allocator, initIo: Io) !std.ArrayList(irTypes.FhirType) {
+    var filePaths = try std.ArrayList([]const u8).initCapacity(arena, 2);
+    defer filePaths.deinit(arena);
+    try filePaths.append(arena, "schemas/schema-json-r5/profiles-resources.json");
+    try filePaths.append(arena, "schemas/schema-json-r5/profiles-types.json");
+
+    return try createIntermediateRepresentation(arena, initIo, filePaths);
+}
+
+// emit types
 pub fn emitFhirR4Types(arena: std.mem.Allocator, initIo: Io) !void {
     var filePaths = try std.ArrayList([]const u8).initCapacity(arena, 2);
     defer filePaths.deinit(arena);

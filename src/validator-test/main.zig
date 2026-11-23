@@ -1,4 +1,5 @@
 const std = @import("std");
+const fhir_zig = @import("fhir_zig");
 const validator = @import("fhir_zig_validator");
 const Issue = validator.models.Issue;
 const OutcomesBundle = @import("file_read.zig").OutcomesBundle;
@@ -62,6 +63,11 @@ pub fn main(init: std.process.Init) !void {
     };
     defer parsed_manifest.deinit();
 
+    const r4_ir = try fhir_zig.createR4IntermediateRepresentation(arena, init.io);
+    const r4_crosswalk = try fhir_zig.buildIrCrossWalk(arena, r4_ir);
+    const r5_ir = try fhir_zig.createR5IntermediateRepresentation(arena, init.io);
+    const r5_crosswalk = try fhir_zig.buildIrCrossWalk(arena, r5_ir);
+
     var match_results_array = try std.ArrayList(MatchedResultSaveItem).initCapacity(arena, 100);
     for (parsed_manifest.value.@"test-cases") |test_case| {
         if (utils.isValidModule(test_case) and utils.hasJavaOutput(test_case) and utils.isInputFileJson(test_case)) {
@@ -72,7 +78,11 @@ pub fn main(init: std.process.Init) !void {
 
             const out_file_path = try std.fmt.allocPrint(arena, "output/fhir-zig-test-case-output/{s}", .{test_case.file});
 
-            try validator.initiateStreamingValidation(init, arena, input_file_path, version, out_file_path);
+            if (version == .R4) {
+                try validator.initiateStreamingValidation(init, arena, input_file_path, version, out_file_path, r4_ir, r4_crosswalk);
+            } else {
+                try validator.initiateStreamingValidation(init, arena, input_file_path, version, out_file_path, r5_ir, r5_crosswalk);
+            }
 
             const did_match = try checkResultAgainstJavaResult(init, arena, test_case, out_file_path);
 
@@ -125,6 +135,9 @@ fn checkResultAgainstJavaResult(
         }
 
         std.log.warn("Failed to match issues", .{});
+        return false;
+    } else if (validator_issues.issue) |_| {
+        std.log.warn("java reported no issues but validator reported issues", .{});
         return false;
     }
 
