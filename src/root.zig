@@ -192,4 +192,5 @@ pub fn emitFhirStu6Types(incArena: std.mem.Allocator, initIo: Io) !void {
 test {
     _ = @import("json_parse_tests.zig");
     _ = @import("emitter.zig");
+    _ = @import("utils_test.zig");
 }
