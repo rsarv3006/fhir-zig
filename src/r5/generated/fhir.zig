@@ -13878,299 +13878,48 @@ pub const BackboneElement = struct {
     modifierExtension: ?[]const Extension = null,
 };
 
-/// base64Binary Type: A stream of bytes
-pub const base64Binary = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
+/// (?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?
+pub const base64Binary = []const u8;
+/// true|false
+pub const boolean = bool;
+/// \S*
+pub const canonical = []const u8;
+/// [^\s]+( [^\s]+)*
+pub const code = []const u8;
+/// ([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1]))?)?
+pub const date = []const u8;
+/// ([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)(-(0[1-9]|1[0-2])(-(0[1-9]|[1-2][0-9]|3[0-1])(T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\.[0-9]{1,9})?)?)?(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00)?)?)?
+pub const dateTime = []const u8;
+/// -?(0|[1-9][0-9]{0,17})(\.[0-9]{1,17})?([eE][+-]?[0-9]{1,9}})?
+pub const decimal = shared.Decimal;
+/// [A-Za-z0-9\-\.]{1,64}
+pub const id = []const u8;
+/// ([0-9]([0-9]([0-9][1-9]|[1-9]0)|[1-9]00)|[1-9]000)-(0[1-9]|1[0-2])-(0[1-9]|[1-2][0-9]|3[0-1])T([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\.[0-9]{1,9})?(Z|(\+|-)((0[0-9]|1[0-3]):[0-5][0-9]|14:00))
+pub const instant = []const u8;
+/// [0]|[-+]?[1-9][0-9]*
+pub const integer = i32;
+/// [0]|[-+]?[1-9][0-9]*
+pub const integer64 = i64;
+/// ^[\s\S]+$
+pub const markdown = []const u8;
+/// urn:oid:[0-2](\.(0|[1-9][0-9]*))+
+pub const oid = []const u8;
+/// [1-9][0-9]*
+pub const positiveInt = u32;
+/// ^[\s\S]+$
+pub const string = []const u8;
+/// ([01][0-9]|2[0-3]):[0-5][0-9]:([0-5][0-9]|60)(\.[0-9]{1,9})?
+pub const time = []const u8;
+/// [0]|([1-9][0-9]*)
+pub const unsignedInt = u32;
+/// \S*
+pub const uri = []const u8;
+/// \S*
+pub const url = []const u8;
+/// urn:uuid:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}
+pub const uuid = []const u8;
 
-/// boolean Type: Value of "true" or "false"
-pub const boolean = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?bool = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// canonical type: A URI that is a reference to a canonical URL on a FHIR resource
-pub const canonical = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for canonical
-    value: ?[]const u8 = null,
-    /// Primitive value for canonical
-    _value: ?Element = null,
-};
-
-/// code type: A string which has at least one character and no leading or trailing whitespace and where there is no whitespace other than single spaces in the contents
-pub const code = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for code
-    value: ?[]const u8 = null,
-    /// Primitive value for code
-    _value: ?Element = null,
-};
-
-/// date Type: A date or partial date (e.g. just year or year + month). There is no UTC offset. The format is a union of the schema types gYear, gYearMonth and date.  Dates SHALL be valid dates.
-pub const date = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// dateTime Type: A date, date-time or partial date (e.g. just year or year + month).  If hours and minutes are specified, a UTC offset SHALL be populated. The format is a union of the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided due to schema type constraints but may be zero-filled and may be ignored.                 Dates SHALL be valid dates.
-pub const dateTime = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// decimal Type: A rational number with implicit precision
-pub const decimal = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?shared.Decimal = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// id type: Any combination of letters, numerals, "-" and ".", with a length limit of 64 characters.  (This might be an integer, an unprefixed OID, UUID or any other identifier pattern that meets these constraints.)  Ids are case-insensitive.
-pub const id = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for id
-    value: ?[]const u8 = null,
-    /// Primitive value for id
-    _value: ?Element = null,
-};
-
-/// instant Type: An instant in time - known at least to the second
-pub const instant = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// integer Type: A whole number
-pub const integer = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?i32 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// integer64 Type: A very large whole number
-pub const integer64 = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?i64 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// markdown type: A string that may contain Github Flavored Markdown syntax for optional processing by a mark down presentation engine
-pub const markdown = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for markdown
-    value: ?[]const u8 = null,
-    /// Primitive value for markdown
-    _value: ?Element = null,
-};
-
-/// oid type: An OID represented as a URI
-pub const oid = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for oid
-    value: ?[]const u8 = null,
-    /// Primitive value for oid
-    _value: ?Element = null,
-};
-
-/// positiveInt type: An integer with a value that is positive (e.g. >0)
-pub const positiveInt = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for positiveInt
-    value: ?u32 = null,
-    /// Primitive value for positiveInt
-    _value: ?Element = null,
-};
-
-/// string Type: A sequence of Unicode characters
-pub const string = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// time Type: A time during the day, with no date specified
-pub const time = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// unsignedInt type: An integer with a value that is not negative (e.g. >= 0)
-pub const unsignedInt = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for unsignedInt
-    value: ?u32 = null,
-    /// Primitive value for unsignedInt
-    _value: ?Element = null,
-};
-
-/// uri Type: String of characters used to identify a name or a resource
-pub const uri = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// The actual value
-    value: ?[]const u8 = null,
-    /// The actual value
-    _value: ?Element = null,
-};
-
-/// url type: A URI that is a literal reference
-pub const url = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for url
-    value: ?[]const u8 = null,
-    /// Primitive value for url
-    _value: ?Element = null,
-};
-
-/// uuid type: A UUID, represented as a URI
-pub const uuid = struct {
-    /// unique id for the element within a resource (for internal references)
-    id: ?[]const u8 = null,
-    /// unique id for the element within a resource (for internal references)
-    _id: ?Element = null,
-    /// May be used to represent additional information that is not part of the basic definition of the resource. To make the use of extensions safe and managable, there is a strict set of governance applied to the definition and use of extensions. Though any implementer can define an extension, there is a set of requirements that SHALL be met as part of the definition of the extension.
-    extension: ?[]const Extension = null,
-    /// Primitive value for uuid
-    value: ?[]const u8 = null,
-    /// Primitive value for uuid
-    _value: ?Element = null,
-};
-
-/// xhtml Type definition
-pub const xhtml = struct {
-    id: ?[]const u8 = null,
-
-    _id: ?Element = null,
-
-    extension: ?[]const Extension = null,
-    /// Actual xhtml
-    value: []const u8,
-    /// Actual xhtml
-    _value: ?Element = null,
-};
-
+pub const xhtml = []const u8;
 /// Address Type: An address expressed using postal conventions (as opposed to GPS or other location definition formats).  This data type may be used to convey addresses for use in delivering mail as well as for visiting locations which might not be valid for mail delivery.  There are a variety of postal address formats defined around the world.
 /// The ISO21090-codedString may be used to provide a coded representation of the contents of strings in an Address.
 pub const Address = struct {

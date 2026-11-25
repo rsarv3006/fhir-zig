@@ -44,11 +44,7 @@ pub fn createIntermediateRepresentation(
     const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
     defer dir.close(initIo);
 
-    var irArena = std.heap.ArenaAllocator.init(arena);
-    defer irArena.deinit();
-    const irArenaAllocator = irArena.allocator();
-
-    var parsedFiles = try std.ArrayList(std.json.Parsed(std.json.Value)).initCapacity(irArenaAllocator, filePaths.items.len);
+    var parsedFiles = try std.ArrayList(std.json.Parsed(std.json.Value)).initCapacity(arena, filePaths.items.len);
 
     for (filePaths.items) |filePath| {
         const file = try dir.openFile(initIo, filePath, .{});
@@ -63,12 +59,12 @@ pub fn createIntermediateRepresentation(
         const reader = &file_reader.interface;
         try reader.readSliceAll(resourcesBuffer);
 
-        const resourcesParsed = try std.json.parseFromSlice(std.json.Value, irArenaAllocator, resourcesBuffer, .{});
+        const resourcesParsed = try std.json.parseFromSlice(std.json.Value, arena, resourcesBuffer, .{});
 
-        try parsedFiles.append(irArenaAllocator, resourcesParsed);
+        try parsedFiles.append(arena, resourcesParsed);
     }
 
-    const fhirTypesArr = try ir.buildIntermediateRepresentationFromBundles(irArenaAllocator, try parsedFiles.toOwnedSlice(irArenaAllocator));
+    const fhirTypesArr = try ir.buildIntermediateRepresentationFromBundles(arena, try parsedFiles.toOwnedSlice(arena));
 
     const out_file = try dir.createFile(initIo, "ir-rep.debug.json", .{});
     defer out_file.close(initIo);
@@ -91,14 +87,16 @@ fn emitFhirTypes(
 ) !void {
     const start = std.Io.Clock.now(.awake, initIo);
 
+    var emitterArena = std.heap.ArenaAllocator.init(arena);
+    defer emitterArena.deinit();
+
     const fhirTypesArr = try createIntermediateRepresentation(
-        arena,
+        emitterArena.allocator(),
         initIo,
         filePaths,
     );
 
-    var emitterArena = std.heap.ArenaAllocator.init(arena);
-    defer emitterArena.deinit();
+    std.log.info("fhirTypesArr: {}", .{@TypeOf(fhirTypesArr)});
 
     const emitted = try emitter.emit(emitterArena.allocator(), fhirTypesArr);
 
