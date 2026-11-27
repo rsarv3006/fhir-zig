@@ -211,7 +211,7 @@ fn fhirPrimitiveToZigType(name: []const u8) []const u8 {
     return utils.fhirPrimitiveZigTypeMap.get(name) orelse "[]const u8";
 }
 
-fn getSanitizedName(arena: std.mem.Allocator, name: []const u8) ![]const u8 {
+pub fn getSanitizedName(arena: std.mem.Allocator, name: []const u8) ![]const u8 {
     if (utils.isReserveKeyword(name) or utils.doesContainCharNotAllowedInName(name) or utils.doesStartWithBadChar(name)) {
         const parts = &[_][]const u8{ "@\"", name, "\"" };
         return try std.mem.concat(arena, u8, parts);
@@ -221,7 +221,7 @@ fn getSanitizedName(arena: std.mem.Allocator, name: []const u8) ![]const u8 {
 }
 
 // TODO: Can we pass the description in as a reference to save on value copy
-fn getSanitizedDescription(arena: std.mem.Allocator, description: ?[]const u8) ![]const u8 {
+pub fn getSanitizedDescription(arena: std.mem.Allocator, description: ?[]const u8) ![]const u8 {
     const nonNullDescription = description orelse "";
     if (std.mem.eql(u8, nonNullDescription, "")) {
         return "";
@@ -243,18 +243,4 @@ fn getSanitizedDescription(arena: std.mem.Allocator, description: ?[]const u8) !
     }
 
     return try sanitizedDescriptionBuffer.toOwnedSlice(arena);
-}
-
-// Tests
-test "getSanitizedName - non-reserved" {
-    const allocator = std.testing.allocator;
-    const result = try getSanitizedName(allocator, "Patient");
-    try std.testing.expect(std.mem.eql(u8, "Patient", result));
-}
-
-test "getSanitizedName - reserved" {
-    const allocator = std.testing.allocator;
-    const result = try getSanitizedName(allocator, "type");
-    defer allocator.free(result);
-    try std.testing.expect(std.mem.eql(u8, "@\"type\"", result));
 }

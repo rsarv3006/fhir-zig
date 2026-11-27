@@ -107,3 +107,7 @@ fn writeEmptyOutputFile(init: std.process.Init, file: std.Io.File) !void {
     _ = try writer.write("{\"resourceType\":\"OperationOutcome\"}");
     try writer.flush();
 }
+
+test {
+    _ = @import("json_tree_builder_test.zig");
+}
