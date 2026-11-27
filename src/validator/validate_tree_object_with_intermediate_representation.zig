@@ -11,13 +11,6 @@ pub fn validateEntryFromIR(
 ) !void {
     _ = issue_writer;
 
-    for (ir_crosswalk.items, 0..) |cw, iw| {
-        if (std.mem.eql(u8, cw, "id")) {
-            _ = iw;
-            std.log.info("FOUDND ID IN CROSSWALK", .{});
-        }
-    }
-
     // TODO: Walk the entry tree referencing the resource_ir
     var matched_fields: usize = 0;
     for (entry_tree_object.members) |member| {
@@ -26,20 +19,22 @@ pub fn validateEntryFromIR(
                 for (s.fields.items) |field_item| {
                     if (std.mem.eql(u8, member.key, field_item.name)) {
                         matched_fields += 1;
-                        std.log.info("{s} - {s}", .{ member.key, field_item.name });
 
                         switch (field_item.type_ref) {
                             .primitive => |p| {
-                                std.log.info("primitive: {s}", .{p});
-
                                 for (ir_crosswalk.items, 0..) |crosswalk, i| {
                                     if (std.mem.eql(u8, crosswalk, p)) {
-                                        std.log.info("FOUND PRIMITIVE MATCH: {s}", .{p});
                                         const type_thing = intermediate_representation.items[i];
 
                                         switch (type_thing) {
                                             .structure => |inner_s| {
-                                                std.log.info("inner = {s} - {s}", .{ p, inner_s.name });
+                                                std.log.info("inner struct = {s} - {s}", .{ p, inner_s.name });
+                                            },
+                                            .primitive => |inner_p| {
+                                                std.log.info("inner p = {s} - {s}", .{ member.key, inner_p.type });
+                                                if (inner_p.pattern) |pattern| {
+                                                    std.log.info("inner p = {s} - {s}", .{ member.key, pattern });
+                                                }
                                             },
                                             else => {},
                                         }
