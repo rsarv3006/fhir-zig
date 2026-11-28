@@ -1,7 +1,6 @@
 const std = @import("std");
 const fhir_zig = @import("fhir_zig");
 const model = @import("model.zig");
-const streamValidate = @import("stream_validate.zig").streamValidate;
 const validator = @import("root.zig");
 
 pub fn main(init: std.process.Init) !void {

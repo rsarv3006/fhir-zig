@@ -10,27 +10,19 @@ const LOOP_COUNT: u32 = 10000;
 
 pub fn streamValidate(
     arena: std.mem.Allocator,
-    initIo: std.Io,
-    inputFilePath: []const u8,
+    init_io: std.Io,
+    file: std.Io.File,
     version: model.SupportedVersion,
     issue_writer: *std.Io.Writer,
     intermediate_representation: std.ArrayList(fhir_zig.irTypes.FhirType),
     ir_crosswalk: std.ArrayList([]const u8),
 ) !void {
     _ = version;
-    std.log.debug("Walking json file: {s}", .{inputFilePath});
-    const cwd = std.Io.Dir.cwd();
-
-    const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
-    defer dir.close(initIo);
-
-    const file = try dir.openFile(initIo, inputFilePath, .{});
-    defer file.close(initIo);
 
     const buffer = try arena.alloc(u8, 64_000);
     defer arena.free(buffer);
 
-    var bufferedReader = file.reader(initIo, buffer);
+    var bufferedReader = file.reader(init_io, buffer);
 
     var diagnostics = std.json.Diagnostics{};
     var jsonReader = std.json.Reader.init(arena, &bufferedReader.interface);
@@ -74,7 +66,7 @@ pub fn streamValidate(
     }
 
     if (!isBundle) {
-        bufferedReader = file.reader(initIo, buffer);
+        bufferedReader = file.reader(init_io, buffer);
         jsonReader = std.json.Reader.init(arena, &bufferedReader.interface);
         diagnostics = std.json.Diagnostics{};
         jsonReader.enableDiagnostics(&diagnostics);
@@ -87,7 +79,7 @@ pub fn streamValidate(
     const resourceParsedCount: u32 = 0;
     const failedResourceCount: u32 = 0;
 
-    var start = std.Io.Clock.now(.awake, initIo);
+    var start = std.Io.Clock.now(.awake, init_io);
 
     if (isBundle == true) {
         std.debug.assert(try jsonReader.next() == .array_begin);
@@ -146,14 +138,14 @@ pub fn streamValidate(
         }
 
         if (resourceParsedCount % LOOP_COUNT == 0) {
-            try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
-            start = std.Io.Clock.now(.awake, initIo);
+            try printProgress(init_io, resourceParsedCount, failedResourceCount, start);
+            start = std.Io.Clock.now(.awake, init_io);
             try issue_writer.flush();
         }
     }
 
-    try printProgress(initIo, resourceParsedCount, failedResourceCount, start);
-    start = std.Io.Clock.now(.awake, initIo);
+    try printProgress(init_io, resourceParsedCount, failedResourceCount, start);
+    start = std.Io.Clock.now(.awake, init_io);
     try issue_writer.flush();
 }
 

@@ -27,9 +27,6 @@ pub fn validateEntryFromIR(
                                         const type_thing = intermediate_representation.items[i];
 
                                         switch (type_thing) {
-                                            .structure => |inner_s| {
-                                                std.log.info("inner struct = {s} - {s}", .{ p, inner_s.name });
-                                            },
                                             .primitive => |inner_p| {
                                                 std.log.info("inner p = {s} - {s}", .{ member.key, inner_p.type });
                                                 if (inner_p.pattern) |pattern| {
