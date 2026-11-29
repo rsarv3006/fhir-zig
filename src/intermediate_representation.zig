@@ -5,7 +5,11 @@ const utils = @import("utils.zig");
 
 const boxedFields = std.StaticStringMap(void).initComptime(.{
     .{ "Identifier.assigner", {} },
+    .{ "Bundle.issues", {} },
 });
+
+const STRUCTUREDEFINITION_FHIR_TYPE_URL = "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type";
+const STRUCTUREDEFINITION_REGEX_URL = "http://hl7.org/fhir/StructureDefinition/regex";
 
 pub fn buildIntermediateRepresentationFromBundles(arena: std.mem.Allocator, bundles: []const std.json.Parsed(std.json.Value)) !std.ArrayList(ir.FhirType) {
     var fhirTypesArr = try std.ArrayList(ir.FhirType).initCapacity(arena, 3000);
@@ -92,18 +96,74 @@ fn parseEntryFromBundle(arena: std.mem.Allocator, entry: std.json.Value) !?ir.Fh
 
     const description = utils.getStr(resource, "description") catch "";
 
-    if (std.mem.eql(u8, id, "xhtml")) {
-        var fields = try std.ArrayList(ir.FhirField).initCapacity(arena, 2);
-        try fields.append(arena, .{ .name = "id", .description = null, .type_ref = .{ .primitive = "[]const u8" }, .is_optional = true, .is_slice = false });
-        try fields.append(arena, .{ .name = "extension", .description = null, .type_ref = .{ .ref = "Extension" }, .is_optional = true, .is_slice = true });
-        try fields.append(arena, .{ .name = "value", .description = "Actual xhtml", .type_ref = .{ .primitive = "[]const u8" }, .is_optional = false, .is_slice = false });
-        fhirType = .{ .structure = .{ .name = id, .fields = fields, .is_resource = false, .description = description } };
-        return fhirType;
-    }
-
     if (std.mem.eql(u8, resourceType, "StructureDefinition")) {
         const kind = try utils.getStr(resource, "kind");
+        if (std.mem.eql(u8, kind, "primitive-type")) {
+            const snapshot = try utils.getObj(resource, "snapshot");
+            const element_array = try utils.getArr(snapshot, "element");
 
+            const value_path = try std.fmt.allocPrint(arena, "{s}.value", .{id});
+            var did_find_value_element = false;
+            for (element_array.items) |element_item| {
+                const element_obj = switch (element_item) {
+                    .object => |o| o,
+                    else => continue,
+                };
+                const element_path = try utils.getStr(element_obj, "path");
+                if (std.mem.eql(u8, value_path, element_path)) {
+                    did_find_value_element = true;
+                    const element_type = try utils.getArr(element_obj, "type");
+                    if (element_type.items.len != 1) {
+                        std.log.err("{s} primitive element type length is not 1, found: {}", .{ id, element_type.items.len });
+                        return error.ElementTypeLengthMismatch;
+                    }
+
+                    const first_type = switch (element_type.items[0]) {
+                        .object => |o| o,
+                        else => continue,
+                    };
+
+                    const extension = try utils.getArr(first_type, "extension");
+
+                    var fhir_type_primitive_type: []const u8 = "";
+                    var pattern: []const u8 = "";
+                    for (extension.items) |ext_item| {
+                        const ext_obj = switch (ext_item) {
+                            .object => |o| o,
+                            else => continue,
+                        };
+
+                        // TODO: This is brittle and needs to be fixed
+                        const url = try utils.getStr(ext_obj, "url");
+                        var extension_value = utils.getStr(ext_obj, "valueUrl") catch "";
+
+                        if (extension_value.len == 0) {
+                            extension_value = try utils.getStr(ext_obj, "valueString");
+                        }
+
+                        if (std.mem.eql(u8, STRUCTUREDEFINITION_FHIR_TYPE_URL, url)) {
+                            fhir_type_primitive_type = extension_value;
+                        } else if (std.mem.eql(u8, STRUCTUREDEFINITION_REGEX_URL, url)) {
+                            pattern = extension_value;
+                        }
+                    }
+
+                    fhirType = .{
+                        .primitive = .{
+                            .name = id,
+                            .type = fhir_type_primitive_type,
+                            .pattern = pattern,
+                        },
+                    };
+                    return fhirType;
+                }
+            }
+            if (!did_find_value_element) {
+                return error.PrimitiveTypeDidNotContainAValueElement;
+            }
+        }
+
+        // handle regular resources
         const isResource = std.mem.eql(u8, kind, "resource");
         const isAbstract = utils.getBool(resource, "abstract") catch false;
         if (isAbstract and isResource) return null;

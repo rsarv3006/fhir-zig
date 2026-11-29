@@ -302,7 +302,6 @@ test "Bundle<Patient> full round-trip: parse then stringify preserves choice fie
         \\}
     ;
 
-    // --- Parse ---
     const bundle = try std.json.parseFromSliceLeaky(
         fhir.r4.generated.Bundle,
         allocator,
@@ -321,22 +320,17 @@ test "Bundle<Patient> full round-trip: parse then stringify preserves choice fie
     try testing.expect(patient.multipleBirth.? == .Integer);
     try testing.expectEqual(@as(i32, 2), patient.multipleBirth.?.Integer);
 
-    // --- Stringify back out ---
     var out: std.Io.Writer.Allocating = .init(allocator);
     try std.json.Stringify.value(bundle, .{}, &out.writer);
 
     const written = out.written();
 
-    // Spot-check the fields that matter most: choice fields under their suffixed keys
     try testing.expect(std.mem.indexOf(u8, written, "\"resourceType\":\"Patient\"") != null);
     try testing.expect(std.mem.indexOf(u8, written, "\"deceasedBoolean\":true") != null);
     try testing.expect(std.mem.indexOf(u8, written, "\"multipleBirthInteger\":2") != null);
-
-    // Confirm the bare (unsuffixed) field names never appear — proves suffixing, not field-name-as-is
     try testing.expect(std.mem.indexOf(u8, written, "\"deceased\":") == null);
     try testing.expect(std.mem.indexOf(u8, written, "\"multipleBirth\":") == null);
 
-    // --- Full round-trip: reparse the stringified output, confirm it matches the original ---
     const reparsed_bundle = try std.json.parseFromSliceLeaky(
         fhir.r4.generated.Bundle,
         allocator,

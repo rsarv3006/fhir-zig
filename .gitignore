@@ -8,3 +8,5 @@ synthea
 zig-pkg
 
 output
+
+test-outcome-output.json

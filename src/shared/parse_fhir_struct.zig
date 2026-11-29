@@ -21,31 +21,72 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
 
     var result: T = undefined;
 
-    inline for (@typeInfo(T).@"struct".fields) |f| {
-        const typeInfo = @typeInfo(f.type);
-        const isOptional = typeInfo == .optional;
-        const innerType = if (isOptional) typeInfo.optional.child else f.type;
-        const isChoice = switch (@typeInfo(innerType)) {
-            .@"union" => @hasDecl(innerType, "__fhirChoice"),
-            else => false,
-        };
+    const fieldInfo = @typeInfo(T).@"struct";
 
-        if (isChoice) {
-            const choiceResult = try parseChoiceField(innerType, f.name, object, allocator, opts);
-            if (choiceResult) |value| {
-                @field(result, f.name) = value;
-            } else if (isOptional) {
-                @field(result, f.name) = null;
+    // zig 0.16.0
+    if (@hasField(@TypeOf(fieldInfo), "fields")) {
+        inline for (fieldInfo.fields) |f| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(@typeName(T) ++ "." ++ f.name);
+
+            const typeInfo = @typeInfo(f.type);
+            const isOptional = typeInfo == .optional;
+            const innerType = if (isOptional) typeInfo.optional.child else f.type;
+            const isChoice = switch (@typeInfo(innerType)) {
+                .@"union" => @hasDecl(innerType, "__fhirChoice"),
+                else => false,
+            };
+
+            if (isChoice) {
+                const choiceResult = try parseChoiceField(innerType, f.name, object, allocator, opts);
+                if (choiceResult) |value| {
+                    @field(result, f.name) = value;
+                } else if (isOptional) {
+                    @field(result, f.name) = null;
+                } else {
+                    return error.MissingField;
+                }
             } else {
-                return error.MissingField;
+                if (object.get(f.name)) |rawValue| {
+                    @field(result, f.name) = try std.json.innerParseFromValue(f.type, allocator, rawValue, opts);
+                } else if (f.defaultValue()) |default| {
+                    @field(result, f.name) = default;
+                } else {
+                    if (options.diagnostics) |diag| diag.setMessage("missing field: " ++ @typeName(T) ++ "." ++ f.name);
+                    return error.MissingField;
+                }
             }
-        } else {
-            if (object.get(f.name)) |rawValue| {
-                @field(result, f.name) = try std.json.innerParseFromValue(f.type, allocator, rawValue, opts);
-            } else if (f.defaultValue()) |default| {
-                @field(result, f.name) = default;
+        }
+    } else {
+        // zig 0.17.0
+        inline for (fieldInfo.field_names, fieldInfo.field_types, fieldInfo.field_attrs) |name, FieldType, attrs| {
+            errdefer if (options.diagnostics) |diag| diag.recordContext(@typeName(T) ++ "." ++ name);
+            const typeInfo = @typeInfo(FieldType);
+            const isOptional = typeInfo == .optional;
+            const innerType = if (isOptional) typeInfo.optional.child else FieldType;
+            const isChoice = switch (@typeInfo(innerType)) {
+                .@"union" => @hasDecl(innerType, "__fhirChoice"),
+                else => false,
+            };
+
+            if (isChoice) {
+                const choiceResult = try parseChoiceField(innerType, name, object, allocator, opts);
+                if (choiceResult) |value| {
+                    @field(result, name) = value;
+                } else if (isOptional) {
+                    @field(result, name) = null;
+                } else {
+                    return error.MissingField;
+                }
             } else {
-                return error.MissingField;
+                if (object.get(name)) |rawValue| {
+                    @field(result, name) = try std.json.innerParseFromValue(FieldType, allocator, rawValue, opts);
+                } else if (attrs.default_value_ptr) |default_ptr| {
+                    const default: *const FieldType = @ptrCast(@alignCast(default_ptr));
+                    @field(result, name) = default.*;
+                } else {
+                    if (options.diagnostics) |diag| diag.setMessage("missing field: " ++ @typeName(T) ++ "." ++ name);
+                    return error.MissingField;
+                }
             }
         }
     }
@@ -54,12 +95,27 @@ pub fn parseFhirStructFromValue(comptime T: type, allocator: std.mem.Allocator, 
 }
 
 pub fn parseChoiceField(comptime FieldUnionType: type, comptime fieldName: []const u8, object: std.json.ObjectMap, allocator: std.mem.Allocator, options: std.json.ParseOptions) !?FieldUnionType {
-    inline for (@typeInfo(FieldUnionType).@"union".fields) |f| {
-        const candidateKey = fieldName ++ f.name;
-        if (object.get(candidateKey)) |foundCandidateMatch| {
-            const value = try std.json.innerParseFromValue(f.type, allocator, foundCandidateMatch, options);
+    const unionInfo = @typeInfo(FieldUnionType).@"union";
 
-            return @unionInit(FieldUnionType, f.name, value);
+    // zig 0.16.0
+    if (@hasField(@TypeOf(unionInfo), "fields")) {
+        inline for (unionInfo.fields) |f| {
+            const candidateKey = fieldName ++ f.name;
+            if (object.get(candidateKey)) |foundCandidateMatch| {
+                const value = try std.json.innerParseFromValue(f.type, allocator, foundCandidateMatch, options);
+
+                return @unionInit(FieldUnionType, f.name, value);
+            }
+        }
+    } else {
+        //zig 0.17.0
+        inline for (unionInfo.field_names, unionInfo.field_types) |name, FieldType| {
+            const candidateKey = fieldName ++ name;
+            if (object.get(candidateKey)) |foundCandidateMatch| {
+                const value = try std.json.innerParseFromValue(FieldType, allocator, foundCandidateMatch, options);
+
+                return @unionInit(FieldUnionType, name, value);
+            }
         }
     }
 

@@ -14,10 +14,8 @@ pub fn main(init: std.process.Init) !void {
 
     const allocator = zprof.allocator();
 
-    // try fhir_zig.emitFhirR4Types(allocator, init.io);
-    // try fhir_zig.emitFhirR5Types(allocator, init.io);
-
-    try fhir_zig.pocTestJsonRead(allocator, init.io);
+    try fhir_zig.emitFhirR4Types(allocator, init.io);
+    try fhir_zig.emitFhirR5Types(allocator, init.io);
 
     std.debug.print("Has leaks: {}\n", .{zprof.profiler.hasLeaks()});
 
