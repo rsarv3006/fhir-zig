@@ -24,6 +24,7 @@ pub fn validateEntryFromIR(
                             .primitive => |p| {
                                 for (ir_crosswalk.items, 0..) |crosswalk, i| {
                                     if (std.mem.eql(u8, crosswalk, p)) {
+                                        std.log.warn("field type primitive: {s}", .{p});
                                         const type_thing = intermediate_representation.items[i];
 
                                         switch (type_thing) {

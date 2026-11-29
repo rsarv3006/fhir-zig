@@ -91,6 +91,7 @@ pub fn main(init: std.process.Init) !void {
         }
     }
 
+    // TODO: This should work if results file doesn't already exist
     const has_regressions = try matched_file.doResultsHaveRegressions(init, arena, dir, match_results_array);
 
     if (!has_regressions) {

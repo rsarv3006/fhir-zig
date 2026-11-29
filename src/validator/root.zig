@@ -33,14 +33,10 @@ pub fn initiateStreamingValidation(
     var out_buffer = try arena.alloc(u8, 4096);
     defer arena.destroy(&out_buffer);
     var out_writer = out_file.writer(init.io, out_buffer);
-    var writer = &out_writer.interface;
-
-    std.log.debug("Walking json file: {s}", .{input_file_path});
+    const writer = &out_writer.interface;
 
     const file = try dir.openFile(init.io, input_file_path, .{});
     defer file.close(init.io);
-
-    _ = try writer.write("{\"resourceType\":\"OperationOutcome\", \"issue\": [ ");
 
     streamValidate(
         arena,
@@ -53,9 +49,6 @@ pub fn initiateStreamingValidation(
     ) catch |err| {
         std.log.err("Error during validation - {any}", .{err});
     };
-
-    _ = try writer.write("]}");
-    try writer.flush();
 
     try cleanUpOutputFile(arena, init, out_file);
 
@@ -115,4 +108,5 @@ fn writeEmptyOutputFile(init: std.process.Init, file: std.Io.File) !void {
 
 test {
     _ = @import("json_tree_builder_test.zig");
+    _ = @import("stream_validate_test.zig");
 }

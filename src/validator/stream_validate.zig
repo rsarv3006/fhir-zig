@@ -19,6 +19,13 @@ pub fn streamValidate(
 ) !void {
     _ = version;
 
+    try issue_writer.writeAll("{\"resourceType\":\"OperationOutcome\", \"issue\": [ ");
+    // TODO: There has to be a better way
+
+    // This order is important, remember defer unwinds
+    defer issue_writer.flush() catch unreachable;
+    defer issue_writer.writeAll("]}") catch unreachable;
+
     const buffer = try arena.alloc(u8, 64_000);
     defer arena.free(buffer);
 
