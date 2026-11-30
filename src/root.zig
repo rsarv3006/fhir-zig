@@ -38,33 +38,33 @@ pub fn buildIrCrossWalk(
 pub fn createIntermediateRepresentation(
     arena: std.mem.Allocator,
     initIo: Io,
-    filePaths: std.ArrayList([]const u8),
+    file_paths: std.ArrayList([]const u8),
 ) !std.ArrayList(irTypes.FhirType) {
     const cwd = std.Io.Dir.cwd();
     const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
     defer dir.close(initIo);
 
-    var parsedFiles = try std.ArrayList(std.json.Parsed(std.json.Value)).initCapacity(arena, filePaths.items.len);
+    var parsed_files = try std.ArrayList(std.json.Parsed(std.json.Value)).initCapacity(arena, file_paths.items.len);
 
-    for (filePaths.items) |filePath| {
-        const file = try dir.openFile(initIo, filePath, .{});
+    for (file_paths.items) |file_path| {
+        const file = try dir.openFile(initIo, file_path, .{});
         defer file.close(initIo);
 
         const stat = try file.stat(initIo);
 
-        const resourcesBuffer = try arena.alloc(u8, stat.size);
-        defer arena.free(resourcesBuffer);
-        var file_reader = file.reader(initIo, resourcesBuffer);
+        const resources_buffer = try arena.alloc(u8, stat.size);
+        defer arena.free(resources_buffer);
+        var file_reader = file.reader(initIo, resources_buffer);
 
         const reader = &file_reader.interface;
-        try reader.readSliceAll(resourcesBuffer);
+        try reader.readSliceAll(resources_buffer);
 
-        const resourcesParsed = try std.json.parseFromSlice(std.json.Value, arena, resourcesBuffer, .{});
+        const resourcesParsed = try std.json.parseFromSlice(std.json.Value, arena, resources_buffer, .{});
 
-        try parsedFiles.append(arena, resourcesParsed);
+        try parsed_files.append(arena, resourcesParsed);
     }
 
-    const fhirTypesArr = try ir.buildIntermediateRepresentationFromBundles(arena, try parsedFiles.toOwnedSlice(arena));
+    const fhir_types_arr = try ir.buildIntermediateRepresentationFromBundles(arena, try parsed_files.toOwnedSlice(arena));
 
     const out_file = try dir.createFile(initIo, "ir-rep.debug.json", .{});
     defer out_file.close(initIo);
@@ -73,49 +73,49 @@ pub fn createIntermediateRepresentation(
     var out_writer = out_file.writer(initIo, &out_buffer);
     const writer = &out_writer.interface;
 
-    try std.json.Stringify.value(fhirTypesArr.items, .{ .whitespace = .indent_2 }, writer);
+    try std.json.Stringify.value(fhir_types_arr.items, .{ .whitespace = .indent_2 }, writer);
     try writer.flush();
 
-    return fhirTypesArr;
+    return fhir_types_arr;
 }
 
 fn emitFhirTypes(
     arena: std.mem.Allocator,
     initIo: Io,
-    filePaths: std.ArrayList([]const u8),
-    fhirVersion: []const u8,
+    file_paths: std.ArrayList([]const u8),
+    fhir_version: []const u8,
 ) !void {
     const start = std.Io.Clock.now(.awake, initIo);
 
-    var emitterArena = std.heap.ArenaAllocator.init(arena);
-    defer emitterArena.deinit();
+    var emitter_arena = std.heap.ArenaAllocator.init(arena);
+    defer emitter_arena.deinit();
 
     const fhirTypesArr = try createIntermediateRepresentation(
-        emitterArena.allocator(),
+        emitter_arena.allocator(),
         initIo,
-        filePaths,
+        file_paths,
     );
 
     std.log.info("fhirTypesArr: {}", .{@TypeOf(fhirTypesArr)});
 
-    const emitted = try emitter.emit(emitterArena.allocator(), fhirTypesArr);
+    const emitted = try emitter.emit(emitter_arena.allocator(), fhirTypesArr);
 
-    const parts = &[_][]const u8{ "src/", fhirVersion, "/generated" };
+    const parts = &[_][]const u8{ "src/", fhir_version, "/generated" };
 
     const cwd = std.Io.Dir.cwd();
     const dir = try cwd.openDir(initIo, ".", .{ .iterate = true });
     defer dir.close(initIo);
 
-    var output_dir: std.Io.Dir = try cwd.openDir(initIo, try std.mem.concat(emitterArena.allocator(), u8, parts), .{});
+    var output_dir: std.Io.Dir = try cwd.openDir(initIo, try std.mem.concat(emitter_arena.allocator(), u8, parts), .{});
     defer output_dir.close(initIo);
 
     const irFile: std.Io.File = try output_dir.createFile(initIo, "fhir.zig", .{});
     defer irFile.close(initIo);
 
     var file_writer = irFile.writer(initIo, &.{});
-    const writerZigOut = &file_writer.interface;
+    const writer_zig_out = &file_writer.interface;
 
-    const byte_written = try writerZigOut.write(emitted);
+    const byte_written = try writer_zig_out.write(emitted);
     std.log.debug("Successfully wrote {d} bytes.", .{byte_written});
 
     const end = std.Io.Clock.now(.awake, initIo);
@@ -124,21 +124,21 @@ fn emitFhirTypes(
 }
 
 pub fn createR4IntermediateRepresentation(arena: std.mem.Allocator, initIo: Io) !std.ArrayList(irTypes.FhirType) {
-    var filePaths = try std.ArrayList([]const u8).initCapacity(arena, 2);
-    defer filePaths.deinit(arena);
-    try filePaths.append(arena, "schemas/schema-json-r4/profiles-resources.json");
-    try filePaths.append(arena, "schemas/schema-json-r4/profiles-types.json");
+    var file_paths = try std.ArrayList([]const u8).initCapacity(arena, 2);
+    defer file_paths.deinit(arena);
+    try file_paths.append(arena, "schemas/schema-json-r4/profiles-resources.json");
+    try file_paths.append(arena, "schemas/schema-json-r4/profiles-types.json");
 
-    return try createIntermediateRepresentation(arena, initIo, filePaths);
+    return try createIntermediateRepresentation(arena, initIo, file_paths);
 }
 
 pub fn createR5IntermediateRepresentation(arena: std.mem.Allocator, initIo: Io) !std.ArrayList(irTypes.FhirType) {
-    var filePaths = try std.ArrayList([]const u8).initCapacity(arena, 2);
-    defer filePaths.deinit(arena);
-    try filePaths.append(arena, "schemas/schema-json-r5/profiles-resources.json");
-    try filePaths.append(arena, "schemas/schema-json-r5/profiles-types.json");
+    var file_paths = try std.ArrayList([]const u8).initCapacity(arena, 2);
+    defer file_paths.deinit(arena);
+    try file_paths.append(arena, "schemas/schema-json-r5/profiles-resources.json");
+    try file_paths.append(arena, "schemas/schema-json-r5/profiles-types.json");
 
-    return try createIntermediateRepresentation(arena, initIo, filePaths);
+    return try createIntermediateRepresentation(arena, initIo, file_paths);
 }
 
 // emit types

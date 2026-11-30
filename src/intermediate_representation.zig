@@ -11,42 +11,45 @@ const boxedFields = std.StaticStringMap(void).initComptime(.{
 const STRUCTUREDEFINITION_FHIR_TYPE_URL = "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type";
 const STRUCTUREDEFINITION_REGEX_URL = "http://hl7.org/fhir/StructureDefinition/regex";
 
-pub fn buildIntermediateRepresentationFromBundles(arena: std.mem.Allocator, bundles: []const std.json.Parsed(std.json.Value)) !std.ArrayList(ir.FhirType) {
-    var fhirTypesArr = try std.ArrayList(ir.FhirType).initCapacity(arena, 3000);
+pub fn buildIntermediateRepresentationFromBundles(
+    arena: std.mem.Allocator,
+    bundles: []const std.json.Parsed(std.json.Value),
+) !std.ArrayList(ir.FhirType) {
+    var fhir_types_arr = try std.ArrayList(ir.FhirType).initCapacity(arena, 3000);
 
     for (bundles) |bundle| {
-        const builtTypes = try buildFromBundle(arena, bundle);
-        try fhirTypesArr.appendSlice(arena, builtTypes.items);
+        const built_types = try buildFromBundle(arena, bundle);
+        try fhir_types_arr.appendSlice(arena, built_types.items);
     }
 
-    var proccessedCount: usize = 0;
+    var proccessed_count: usize = 0;
 
-    while (proccessedCount < fhirTypesArr.items.len) {
-        std.debug.print("processing for backbone elements... {d}\n", .{proccessedCount});
-        const end = fhirTypesArr.items.len;
-        for (fhirTypesArr.items[proccessedCount..end], proccessedCount..) |_, index| {
-            try parseBackbonelementsFromFhirTypes(arena, &fhirTypesArr, index);
+    while (proccessed_count < fhir_types_arr.items.len) {
+        std.debug.print("processing for backbone elements... {d}\n", .{proccessed_count});
+        const end = fhir_types_arr.items.len;
+        for (fhir_types_arr.items[proccessed_count..end], proccessed_count..) |_, index| {
+            try parseBackbonelementsFromFhirTypes(arena, &fhir_types_arr, index);
         }
-        proccessedCount = end;
+        proccessed_count = end;
     }
 
     // oneOf handling
-    var resourceNames = try std.ArrayList([]const u8).initCapacity(arena, 150);
-    for (fhirTypesArr.items) |t| {
+    var resource_names = try std.ArrayList([]const u8).initCapacity(arena, 150);
+    for (fhir_types_arr.items) |t| {
         switch (t) {
-            .structure => |s| if (s.is_resource) try resourceNames.append(arena, s.name),
+            .structure => |s| if (s.is_resource) try resource_names.append(arena, s.name),
             else => {},
         }
     }
-    try fhirTypesArr.append(arena, .{ .oneOf = .{ .name = "Resource", .refs = try resourceNames.toOwnedSlice(arena) } });
+    try fhir_types_arr.append(arena, .{ .oneOf = .{ .name = "Resource", .refs = try resource_names.toOwnedSlice(arena) } });
 
-    try attachElementFieldsForPrimitivesFields(arena, &fhirTypesArr);
+    try attachElementFieldsForPrimitivesFields(arena, &fhir_types_arr);
 
-    return fhirTypesArr;
+    return fhir_types_arr;
 }
 
 fn buildFromBundle(arena: std.mem.Allocator, bundle: std.json.Parsed(std.json.Value)) !std.ArrayList(ir.FhirType) {
-    std.debug.print("Building IR from bundle...\n", .{});
+    std.log.debug("Building IR from bundle...\n", .{});
 
     const obj = switch (bundle.value) {
         .object => |o| o,
@@ -196,42 +199,47 @@ fn parseEntryFromBundle(arena: std.mem.Allocator, entry: std.json.Value) !?ir.Fh
     return fhirType;
 }
 
-fn parseFhirFieldFromSnapshotElement(arena: std.mem.Allocator, topLevelId: []const u8, element: std.json.ObjectMap, path: []const u8) !ir.FhirField {
-    var id = stripTopLevelPrefix(path, topLevelId);
-    const minSigned = try utils.getInt(element, "min");
-    const maxStr = try utils.getStr(element, "max");
+fn parseFhirFieldFromSnapshotElement(
+    arena: std.mem.Allocator,
+    top_level_id: []const u8,
+    element: std.json.ObjectMap,
+    path: []const u8,
+) !ir.FhirField {
+    var id = stripTopLevelPrefix(path, top_level_id);
+    const min_signed = try utils.getInt(element, "min");
+    const max_str = try utils.getStr(element, "max");
     const definition = try utils.getStr(element, "definition");
 
-    var isSlice = false;
+    var is_slice = false;
     var max: ?u32 = null;
 
-    if (std.mem.eql(u8, maxStr, "*")) {
-        isSlice = true;
+    if (std.mem.eql(u8, max_str, "*")) {
+        is_slice = true;
     } else {
-        const parsedMax = try std.fmt.parseUnsigned(u32, maxStr, 10);
-        max = parsedMax;
-        isSlice = parsedMax > 1;
+        const parsed_max = try std.fmt.parseUnsigned(u32, max_str, 10);
+        max = parsed_max;
+        is_slice = parsed_max > 1;
     }
 
-    const min: u32 = @intCast(minSigned);
+    const min: u32 = @intCast(min_signed);
 
-    const isOptional = if (min == 0) true else false;
+    const is_optional = if (min == 0) true else false;
 
-    var fieldType: ir.FieldType = .{ .primitive = "unknown" };
+    var field_type: ir.FieldType = .{ .primitive = "unknown" };
 
     if (std.mem.containsAtLeast(u8, id, 1, "[x]")) {
         if (std.mem.find(u8, id, "[")) |idSplitIdx| {
             id = id[0..idSplitIdx];
-            const typeArray = try utils.getArr(element, "type");
-            var choices = try std.ArrayList(ir.ChoiceOption).initCapacity(arena, typeArray.items.len);
+            const type_array = try utils.getArr(element, "type");
+            var choices = try std.ArrayList(ir.ChoiceOption).initCapacity(arena, type_array.items.len);
 
-            for (typeArray.items) |typeArrayItem| {
-                switch (typeArrayItem) {
+            for (type_array.items) |type_array_item| {
+                switch (type_array_item) {
                     .object => |typeObj| {
-                        const codeString = utils.getStr(typeObj, "code") catch continue;
-                        const suffix = try utils.capitalizeFirstLetter(arena, codeString);
-                        const typeRef = try resolveFieldTypeFromTypeObject(typeObj);
-                        try choices.append(arena, .{ .suffix = suffix, .typeRef = typeRef });
+                        const code_string = utils.getStr(typeObj, "code") catch continue;
+                        const suffix = try utils.capitalizeFirstLetter(arena, code_string);
+                        const type_ref = try resolveFieldTypeFromTypeObject(typeObj);
+                        try choices.append(arena, .{ .suffix = suffix, .typeRef = type_ref });
                     },
                     else => {},
                 }
@@ -240,32 +248,32 @@ fn parseFhirFieldFromSnapshotElement(arena: std.mem.Allocator, topLevelId: []con
             var itr = element.iterator();
             while (itr.next()) |entry| {
                 if (std.mem.startsWith(u8, entry.key_ptr.*, "defaultValue") and min >= 1) {
-                    std.log.err("Default Value detected on a choice: {s}", .{topLevelId});
+                    std.log.err("Default Value detected on a choice: {s}", .{top_level_id});
                     return error.UnsupportedChoiceDefault;
                 }
             }
 
-            fieldType = .{ .choice = try choices.toOwnedSlice(arena) };
+            field_type = .{ .choice = try choices.toOwnedSlice(arena) };
         }
     } else if (element.get("contentReference")) |contentRef| {
         switch (contentRef) {
-            .string => |contentReferenceString| {
-                const cleanedRefStr = cleanRef(contentReferenceString);
+            .string => |content_reference_string| {
+                const cleanedRefStr = cleanRef(content_reference_string);
 
-                const structName = try contentReferenceStringToRefStructName(arena, cleanedRefStr);
+                const struct_name = try contentReferenceStringToRefStructName(arena, cleanedRefStr);
 
-                fieldType = .{ .ref = structName };
+                field_type = .{ .ref = struct_name };
             },
             else => {},
         }
-    } else if (element.get("type")) |elementTypeValue| {
-        switch (elementTypeValue) {
-            .array => |typeArray| {
-                if (typeArray.items.len == 1) {
-                    const firstTypeValue = typeArray.items[0];
-                    switch (firstTypeValue) {
-                        .object => |firstType| {
-                            fieldType = try resolveFieldTypeFromTypeObject(firstType);
+    } else if (element.get("type")) |element_type_value| {
+        switch (element_type_value) {
+            .array => |type_array| {
+                if (type_array.items.len == 1) {
+                    const first_type_value = type_array.items[0];
+                    switch (first_type_value) {
+                        .object => |first_type| {
+                            field_type = try resolveFieldTypeFromTypeObject(first_type);
                         },
                         else => {},
                     }
@@ -275,10 +283,19 @@ fn parseFhirFieldFromSnapshotElement(arena: std.mem.Allocator, topLevelId: []con
         }
     }
 
-    const compositeKey = try std.fmt.allocPrint(arena, "{s}.{s}", .{ topLevelId, id });
-    const needsBox = boxedFields.has(compositeKey);
+    const composite_key = try std.fmt.allocPrint(arena, "{s}.{s}", .{ top_level_id, id });
+    const needs_box = boxedFields.has(composite_key);
 
-    return ir.FhirField{ .name = id, .type_ref = fieldType, .is_optional = isOptional, .is_slice = isSlice, .description = definition, .is_boxed = needsBox, .min = min, .max = max };
+    return ir.FhirField{
+        .name = id,
+        .type_ref = field_type,
+        .is_optional = is_optional,
+        .is_slice = is_slice,
+        .description = definition,
+        .is_boxed = needs_box,
+        .min = min,
+        .max = max,
+    };
 }
 
 fn resolveFieldTypeFromTypeObject(typeObj: std.json.ObjectMap) !ir.FieldType {
@@ -457,44 +474,44 @@ fn contentReferenceStringToRefStructName(arena: std.mem.Allocator, contentRefStr
 
 fn attachElementFieldsForPrimitivesFields(
     arena: std.mem.Allocator,
-    fhirTypesArr: *std.ArrayList(ir.FhirType),
+    fhir_types_arr: *std.ArrayList(ir.FhirType),
 ) !void {
-    for (fhirTypesArr.items, 0..) |fhirType, idx| {
-        switch (fhirType) {
-            .structure => |fhirStruct| {
-                var didAddFields = false;
+    for (fhir_types_arr.items, 0..) |fhir_type, idx| {
+        switch (fhir_type) {
+            .structure => |fhir_struct| {
+                var did_add_fields = false;
                 var fields = try std.ArrayList(ir.FhirField).initCapacity(arena, 5);
 
-                const isSelfRef = std.mem.eql(u8, fhirStruct.name, "Element");
-                for (fhirStruct.fields.items) |field| {
+                const is_self_ref = std.mem.eql(u8, fhir_struct.name, "Element");
+                for (fhir_struct.fields.items) |field| {
                     if (field.type_ref == .primitive) {
                         const parts = &[_][]const u8{ "_", field.name };
 
-                        const fieldName: []const u8 = try std.mem.concat(arena, u8, parts);
+                        const field_name: []const u8 = try std.mem.concat(arena, u8, parts);
 
                         const newField: ir.FhirField = .{
-                            .name = fieldName,
+                            .name = field_name,
                             .description = field.description,
                             .type_ref = .{ .ref = "Element" },
                             .is_optional = true,
                             .is_slice = field.is_slice,
-                            .is_boxed = isSelfRef,
+                            .is_boxed = is_self_ref,
                             .max = field.max,
                             .min = field.min,
                         };
                         try fields.append(arena, field);
                         try fields.append(arena, newField);
-                        didAddFields = true;
+                        did_add_fields = true;
                     } else {
                         try fields.append(arena, field);
                     }
                 }
 
-                if (didAddFields) {
-                    var copiedFhirStruct = fhirStruct;
+                if (did_add_fields) {
+                    var copiedFhirStruct = fhir_struct;
                     copiedFhirStruct.fields = fields;
 
-                    fhirTypesArr.items[idx] = .{ .structure = copiedFhirStruct };
+                    fhir_types_arr.items[idx] = .{ .structure = copiedFhirStruct };
                 }
             },
             else => {},
