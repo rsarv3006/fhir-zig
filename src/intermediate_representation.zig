@@ -2,6 +2,7 @@ const std = @import("std");
 
 const ir = @import("ir.zig");
 const utils = @import("utils.zig");
+const schemaErrata = @import("schema_errata.zig");
 
 const boxedFields = std.StaticStringMap(void).initComptime(.{
     .{ "Identifier.assigner", {} },
@@ -171,10 +172,11 @@ fn parseEntryFromBundle(arena: std.mem.Allocator, entry: std.json.Value) !?ir.Fh
         const isAbstract = utils.getBool(resource, "abstract") catch false;
         if (isAbstract and isResource) return null;
 
-        const baseTypeName = try utils.getStr(resource, "type");
+        const base_type_name = try utils.getStr(resource, "type");
 
         const snapshotObj = try utils.getObj(resource, "snapshot");
         const elementsArr = try utils.getArr(snapshotObj, "element");
+        const resource_version = try utils.getStr(resource, "version");
 
         var fields = try std.ArrayList(ir.FhirField).initCapacity(arena, elementsArr.items.len);
         for (elementsArr.items) |element| {
@@ -184,12 +186,12 @@ fn parseEntryFromBundle(arena: std.mem.Allocator, entry: std.json.Value) !?ir.Fh
             };
             const path = try utils.getStr(elementObj, "path");
 
-            if (std.mem.eql(u8, path, baseTypeName)) continue;
+            if (std.mem.eql(u8, path, base_type_name)) continue;
 
             // TODO: slice refinement base element already covers the field; phase-3: capture for discriminator validation
             if (elementObj.get("sliceName") != null) continue;
 
-            const field = try parseFhirFieldFromSnapshotElement(arena, baseTypeName, elementObj, path);
+            const field = try parseFhirFieldFromSnapshotElement(arena, base_type_name, elementObj, path, resource_version);
             try fields.append(arena, field);
         }
 
@@ -204,11 +206,14 @@ fn parseFhirFieldFromSnapshotElement(
     top_level_id: []const u8,
     element: std.json.ObjectMap,
     path: []const u8,
+    resource_version: []const u8,
 ) !ir.FhirField {
     var id = stripTopLevelPrefix(path, top_level_id);
     const min_signed = try utils.getInt(element, "min");
     const max_str = try utils.getStr(element, "max");
     const definition = try utils.getStr(element, "definition");
+    const base_obj = try utils.getObj(element, "base");
+    const base_path = try utils.getStr(base_obj, "path");
 
     var is_slice = false;
     var max: ?u32 = null;
@@ -282,6 +287,8 @@ fn parseFhirFieldFromSnapshotElement(
             else => {},
         }
     }
+
+    field_type = try schemaErrata.lookUpErrata(arena, field_type, resource_version, base_path);
 
     const composite_key = try std.fmt.allocPrint(arena, "{s}.{s}", .{ top_level_id, id });
     const needs_box = boxedFields.has(composite_key);
