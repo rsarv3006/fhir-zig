@@ -4,7 +4,7 @@ const fhir_zig = @import("fhir_zig");
 const models = @import("model.zig");
 const json_tree_builder = @import("json_tree_builder.zig");
 const buildJsonTree = json_tree_builder.buildJsonTree;
-const validateEntryFromIr = @import("validate_tree_object_with_intermediate_representation.zig").validateEntryFromIR;
+const validateEntryFromIR = @import("validate_tree_object_with_intermediate_representation.zig").validateEntryFromIR;
 
 const LOOP_COUNT: u32 = 10000;
 
@@ -17,8 +17,6 @@ pub fn streamValidate(
     intermediate_representation: std.ArrayList(fhir_zig.irTypes.FhirType),
     ir_crosswalk: std.ArrayList([]const u8),
 ) !void {
-    _ = version;
-
     try issue_writer.writeAll("{\"resourceType\":\"OperationOutcome\", \"issue\": [ ");
     // TODO: There has to be a better way
 
@@ -138,7 +136,7 @@ pub fn streamValidate(
                         const resource_ir = intermediate_representation.items[i];
 
                         std.log.info("found ir for resource type", .{});
-                        try validateEntryFromIr(entry_tree_object, resource_ir, issue_writer, intermediate_representation, ir_crosswalk);
+                        try validateEntryFromIR(entry_tree_object, resource_ir, issue_writer, intermediate_representation, ir_crosswalk, version);
                     }
                 }
             }

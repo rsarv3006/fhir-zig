@@ -109,4 +109,6 @@ fn writeEmptyOutputFile(init: std.process.Init, file: std.Io.File) !void {
 test {
     _ = @import("json_tree_builder_test.zig");
     _ = @import("stream_validate_test.zig");
+    _ = @import("./primitive-validators/r4/primitive_validators_test.zig");
+    _ = @import("./primitive-validators/r5/primitive_validators_test.zig");
 }

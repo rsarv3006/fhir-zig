@@ -10,3 +10,5 @@ zig-pkg
 output
 
 test-outcome-output.json
+
+java-junk
