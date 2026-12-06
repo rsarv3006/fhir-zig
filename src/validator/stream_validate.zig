@@ -167,7 +167,6 @@ fn printProgress(initIo: std.Io, resourceParsedCount: u32, failedResourceCount: 
 //     const expr = if (isBundle) try std.fmt.allocPrint(entryAllocator, "Bundle.entry[{d}].resource", .{resourceParsedCount}) else try std.fmt.allocPrint(entryAllocator, "{s}", .{resourceType});
 
 //     var buf: [4096]u8 = undefined;
-//     // TODO: don't use fixed buffer writer
 //     var fixedWriter: std.Io.Writer = .fixed(&buf);
 //     local_diagnostics.dump(&fixedWriter, err, inputFilePath) catch {};
 //     try fixedWriter.flush();

@@ -1,5 +1,4 @@
 // TODO:: set description field on needed fields
-// TODO:: make sure pattern is set where it's available
 
 const std = @import("std");
 
