@@ -4,6 +4,10 @@ const models = @import("model.zig");
 const json_tree_builder = @import("json_tree_builder.zig");
 const primitive_validators = @import("./primitive-validators/mod.zig");
 
+// TODO: Need to flesh this out
+// finish writing out the pirmitive validators
+// wire up a hard coded data set types enum per version (at IR creation time this enum needs to be cross checked against the created IR)
+// once this is done can switch on the enum
 pub fn validateEntryFromIR(
     entry_tree_object: json_tree_builder.ObjectTreeNode,
     resource_ir: fhir_zig.irTypes.FhirType,
