@@ -1,0 +1,15 @@
+pub const isValidFhirId = @import("is_valid_fhir_id.zig").isValidFhirId;
+pub const isValidFhirBoolean = @import("is_valid_fhir_boolean.zig").isValidFhirBoolean;
+pub const isValidFhirUri = @import("is_valid_fhir_uri.zig").isValidFhirUri;
+pub const isValidFhirCanonical = @import("is_valid_fhir_canonical.zig").isValidFhirCanonical;
+pub const isValidFhirCode = @import("is_valid_fhir_code.zig").isValidFhirCode;
+pub const isValidFhirPositiveInteger = @import("is_valid_fhir_positive_integer.zig").isValidFhirPositiveInteger;
+
+test {
+    _ = @import("is_valid_fhir_id.zig");
+    _ = @import("is_valid_fhir_boolean.zig");
+    _ = @import("is_valid_fhir_uri.zig");
+    _ = @import("is_valid_fhir_canonical.zig");
+    _ = @import("is_valid_fhir_code.zig");
+    _ = @import("is_valid_fhir_positive_integer.zig");
+}
