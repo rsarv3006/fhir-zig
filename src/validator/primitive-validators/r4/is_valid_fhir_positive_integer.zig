@@ -1,66 +1,87 @@
 const std = @import("std");
-// TODO: fix this to handle R4 with a + at the beginning
 
-/// [1-9][0-9]*  (range 1..2147483647)
-pub fn isValidPositiveInteger(s: []const u8) bool {
-    if (s.len == 0 or s.len > 10) return false;
+/// +?[1-9][0-9]*  (range 1..2147483647)
+pub fn isValidFhirPositiveInteger(s: []const u8) bool {
+    if (s.len == 0 or s.len > 11) return false;
+
+    var start: usize = 0;
 
     switch (s[0]) {
+        '1'...'9' => {},
+        '+' => {
+            if (s.len == 1) return false;
+            start = 1;
+        },
+        else => return false,
+    }
+
+    switch (s[start]) {
         '1'...'9' => {},
         else => return false,
     }
 
-    for (s[1..]) |c| {
+    for (s[start + 1 ..]) |c| {
         switch (c) {
             '0'...'9' => {},
             else => return false,
         }
     }
 
-    if (s.len == 10) {
-        const max = "2147483647";
-        if (std.mem.order(u8, s, max) == .gt) return false;
+    const digits = s[start..];
+    if (digits.len == 10) {
+        if (std.mem.order(u8, digits, "2147483647") == .gt) return false;
     }
 
     return true;
 }
 
-test "isValidPositiveInteger - good number" {
-    const result = isValidPositiveInteger("987498");
+test "isValidFhirPositiveInteger - good number" {
+    var result = isValidFhirPositiveInteger("987498");
+    try std.testing.expect(result);
+
+    result = isValidFhirPositiveInteger("+230");
     try std.testing.expect(result);
 }
 
-test "isValidPositiveInteger - max - 1" {
-    const result = isValidPositiveInteger("2147483646");
+test "isValidFhirPositiveInteger - max - 1" {
+    const result = isValidFhirPositiveInteger("2147483646");
     try std.testing.expect(result);
 }
 
-test "isValidPositiveInteger - max" {
-    const result = isValidPositiveInteger("2147483647");
+test "isValidFhirPositiveInteger - max" {
+    var result = isValidFhirPositiveInteger("2147483647");
+    try std.testing.expect(result);
+
+    result = isValidFhirPositiveInteger("+2147483647");
     try std.testing.expect(result);
 }
 
-test "isValidPositiveInteger - empty string" {
-    const result = isValidPositiveInteger("");
+test "isValidFhirPositiveInteger - edge case size 10 with +" {
+    const result = isValidFhirPositiveInteger("+214748364");
+    try std.testing.expect(result);
+}
+
+test "isValidFhirPositiveInteger - empty string" {
+    const result = isValidFhirPositiveInteger("");
     try std.testing.expect(!result);
 }
 
-test "isValidPositiveInteger - negative number" {
-    const result = isValidPositiveInteger("-128");
+test "isValidFhirPositiveInteger - negative number" {
+    const result = isValidFhirPositiveInteger("-128");
     try std.testing.expect(!result);
 }
 
-test "isValidPositiveInteger - overflow" {
-    const result = isValidPositiveInteger("128987293847923847");
+test "isValidFhirPositiveInteger - overflow" {
+    const result = isValidFhirPositiveInteger("128987293847923847");
     try std.testing.expect(!result);
 }
 
-test "isValidPositiveInteger - zero" {
-    const result = isValidPositiveInteger("0");
+test "isValidFhirPositiveInteger - zero" {
+    const result = isValidFhirPositiveInteger("0");
     try std.testing.expect(!result);
 }
 
-test "isValidPositiveInteger - max + 1" {
-    const result = isValidPositiveInteger("2147483648");
+test "isValidFhirPositiveInteger - max + 1" {
+    const result = isValidFhirPositiveInteger("2147483648");
     try std.testing.expect(!result);
 }

@@ -3,6 +3,8 @@ pub const isValidFhirBoolean = @import("is_valid_fhir_boolean.zig").isValidFhirB
 pub const isValidFhirUri = @import("is_valid_fhir_uri.zig").isValidFhirUri;
 pub const isValidFhirCanonical = @import("is_valid_fhir_canonical.zig").isValidFhirCanonical;
 pub const isValidFhirCode = @import("is_valid_fhir_code.zig").isValidFhirCode;
+pub const isValidFhirPositiveInteger = @import("is_valid_fhir_positive_integer.zig").isValidFhirPositiveInteger;
+pub const isValidFhirUnsignedInteger = @import("is_valid_fhir_unsigned_integer.zig").isValidFhirUnsignedInteger;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -10,4 +12,6 @@ test {
     _ = @import("is_valid_fhir_uri.zig");
     _ = @import("is_valid_fhir_canonical.zig");
     _ = @import("is_valid_fhir_code.zig");
+    _ = @import("is_valid_fhir_positive_integer.zig");
+    _ = @import("is_valid_fhir_unsigned_integer.zig");
 }
