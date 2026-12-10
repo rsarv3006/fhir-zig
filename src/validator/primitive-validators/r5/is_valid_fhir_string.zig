@@ -20,9 +20,23 @@ test "R5 - isValidFhirString: happy path" {
 
     result = isValidFhirString(" test \n");
     try std.testing.expect(result);
+
+    const s: [MAX_LEN]u8 = @splat(0);
+    result = isValidFhirString(&s);
+    try std.testing.expect(result);
 }
 
 test "R5 - isValidFhirString: empty string" {
     const result = isValidFhirString("");
+    try std.testing.expect(!result);
+}
+
+test "R5 - isValidFhirString: too long" {
+    const s: [MAX_LEN + 1]u8 = @splat(0);
+    var result = isValidFhirString(&s);
+    try std.testing.expect(!result);
+
+    const byte_s: [(MAX_LEN + 1) * 4]u8 = @splat(0);
+    result = isValidFhirString(&byte_s);
     try std.testing.expect(!result);
 }
