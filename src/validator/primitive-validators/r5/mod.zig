@@ -5,6 +5,7 @@ pub const isValidFhirCanonical = @import("is_valid_fhir_canonical.zig").isValidF
 pub const isValidFhirCode = @import("is_valid_fhir_code.zig").isValidFhirCode;
 pub const isValidFhirPositiveInteger = @import("is_valid_fhir_positive_integer.zig").isValidFhirPositiveInteger;
 pub const isValidFhirUnsignedInteger = @import("is_valid_fhir_unsigned_integer.zig").isValidFhirUnsignedInteger;
+pub const isValidFhirString = @import("is_valid_fhir_string.zig").isValidFhirString;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -14,4 +15,5 @@ test {
     _ = @import("is_valid_fhir_code.zig");
     _ = @import("is_valid_fhir_positive_integer.zig");
     _ = @import("is_valid_fhir_unsigned_integer.zig");
+    _ = @import("is_valid_fhir_string.zig");
 }
