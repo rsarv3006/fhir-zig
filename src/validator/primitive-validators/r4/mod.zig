@@ -7,6 +7,7 @@ pub const isValidFhirPositiveInteger = @import("is_valid_fhir_positive_integer.z
 pub const isValidFhirUnsignedInteger = @import("is_valid_fhir_unsigned_integer.zig").isValidFhirUnsignedInteger;
 pub const isValidFhirString = @import("is_valid_fhir_string.zig").isValidFhirString;
 pub const isValidFhirInteger = @import("is_valid_fhir_integer.zig").isValidFhirInteger;
+pub const isValidFhirOid = @import("is_valid_fhir_oid.zig").isValidFhirOid;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -18,4 +19,7 @@ test {
     _ = @import("is_valid_fhir_unsigned_integer.zig");
     _ = @import("is_valid_fhir_string.zig");
     _ = @import("is_valid_fhir_integer.zig");
+    _ = @import("is_valid_fhir_oid.zig");
 }
+
+// TODO: create a shared folder for primitive validators that are identical across versions

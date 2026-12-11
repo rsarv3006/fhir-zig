@@ -1,5 +1,7 @@
 const std = @import("std");
 
+// TODO: Handle edge case with multiple leading zeros
+
 /// [0]|([1-9][0-9]*) (range 1..2147483647)
 pub fn isValidFhirUnsignedInteger(s: []const u8) bool {
     if (s.len == 0 or s.len > 10) return false;
