@@ -35,7 +35,7 @@ pub fn isValidFhirPositiveInteger(s: []const u8) bool {
     return true;
 }
 
-test "isValidFhirPositiveInteger - good number" {
+test "R4 isValidFhirPositiveInteger - good number" {
     var result = isValidFhirPositiveInteger("987498");
     try std.testing.expect(result);
 
@@ -43,12 +43,12 @@ test "isValidFhirPositiveInteger - good number" {
     try std.testing.expect(result);
 }
 
-test "isValidFhirPositiveInteger - max - 1" {
+test "R4 isValidFhirPositiveInteger - max - 1" {
     const result = isValidFhirPositiveInteger("2147483646");
     try std.testing.expect(result);
 }
 
-test "isValidFhirPositiveInteger - max" {
+test "R4 isValidFhirPositiveInteger - max" {
     var result = isValidFhirPositiveInteger("2147483647");
     try std.testing.expect(result);
 
@@ -56,32 +56,32 @@ test "isValidFhirPositiveInteger - max" {
     try std.testing.expect(result);
 }
 
-test "isValidFhirPositiveInteger - edge case size 10 with +" {
+test "R4 isValidFhirPositiveInteger - edge case size 10 with +" {
     const result = isValidFhirPositiveInteger("+214748364");
     try std.testing.expect(result);
 }
 
-test "isValidFhirPositiveInteger - empty string" {
+test "R4 isValidFhirPositiveInteger - empty string" {
     const result = isValidFhirPositiveInteger("");
     try std.testing.expect(!result);
 }
 
-test "isValidFhirPositiveInteger - negative number" {
+test "R4 isValidFhirPositiveInteger - negative number" {
     const result = isValidFhirPositiveInteger("-128");
     try std.testing.expect(!result);
 }
 
-test "isValidFhirPositiveInteger - overflow" {
+test "R4 isValidFhirPositiveInteger - overflow" {
     const result = isValidFhirPositiveInteger("128987293847923847");
     try std.testing.expect(!result);
 }
 
-test "isValidFhirPositiveInteger - zero" {
+test "R4 isValidFhirPositiveInteger - zero" {
     const result = isValidFhirPositiveInteger("0");
     try std.testing.expect(!result);
 }
 
-test "isValidFhirPositiveInteger - max + 1" {
+test "R4 isValidFhirPositiveInteger - max + 1" {
     const result = isValidFhirPositiveInteger("2147483648");
     try std.testing.expect(!result);
 }
