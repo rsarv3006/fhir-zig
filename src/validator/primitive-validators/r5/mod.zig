@@ -9,6 +9,7 @@ pub const isValidFhirString = @import("is_valid_fhir_string.zig").isValidFhirStr
 pub const isValidFhirInteger = @import("is_valid_fhir_integer.zig").isValidFhirInteger;
 pub const isValidFhirInteger64 = @import("is_valid_fhir_integer_64.zig").isValidFhirInteger64;
 pub const isValidFhirOid = @import("is_valid_fhir_oid.zig").isValidFhirOid;
+pub const isValidFhirMarkdown = @import("is_valid_fhir_markdown.zig").isValidFhirMarkdown;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -22,4 +23,5 @@ test {
     _ = @import("is_valid_fhir_integer.zig");
     _ = @import("is_valid_fhir_integer_64.zig");
     _ = @import("is_valid_fhir_oid.zig");
+    _ = @import("is_valid_fhir_markdown.zig");
 }
