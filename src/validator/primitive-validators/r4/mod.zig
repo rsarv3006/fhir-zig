@@ -1,6 +1,5 @@
 pub const isValidFhirId = @import("is_valid_fhir_id.zig").isValidFhirId;
 pub const isValidFhirBoolean = @import("is_valid_fhir_boolean.zig").isValidFhirBoolean;
-pub const isValidFhirUri = @import("is_valid_fhir_uri.zig").isValidFhirUri;
 pub const isValidFhirCanonical = @import("is_valid_fhir_canonical.zig").isValidFhirCanonical;
 pub const isValidFhirCode = @import("is_valid_fhir_code.zig").isValidFhirCode;
 pub const isValidFhirPositiveInteger = @import("is_valid_fhir_positive_integer.zig").isValidFhirPositiveInteger;
@@ -9,6 +8,9 @@ pub const isValidFhirString = @import("is_valid_fhir_string.zig").isValidFhirStr
 pub const isValidFhirInteger = @import("is_valid_fhir_integer.zig").isValidFhirInteger;
 pub const isValidFhirOid = @import("is_valid_fhir_oid.zig").isValidFhirOid;
 pub const isValidFhirMarkdown = @import("is_valid_fhir_markdown.zig").isValidFhirMarkdown;
+pub const isValidFhirUri = @import("is_valid_fhir_uri.zig").isValidFhirUri;
+pub const isValidFhirUrl = @import("is_valid_fhir_url.zig").isValidFhirUrl;
+pub const isValidFhirUuid = @import("is_valid_fhir_uuid.zig").isValidFhirUuid;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -22,6 +24,7 @@ test {
     _ = @import("is_valid_fhir_integer.zig");
     _ = @import("is_valid_fhir_oid.zig");
     _ = @import("is_valid_fhir_markdown.zig");
+    _ = @import("is_valid_fhir_uri.zig");
+    _ = @import("is_valid_fhir_url.zig");
+    _ = @import("is_valid_fhir_uuid.zig");
 }
-
-// TODO: create a shared folder for primitive validators that are identical across versions

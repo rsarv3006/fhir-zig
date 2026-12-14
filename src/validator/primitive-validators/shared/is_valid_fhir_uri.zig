@@ -1,18 +1,9 @@
 const std = @import("std");
+const isValidFhirCanonical = @import("./is_valid_fhir_canonical.zig").isValidFhirCanonical;
 
-/// \S*
 pub fn isValidFhirUri(s: []const u8) bool {
-    for (s) |c| {
-        switch (c) {
-            ' ',
-            '\n',
-            '\t',
-            '\r',
-            => return false,
-            else => {},
-        }
-    }
-    return true;
+    if (s.len == 0) return false;
+    return isValidFhirCanonical(s);
 }
 
 test "shared isValidFhirUri - happy case" {
@@ -22,10 +13,10 @@ test "shared isValidFhirUri - happy case" {
 
 test "shared isValidFhirUri - empty" {
     const result = isValidFhirUri("");
-    try std.testing.expect(result);
+    try std.testing.expect(!result);
 }
 
-test "shared isValidFhirUri - newline" {
+test "shared isValidFhirUri - whitespace" {
     var result = isValidFhirUri("\n");
     try std.testing.expect(!result);
 

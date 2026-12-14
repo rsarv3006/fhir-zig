@@ -18,7 +18,6 @@ pub fn isValidFhirOid(s: []const u8) bool {
     var pieces = std.mem.splitAny(u8, s[oid_prefix.len + 2 ..], ".");
 
     while (pieces.next()) |arc| {
-        std.log.warn("{s}", .{arc});
         if (arc.len == 1 and arc[0] == '0') continue;
         if (!isValid32BitInt(arc)) return false;
     }
