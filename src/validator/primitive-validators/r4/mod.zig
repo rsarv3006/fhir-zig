@@ -11,6 +11,7 @@ pub const isValidFhirMarkdown = @import("is_valid_fhir_markdown.zig").isValidFhi
 pub const isValidFhirUri = @import("is_valid_fhir_uri.zig").isValidFhirUri;
 pub const isValidFhirUrl = @import("is_valid_fhir_url.zig").isValidFhirUrl;
 pub const isValidFhirUuid = @import("is_valid_fhir_uuid.zig").isValidFhirUuid;
+pub const isValidFhirTime = @import("is_valid_fhir_time.zig").isValidFhirTime;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -27,4 +28,5 @@ test {
     _ = @import("is_valid_fhir_uri.zig");
     _ = @import("is_valid_fhir_url.zig");
     _ = @import("is_valid_fhir_uuid.zig");
+    _ = @import("is_valid_fhir_time.zig");
 }

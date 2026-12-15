@@ -21,7 +21,6 @@ pub fn isValidFhirUuid(s: []const u8) bool {
             },
             else => return false,
         }
-        std.log.warn("====={s}=====", .{arc});
         if (!doesArcContainValidChars(arc)) return false;
         arc_count += 1;
     }
