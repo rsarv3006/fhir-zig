@@ -10,6 +10,7 @@ pub const isValidFhirUrl = @import("is_valid_fhir_url.zig").isValidFhirUrl;
 pub const isValidFhirUuid = @import("is_valid_fhir_uuid.zig").isValidFhirUuid;
 pub const isValidFhirTime = @import("is_valid_fhir_time.zig").isValidFhirTime;
 pub const isValidFhirBase64Binary = @import("is_valid_fhir_base64Binary.zig").isValidFhirBase64Binary;
+pub const isValidFhirDate = @import("is_valid_fhir_date.zig").isValidFhirDate;
 
 test {
     _ = @import("is_valid_fhir_boolean.zig");
@@ -24,4 +25,5 @@ test {
     _ = @import("is_valid_fhir_uuid.zig");
     _ = @import("is_valid_fhir_time.zig");
     _ = @import("is_valid_fhir_base64Binary.zig");
+    _ = @import("is_valid_fhir_date.zig");
 }

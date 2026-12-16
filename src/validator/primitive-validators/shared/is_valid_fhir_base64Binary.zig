@@ -29,7 +29,6 @@ pub fn isValidFhirBase64Binary(s: []const u8, should_allow_empty: bool) bool {
 }
 
 fn isValidByteChunk(buf: [4]u8, is_last_chunk: bool) bool {
-    std.log.warn("chunk: {s} - isLast: {}", .{ buf, is_last_chunk });
     var does_third_contain_equals: bool = false;
 
     switch (buf[0]) {
