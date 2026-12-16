@@ -84,7 +84,6 @@ fn validatePrimitiveTypeFieldItem(
                                 };
                                 try issue.write(issue_writer);
                                 try issue_writer.flush();
-                                std.log.warn("WHATS TE DIFFERENCE?", .{});
 
                                 try issue.stringify(issue_writer);
 
