@@ -3,7 +3,6 @@ const isValidFhirDate = @import("is_valid_fhir_date.zig").isValidFhirDate;
 const isValidFhirTime = @import("is_valid_fhir_time.zig").isValidFhirTime;
 
 pub fn isValidFhirDatetime(s: []const u8, fractional_precision: i8) bool {
-    std.log.warn("isValidFhirDateime shared - {s} - {}", .{ s, fractional_precision });
     if (s.len == 0) return false;
 
     var t_split = std.mem.splitAny(u8, s, "T");
@@ -27,7 +26,6 @@ pub fn isValidFhirDatetime(s: []const u8, fractional_precision: i8) bool {
                         switch (time_split_piece_count) {
                             0 => {
                                 // time
-                                std.log.warn("time - {s}", .{time_piece});
                                 if (!isValidFhirTime(time_piece, fractional_precision)) return false;
                             },
                             1 => {
@@ -46,8 +44,6 @@ pub fn isValidFhirDatetime(s: []const u8, fractional_precision: i8) bool {
         }
         date_split_piece_count += 1;
     }
-
-    std.log.warn("how did we even end up here??", .{});
 
     return true;
 }

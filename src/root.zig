@@ -193,4 +193,6 @@ test {
     _ = @import("json_parse_tests.zig");
     _ = @import("emitter_test.zig");
     _ = @import("utils_test.zig");
+    _ = @import("r4/mod.zig");
+    _ = @import("r5/mod.zig");
 }

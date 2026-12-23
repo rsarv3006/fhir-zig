@@ -1,0 +1,17 @@
+pub const Primitives = enum {
+    base64Binary,
+    boolean,
+    canonical,
+    code,
+    date,
+    datetime,
+    decimal,
+    id,
+    instant,
+    integer,
+    markdown,
+    oid,
+    unsignedInt,
+    positiveInt,
+    uuid,
+};

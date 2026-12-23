@@ -44,5 +44,22 @@ pub fn main(init: std.process.Init) !void {
     const intermediate_representation = if (version == .R4) try fhir_zig.createR4IntermediateRepresentation(arena, init.io) else try fhir_zig.createR5IntermediateRepresentation(arena, init.io);
     const ir_crosswalk = try fhir_zig.buildIrCrossWalk(arena, intermediate_representation);
 
+    for (intermediate_representation.items) |fhir_type| {
+        switch (fhir_type) {
+            .primitive => |p| {
+                std.log.warn("p name: {s}", .{p.name});
+                switch (version) {
+                    .R4 => {
+                        if (std.meta.stringToEnum(fhir_zig.r4.Primitives, p.name) == null) return error.PrimitiveInIRNotInEnum;
+                    },
+                    .R5 => {
+                        if (std.meta.stringToEnum(fhir_zig.r5.Primitives, p.name) == null) return error.PrimitiveInIRNotInEnum;
+                    },
+                }
+            },
+            else => {},
+        }
+    }
+
     try validator.initiateStreamingValidation(init, arena, filepath, version, out_file_path, intermediate_representation, ir_crosswalk);
 }
