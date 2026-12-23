@@ -16,6 +16,8 @@ pub const isValidFhirTime = @import("is_valid_fhir_time.zig").isValidFhirTime;
 pub const isValidFhirBase64Binary = @import("is_valid_fhir_base64Binary.zig").isValidFhirBase64Binary;
 pub const isValidFhirDate = @import("is_valid_fhir_date.zig").isValidFhirDate;
 pub const isValidFhirDecimal = @import("is_valid_fhir_decimal.zig").isValidFhirDecimal;
+pub const isValidFhirDatetime = @import("is_valid_fhir_datetime.zig").isValidFhirDatetime;
+pub const isValidFhirInstant = @import("is_valid_fhir_instant.zig").isValidFhirInstant;
 
 test {
     _ = @import("is_valid_fhir_id.zig");
@@ -37,4 +39,6 @@ test {
     _ = @import("is_valid_fhir_base64Binary.zig");
     _ = @import("is_valid_fhir_date.zig");
     _ = @import("is_valid_fhir_decimal.zig");
+    _ = @import("is_valid_fhir_datetime.zig");
+    _ = @import("is_valid_fhir_instant.zig");
 }
